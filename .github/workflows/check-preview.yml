@@ -46,3 +46,47 @@ jobs:
       - run: npm run check
       - name: Verify the standalone Wrangler launcher without uploading
         run: bash scripts/preview.command --check-only
+      - name: Compare deployed preview and live SEO signals once
+        if: github.event.before == '4f33e2df1ce15bbddfa55e18d6b433e51091f73c'
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import concurrent.futures as cf, requests, re, html, collections, hashlib, pathlib, json
+          live='https://makecontactsheet.com'
+          pr='https://d71f1020.frameproof-4fw.pages.dev'
+          alias='https://preview.frameproof-4fw.pages.dev'
+          def fetch(u):
+           try:
+            r=requests.get(u,timeout=10,allow_redirects=False)
+            return r.status_code,r.headers.get('X-Robots-Tag','').lower(),r.headers.get('Location','')[:130],r.content
+           except requests.RequestException as e: return 0,'',type(e).__name__,b''
+          def clean(t):return ' '.join(html.unescape(re.sub('<[^>]*>','',t)).split())
+          def extract(page):
+           s=page.decode('utf8')
+           attrs=[dict(re.findall(r'([\w-]+)="([^"]*)"',t)) for t in re.findall(r'<(?:meta|link)\b[^>]*>',s)]
+           return {**{k:[clean(x) for x in re.findall('<'+k+r'\b[^>]*>(.*?)</'+k+'>',s,re.S)] for k in ['title','h1']},**{k:[i.get('content') for i in attrs if i.get('name')==k] for k in ['description','robots']},'canonical':[i.get('href') for i in attrs if i.get('rel')=='canonical'],'alternate':sorted((i.get('hreflang'),i.get('href')) for i in attrs if i.get('rel')=='alternate')}
+          urls=re.findall('<loc>(.*?)</loc>',pathlib.Path('dist/sitemap.xml').read_text())
+          paths=[u[len(live):] for u in urls if u.startswith(live+'/')]
+          extra=['/about-us/','/privacy-policy','/terms-and-conditions','/sitemap.xml','/robots.txt','/ads.txt','/check-missing-page-404','/divy-yadav.webp']
+          def check(host,p):
+           code,bot,loc,b=fetch(host+p)
+           if p in extra or host==alias:
+            print('SPECIAL',host,p,code,bot,loc,len(b),hashlib.sha256(b).hexdigest()[:12],flush=True)
+           return (code,bot,loc,b)
+          hosts=[live,pr]
+          todo=[(h,p) for h in hosts for p in extra if not (h==live and p.endswith('webp'))]+[(alias,p) for p in ['/','/about-us','/about-us/']]+[(h,p) for p in paths for h in hosts]
+          with cf.ThreadPoolExecutor(max_workers=4) as pool:
+           data=dict(zip(todo,pool.map(lambda args:check(*args),todo)))
+          for h in hosts:
+           print('COVERAGE',h,collections.Counter((data[h,p][0],data[h,p][1]) for p in paths))
+           print('ERRORS',[(p,data[h,p][:3]) for p in paths if data[h,p][0]!=200][:10])
+           print('SITEMAP',h,set(re.findall('<loc>(.*?)</loc>',data[h,'/sitemap.xml'][3].decode()))==set(urls))
+           print('BYLINE',h,'Divy Yadav' in data[h,'/about-us'][3].decode())
+          changes=collections.defaultdict(list)
+          for p in paths:
+           if any(data[h,p][0]!=200 for h in hosts):continue
+           a,b=[extract(data[h,p][3]) for h in hosts]
+           for key in a:
+            if a[key]!=b[key]:changes[key].append(p)
+           if b['canonical']!=[live+p] or not b['h1'] or len(b['alternate'])!=7:changes['invalid'].append(p)
+          print('DIFFS',[(k,len(v),v[:8]) for k,v in changes.items()])
+          PY
