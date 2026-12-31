@@ -7,6 +7,8 @@ import HighlightText from '../../components/ui/HighlightText.astro';
 import { METADATA_REGISTRY } from '../../lib/seo/metadata';
 import { buildHowToSchema, buildFAQSchema } from '../../lib/seo/schemaGenerator';
 
+import { WEDDING_WORKFLOW_DATA } from '../../i18n/data/guidesData';
+const data = WEDDING_WORKFLOW_DATA.en;
 const meta = METADATA_REGISTRY['/guides/wedding-photography-proofing-workflow'];
 
 const steps = [
@@ -37,10 +39,7 @@ const faqs = [
     question: 'How do professional wedding photographers cull 3,000+ photos efficiently?',
     answer: 'Professional wedding photographers use a two-pass culling strategy: Pass 1 is an aggressive rejection pass removing out-of-focus shots, lighting test frames, and awkward expressions in under 20 minutes. Pass 2 is an additive selection pass picking the strongest hero frames for color grading and album design.',
   },
-  {
-    question: 'Why should I send clients a PDF contact sheet instead of a heavy online gallery?',
-    answer: 'Traditional cloud galleries often overwhelm wedding clients with endless scrolling grids of 800+ unorganized files and require complex account logins. A categorized PDF proof sheet offers structured pagination, works offline on any device, and preserves exact camera filenames for error-free album revisions.',
-  },
+  data.faqs[1],
   {
     question: 'How does client selection sync back into Adobe Lightroom Classic without manual searching?',
     answer: 'Make Contact Sheet generates a standardized list of client-selected filenames or an Adobe-compliant XMP sidecar archive. In Lightroom Classic, pasting the comma-separated filename string into the Library Filter instantly isolates the selected RAW master files for batch retouching.',
@@ -97,7 +96,7 @@ const schemas = [
           The Modern Wedding Photography <HighlightText variant="pink">Proofing Workflow</HighlightText>
         </h1>
         <p class="text-base sm:text-lg text-marketing-muted leading-relaxed">
-          How to ingest, cull, and proof a 3,000+ photo wedding shoot in under two hours. Streamline client selections, preserve exact RAW camera filenames, and eliminate subscription cloud gallery bottlenecks.
+          {data.lead}
         </p>
       </header>
 
@@ -138,54 +137,32 @@ const schemas = [
         
         <div class="space-y-4">
           <h2 class="text-2xl sm:text-3xl font-bold text-marketing-text tracking-tight">
-            Why are heavy cloud galleries slowing down wedding client delivery?
+            {data.comparisonHeading}
           </h2>
-          <p>
-            For the past decade, wedding photographers relied almost exclusively on subscription cloud gallery platforms (such as Pixieset, ShootProof, or Pic-Time). While functional for final high-res archival delivery, using them for initial proofing introduces severe workflow friction:
-          </p>
+          <p>{data.comparisonP1}</p>
 
           <div class="overflow-x-auto my-4 border border-marketing-border rounded-xl bg-marketing-surface shadow-xs">
             <table class="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr class="bg-marketing-panel border-b border-marketing-border text-marketing-text font-bold">
-                  <th class="p-3 sm:p-4">Workflow Factor</th>
-                  <th class="p-3 sm:p-4 bg-accent/10 border-x border-accent/25 text-marketing-text font-bold">Make Contact Sheet (Local-First)</th>
-                  <th class="p-3 sm:p-4 text-marketing-muted font-semibold">Traditional Cloud Galleries</th>
+                  <th class="p-3 sm:p-4">{data.tableHeaders.factor}</th>
+                  <th class="p-3 sm:p-4 bg-accent/10 border-x border-accent/25 text-marketing-text font-bold">{data.tableHeaders.tool}</th>
+                  <th class="p-3 sm:p-4 text-marketing-muted font-semibold">{data.tableHeaders.cloud}</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-marketing-border text-marketing-text/90 text-xs">
-                <tr>
-                  <td class="p-3 sm:p-4 font-semibold text-marketing-text">Upload Bandwidth &amp; Time</td>
-                  <td class="p-3 sm:p-4 bg-accent/5 border-x border-accent/20 font-bold text-accent-ink">0 Seconds (Instant Browser RAM)</td>
-                  <td class="p-3 sm:p-4">2 to 6 Hours (Gigabyte Cloud Spooling)</td>
-                </tr>
-                <tr>
-                  <td class="p-3 sm:p-4 font-semibold text-marketing-text">Client Privacy &amp; Data Security</td>
-                  <td class="p-3 sm:p-4 bg-accent/5 border-x border-accent/20 font-bold text-accent-ink">100% Private (Zero Cloud Ingestion)</td>
-                  <td class="p-3 sm:p-4">Stored on 3rd-Party Cloud Buckets</td>
-                </tr>
-                <tr>
-                  <td class="p-3 sm:p-4 font-semibold text-marketing-text">Camera Filename Fidelity</td>
-                  <td class="p-3 sm:p-4 bg-accent/5 border-x border-accent/20">Preserves Exact RAW Filenames</td>
-                  <td class="p-3 sm:p-4">Often Strips or Re-indexes Filenames</td>
-                </tr>
-                <tr>
-                  <td class="p-3 sm:p-4 font-semibold text-marketing-text">Lightroom Selection Sync</td>
-                  <td class="p-3 sm:p-4 bg-accent/5 border-x border-accent/20 font-semibold">1-Click Filename String or XMP Packet</td>
-                  <td class="p-3 sm:p-4">Requires Plugin or Manual CSV Cross-Check</td>
-                </tr>
-                <tr>
-                  <td class="p-3 sm:p-4 font-semibold text-marketing-text">Cost &amp; Subscription Fees</td>
-                  <td class="p-3 sm:p-4 bg-accent/5 border-x border-accent/20 font-bold text-accent-ink">$0 Free Forever</td>
-                  <td class="p-3 sm:p-4">$25 to $60 / Month recurring</td>
-                </tr>
+              <tbody class="divide-y divide-marketing-border text-marketing-text/90">
+                {data.tableRows.map((row) => (
+                  <tr>
+                    <td class="p-3 sm:p-4 font-semibold">{row.factor}</td>
+                    <td class="p-3 sm:p-4 bg-accent/5 border-x border-accent/20 font-bold text-accent-ink">{row.tool}</td>
+                    <td class="p-3 sm:p-4 text-marketing-muted">{row.cloud}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
 
-          <p>
-            By decoupling the initial <em>selection proofing phase</em> from the final <em>hi-res download delivery</em>, studios eliminate cloud upload bottlenecks, allowing couples to review proofs while the excitement of their wedding day is fresh.
-          </p>
+          <p>{data.comparisonP2}</p>
         </div>
 
         <div class="space-y-4">
@@ -193,7 +170,7 @@ const schemas = [
             How do you sync client proof selections directly into Adobe Lightroom Classic?
           </h2>
           <p>
-            When a couple reviews their proof sheet document, they mark their preferred takes (e.g. 80 photos for the luxury wedding album and 300 photos for color grading). Here is the exact procedure to sync those selections into Adobe Lightroom in under 30 seconds:
+            {data.syncP1}
           </p>
           <ol class="list-decimal pl-5 space-y-2 text-marketing-text/90">
             <li><strong>Receive Filename List:</strong> Have the client provide their selected frame numbers (e.g. <code>_DSC0412, _DSC0425, _MG_8091, _MG_8104</code>) or download their review manifest from the interactive HTML portal.</li>

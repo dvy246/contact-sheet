@@ -14,15 +14,15 @@ const meta = METADATA_REGISTRY['/free-8x10-photo-prints'];
 const faqs = [
   {
     question: 'How do I save money printing multiple photos on an 8x10 sheet?',
-    answer: 'Pharmacies and photo labs like Walgreens or CVS often charge a premium for individual 5x7 or 4x5 prints, but offer cheap 8x10 prints (especially with promo codes). By combining two 5x7s or four 4x5s onto a single 8x10 image before printing, you pay the 8x10 price and can simply cut the photos apart at home.',
+    answer: 'Compare the price of one 8×10 sheet with the cost of individual prints. If the sheet costs less, check the trim sizes below before ordering. The layout tool is free. The lab sets its own printing price.',
   },
   {
     question: 'Are the exports high enough quality (300 DPI) for photo labs?',
-    answer: 'Yes! Make Contact Sheet exports at full 300 DPI resolution. When you select the 8x10 page size and export, the resulting image has the exact pixel dimensions required for a crisp, professional print at any photo lab.',
+    answer: 'An 8×10 contact sheet exports at 2400 × 3000 pixels. That gives 300 pixels per inch at the intended print size. A small or blurry source can still look soft.',
   },
   {
     question: 'Will this work at Walgreens, CVS, or Walmart photo centers?',
-    answer: 'Absolutely. The exported JPEG or PNG is a standard 8x10 aspect ratio image that will upload perfectly to any online photo printing service or kiosk.',
+    answer: 'Check which formats the lab accepts. Try a JPEG at the 8×10 size and review the crop in the order preview. Avoid automatic enlargement if you need precise cuts.',
   },
   {
     question: 'Do I need to download an app or create an account?',
@@ -31,10 +31,10 @@ const faqs = [
 ];
 
 const howToSteps = [
-  { name: 'Upload your photos', text: 'Drag and drop your photos into the Make Contact Sheet workspace. They will load instantly without uploading to any server.' },
-  { name: 'Select an 8x10 Print Saver Template', text: 'In the sidebar, choose one of the 8x10 Print Saver templates (e.g., Two 5x7s, Four 4x5s, or Eight Wallets).' },
+  { name: 'Add your photos', text: 'Drag and drop your photos into the Make Contact Sheet workspace. Your browser processes the photos locally.' },
+  { name: 'Select an 8x10 Print Saver Template', text: 'The workspace starts with two stacked photos. After importing, open Layout and choose the 2, 4 or 8 photo preset for an 8×10 sheet.' },
   { name: 'Adjust cropping and fit', text: 'Ensure your photos look correct in their frames. You can toggle between "contain" (show the whole photo) and "cover" (fill the frame).' },
-  { name: 'Export at High Resolution', text: 'Click Export and choose PNG or JPEG. Make sure the scale is set to 300 DPI to guarantee a sharp print at the lab.' },
+  { name: 'Export at High Resolution', text: 'Choose JPEG or PNG for a 2400 × 3000 pixel sheet. Inspect edges at full size before ordering.' },
   { name: 'Print and cut', text: 'Upload the exported 8x10 image to your preferred photo lab. Once printed, simply use scissors or a paper trimmer to separate your photos.' }
 ];
 
@@ -69,7 +69,7 @@ const schemas = [
           Free <HighlightText variant="lime">8×10 Photo Prints</HighlightText> Saver &amp; Layout Maker
         </h1>
         <p class="text-sm sm:text-base text-marketing-muted leading-relaxed">
-          Combine multiple 5x7, 4x5, or wallet-sized photos onto a single 8x10 photo sheet. Create 300 DPI 8x10 photo prints to save money at Walgreens, CVS, or local photo labs with our free browser tool.
+          Arrange two, four or eight photos on one 8×10 sheet. Download the layout for free, then print at home or order from a lab. Check the cell sizes below if the pictures need to fit a frame.
         </p>
 
         <a
@@ -99,7 +99,7 @@ const schemas = [
           <div class="w-12"></div>
         </div>
 
-        <WorkspaceApp />
+        <WorkspaceApp initialLayout="preset/print-8x10-2up-5x7" />
       </div>
     </div>
   </section>
@@ -134,11 +134,9 @@ const schemas = [
           Standard <HighlightText variant="cyan">8x10 Photo</HighlightText> Print Dimensions &amp; Quality
         </h2>
         <p class="text-sm text-marketing-text/90 leading-relaxed">
-          An authentic 8×10 photo print has an exact aspect ratio of 4:5 (8 inches wide by 10 inches high). For lab-quality photo prints at Walgreens, CVS, or commercial labs, the digital canvas must output at exactly <strong>2400 × 3000 pixels at 300 DPI</strong> (dots per inch).
-        </p>
+          An 8×10 sheet at 300 pixels per inch measures <strong>2400 × 3000 pixels</strong>. The cell sizes below assume the original contact sheet preset margins and spacing.</p>
         <p class="text-sm text-marketing-text/90 leading-relaxed">
-          Make Contact Sheet automatically renders your composite layout at full 300 DPI. Because all resizing and compositing happen locally in your browser's memory, your photos are never recompressed by an upload service. Export as PNG for a lossless file, or as maximum-quality JPEG if your print lab requires it.
-        </p>
+          Need four 4×5 prints? Choose the 2×2 layout, set margin and spacing to zero, and leave captions, page numbers and the header off. Each cell will be 1200 × 1500 pixels. A lab may still crop the outer edges, so check the preview.</p>
       </div>
 
       <!-- Popular Multi-Photo Arrangements -->
@@ -148,16 +146,16 @@ const schemas = [
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div class="p-4 rounded-xl bg-marketing-surface border border-marketing-border space-y-2">
-            <span class="text-xs font-mono font-bold text-accent-ink uppercase">Two 5×7 Prints</span>
-            <p class="text-xs text-marketing-muted leading-relaxed">Place two 5x7 portrait pictures side by side on one 8x10 sheet. Perfect for school photos and framing.</p>
+            <span class="text-xs font-mono font-bold text-accent-ink uppercase">Two photos</span>
+            <p class="text-xs text-marketing-muted leading-relaxed">Two stacked cells, each 2360 × 1470 px. The short edge is 4.9 inches at 300 ppi. For a 5×7 print, set margin and spacing to zero, then trim half an inch from each side of the 8×5 cell.</p>
           </div>
           <div class="p-4 rounded-xl bg-marketing-surface border border-marketing-border space-y-2">
-            <span class="text-xs font-mono font-bold text-accent-ink uppercase">Four 4×5 Prints</span>
-            <p class="text-xs text-marketing-muted leading-relaxed">A clean 2×2 grid of four 4x5 prints. Great for mini portfolios, gift cards, and scrapbooking.</p>
+            <span class="text-xs font-mono font-bold text-accent-ink uppercase">Four photos</span>
+            <p class="text-xs text-marketing-muted leading-relaxed">Each cell in the 2×2 grid measures 1170 × 1470 px. Keeping the gaps leaves a cutting guide between photos.</p>
           </div>
           <div class="p-4 rounded-xl bg-marketing-surface border border-marketing-border space-y-2">
-            <span class="text-xs font-mono font-bold text-accent-ink uppercase">Eight Wallet Photos</span>
-            <p class="text-xs text-marketing-muted leading-relaxed">Fit 8 standard 2.5×3.5 wallet prints onto one 8x10 page to share with family and friends.</p>
+            <span class="text-xs font-mono font-bold text-accent-ink uppercase">Eight photos</span>
+            <p class="text-xs text-marketing-muted leading-relaxed">Two columns and four rows give each photo 1170 × 725 px. Measure your wallet window before trimming.</p>
           </div>
         </div>
       </div>

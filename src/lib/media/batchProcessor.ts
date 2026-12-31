@@ -292,7 +292,7 @@ export async function convertAndResizeSingleImage(
   bitmap.close();
 
   let blob: Blob;
-  if (canvas instanceof OffscreenCanvas) {
+  if ('convertToBlob' in canvas) {
     blob = await canvas.convertToBlob({
       type: options.targetFormat,
       quality: options.quality,
@@ -308,6 +308,11 @@ export async function convertAndResizeSingleImage(
         options.quality
       );
     });
+  }
+
+  // Some browsers silently return PNG for an unsupported format.
+  if (blob.type !== options.targetFormat) {
+    throw new Error('The browser cannot encode ' + options.targetFormat);
   }
 
   // Compute new filename extension

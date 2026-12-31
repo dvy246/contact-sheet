@@ -1,4 +1,5 @@
 ---
+import { CONTACT_SHEET_PRESETS } from '../../lib/engine/templates';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import FaqAccordion from '../../components/common/FaqAccordion.astro';
@@ -249,8 +250,8 @@ const schemas = [
                 <tr>
                   <td class="p-3 sm:p-4 font-semibold">Cost &amp; Licensing</td>
                   <td class="p-3 sm:p-4 bg-accent/5 border-x border-accent/20 font-bold text-emerald-600 dark:text-emerald-400">100% Free, No Account</td>
-                  <td class="p-3 sm:p-4">$19.99+/mo Creative Cloud</td>
-                  <td class="p-3 sm:p-4">$20.99+/mo Creative Cloud</td>
+                  <td class="p-3 sm:p-4">Subscription</td>
+                  <td class="p-3 sm:p-4">Subscription</td>
                 </tr>
               </tbody>
             </table>
@@ -298,7 +299,7 @@ const schemas = [
             class="inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-marketing-bg hover:bg-marketing-surface text-marketing-text font-semibold text-sm border border-marketing-border transition-colors cursor-pointer"
           >
             <Icon name="layout" size={15} />
-            <span>Explore 21 Layout Presets</span>
+            <span>Explore {CONTACT_SHEET_PRESETS.length} Layout Presets</span>
           </a>
         </div>
       </div>

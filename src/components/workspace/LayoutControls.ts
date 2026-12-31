@@ -1,3 +1,4 @@
+import { chooseLayout } from '../../lib/workspaceEntry';
 import {
   $layoutConfig,
   $workspaceMode,
@@ -5,14 +6,12 @@ import {
   $filteredImages,
   $sortKey,
   updateLayoutConfig,
-  setActiveTemplate,
   sortImages,
 } from '../../lib/store';
 import {
   CONTACT_SHEET_PRESETS,
   CONTACT_SHEET_CATEGORY_LABELS,
   COLLAGE_TEMPLATES,
-  PRESET_STRUCTURAL_BASE,
 } from '../../lib/engine/templates';
 import type { ContactSheetCategory } from '../../lib/engine/templates';
 import {
@@ -908,21 +907,13 @@ export class LayoutControls {
 
     const preset = target.closest<HTMLElement>('[data-preset]');
     if (preset) {
-      const found = CONTACT_SHEET_PRESETS.find((p) => p.id === preset.dataset.preset);
-      if (found) {
-        setActiveTemplate(found.id);
-        updateLayoutConfig({ ...PRESET_STRUCTURAL_BASE, ...found.config });
-      }
+      chooseLayout('preset', preset.dataset.preset!);
       return;
     }
 
     const template = target.closest<HTMLElement>('[data-template]');
     if (template) {
-      const found = COLLAGE_TEMPLATES.find((t) => t.id === template.dataset.template);
-      if (found) {
-        setActiveTemplate(found.id);
-        updateLayoutConfig({ spacing: found.defaultSpacing, margin: found.defaultMargin });
-      }
+      chooseLayout('collage', template.dataset.template!);
       return;
     }
 

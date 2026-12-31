@@ -81,6 +81,7 @@ export interface ComparePhotoshopData {
   tableHeaderCanva: string;
   tableHeaderVizua: string;
   comparisonRows: {
+    id?: 'pricing';
     feature: string;
     icon: string;
     mcs: string;
@@ -115,9 +116,6 @@ export interface AboutUsData {
   archTitle: string;
   archP1: string;
   archP2: string;
-  archBullets: { bold: string; text: string }[];
-  commitmentsTitle: string;
-  commitments: { bold: string; text: string }[];
   communityTitle: string;
   communityP: string;
   contactCta: string;
@@ -392,12 +390,13 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
         },
         {
           feature: "Modelo de precio",
+          id: "pricing",
           icon: "💰",
           mcs: "Gratis, sin cuenta",
           mcsHighlight: "lime",
-          ps: "~20€-60€/mes",
-          canva: "Freemium (12€/mes)",
-          vizua: "Gratis (máx. 50 fotos)",
+          ps: "Suscripción",
+          canva: "Planes gratuitos y de pago",
+          vizua: "Consultar límites del plan",
         },
       ],
       section1Title: "Entendiendo Contact Sheet II de Photoshop",
@@ -452,45 +451,16 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       badge: "INGENIERÍA Y MISIÓN",
       heroTitle: "Acerca de ",
       heroHighlight: "Make Contact Sheet",
-      heroLead: "Construyendo el espacio de trabajo en el navegador más rápido, privado y eficiente para hojas de contactos, mood boards y pruebas fotográficas.",
-      missionTitle: "Nuestra misión y propósito",
-      missionP1: "Make Contact Sheet fue creado por ingenieros de software y fotógrafos comerciales en activo para resolver un problema recurrente en la producción visual: ¿por qué crear una hoja de contactos simple y precisa con nombres de archivo exige suscripciones mensuales caras, catálogos lentos o subir gigabytes a nubes ajenas?",
-      missionP2: "Creemos que los fotógrafos, directores de arte, diseñadores y creadores visuales merecen herramientas de estudio ligeras que respeten la confidencialidad de sus clientes, aprovechen la potencia del hardware moderno y no entorpezcan el proceso creativo.",
-      archTitle: "Arquitectura de privacidad local (Local-First)",
-      archP1: "A diferencia de las aplicaciones SaaS tradicionales que envían las fotos del usuario a servidores remotos centralizados, Make Contact Sheet está diseñado como una aplicación 100% del lado del cliente.",
-      archP2: "Cuando arrastras una sesión comercial de 500 fotos o un retrato confidencial a Make Contact Sheet:",
-      archBullets: [
-        {
-          bold: "Cero transferencia por red:",
-          text: "Cada píxel, nombre de archivo y metadato EXIF se decodifica y procesa localmente en tu navegador mediante HTML5 Canvas.",
-        },
-        {
-          bold: "Cero almacenamiento en servidores:",
-          text: "No disponemos de servidores de procesamiento de imágenes. Tus archivos nunca tocan un disco remoto, bases de datos en la nube ni modelos de entrenamiento de IA.",
-        },
-        {
-          bold: "Ejecución instantánea:",
-          text: "Al no haber colas de subida ni descarga, la maquetación en cuadrícula y la generación de PDFs a 300 DPI suceden a la velocidad nativa de tu dispositivo.",
-        },
-      ],
-      commitmentsTitle: "Compromisos fundamentales del estudio",
-      commitments: [
-        {
-          bold: "Sin barreras de registro:",
-          text: "Todas las funciones, plantillas y exportaciones en alta resolución son accesibles sin necesidad de crear cuenta ni pagar.",
-        },
-        {
-          bold: "Integridad estricta de metadatos:",
-          text: "Los nombres de archivo de cámara originales, las marcas de tiempo y los parámetros ópticos se conservan sin recortes arbitrarios.",
-        },
-        {
-          bold: "Cero telemetría sobre tu contenido:",
-          text: "No recopilamos métricas ni analíticas sobre el contenido de tus imágenes, nombres de archivo o decisiones de selección.",
-        },
-      ],
-      communityTitle: "Comunidad abierta y sugerencias",
-      communityP: "Make Contact Sheet es un proyecto en constante evolución gracias a los comentarios de estudios profesionales, laboratorios analógicos, retocadores y fotógrafos independientes de todo el mundo.",
-      contactCta: "¿Tienes sugerencias o peticiones de plantillas? Contacta con nuestro equipo",
+      heroLead: "Creado y mantenido por Divy Yadav",
+      missionTitle: "Para qué sirve Make Contact Sheet",
+      missionP1: "Cuando dos tomas son casi idénticas, «la de la izquierda» deja de ser útil en cuanto cambia el orden de las fotos. Una hoja de contactos reúne las imágenes con sus nombres de archivo para que puedas identificar la toma elegida.",
+      missionP2: "Prueba con cuatro fotos. Activa los nombres de archivo y exporta un PDF. Pide a otra persona que elija una imagen y comprueba si puedes encontrar el original por su nombre.",
+      archTitle: "Qué se comparte",
+      archP1: "El navegador procesa las fotos en tu dispositivo. Puedes preparar la hoja sin crear una cuenta ni subir los originales.",
+      archP2: "Antes de compartir un PDF o una galería HTML, revisa las vistas previas, los nombres y las notas. Quien reciba el archivo podrá ver los datos incluidos.",
+      communityTitle: "Ayuda y sugerencias",
+      communityP: "Si algo falla, indica el navegador, el formato y el paso en el que ocurrió. No hace falta enviar fotos de clientes.",
+      contactCta: "Contactar con Divy",
       privacyPolicyLink: "Lee nuestra Política de Privacidad completa",
     },
     contactUs: {
@@ -512,7 +482,7 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       description: "Política de privacidad de Make Contact Sheet. Todo el procesamiento de imágenes se ejecuta localmente en tu navegador sin subidas a servidores.",
       breadcrumbsTitle: "Política de privacidad",
       heroTitle: "Política de privacidad",
-      lastUpdated: "Última actualización: Agosto de 2026",
+      lastUpdated: "Última actualización el 30 de diciembre de 2026",
       sections: [
         {
           title: "1. Visión general y garantía de privacidad fundamental",
@@ -530,20 +500,23 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
           bullets: [
             "No creamos ni almacenamos cuentas de usuario, contraseñas ni credenciales de inicio de sesión.",
             "No recopilamos, visualizamos ni guardamos archivos de imagen ni fotografías subidas.",
-            "No inspeccionamos ni transmitimos datos EXIF incrustados (GPS, números de serie, marcas de tiempo).",
+            "El navegador lee los datos EXIF en tu dispositivo para mostrar etiquetas de cámara. No enviamos estos datos al servidor.",
             "No rastreamos selecciones de fotos individuales ni decisiones de triaje de clientes.",
           ],
         },
         {
           title: "3. Almacenamiento local y manifiestos de sesión",
           content: [
+            "El navegador puede guardar el tema, la paleta y las preferencias del tutorial en este dispositivo.",
             "Si decides exportar un manifiesto de proyecto (.makecontactsheet.json), este archivo se genera en tu navegador y se guarda directamente en tu equipo. Al volver a abrirlo, se lee exclusivamente dentro de tu navegador para restaurar la configuración.",
           ],
         },
         {
-          title: "4. Servicios de terceros y analítica",
+          title: "4. Analítica, publicidad y preferencias",
           content: [
-            "Podemos utilizar herramientas de analítica web mínimas y respetuosas con la privacidad para consultar estadísticas agregadas (como visitas totales y navegadores utilizados). Ningún archivo de imagen ni identificador de usuario se incluye en dichos eventos.",
+            "Usamos Google Analytics para conocer las visitas. Puede usar cookies, identificadores del dispositivo, direcciones de páginas y datos del navegador. Las fotos se procesan por separado en tu dispositivo.",
+            "Si activamos AdSense, Google y otros socios podrán usar cookies para mostrar y medir anuncios según tus visitas a este sitio y a otros. Cuando sea necesario, pediremos tu consentimiento antes de usar estas cookies.",
+            "<a class=\"underline\" href=\"https://policies.google.com/technologies/partner-sites\">Uso de datos de Google</a> · <a class=\"underline\" href=\"https://myadcenter.google.com/\">Gestionar anuncios personalizados</a> · <a class=\"underline\" href=\"https://optout.aboutads.info/\">Otras opciones de publicidad</a>",
           ],
         },
         {
@@ -794,12 +767,13 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
         },
         {
           feature: "Preise & Lizenzmodell",
+          id: "pricing",
           icon: "💰",
-          mcs: "Kostenlos, ohne Konto",
+          mcs: "Kostenlos ohne Konto",
           mcsHighlight: "lime",
-          ps: "~24€-65€/Monat",
-          canva: "Freemium (12€/Monat)",
-          vizua: "Kostenlos (max. 50 Bilder)",
+          ps: "Abonnement",
+          canva: "Kostenlose und kostenpflichtige Tarife",
+          vizua: "Tarifgrenzen prüfen",
         },
       ],
       section1Title: "Hintergrund zu Photoshop Contact Sheet II",
@@ -854,45 +828,16 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       badge: "MISSION & TECHNOLOGIE",
       heroTitle: "Über ",
       heroHighlight: "Make Contact Sheet",
-      heroLead: "Wir entwickeln den schnellsten und sichersten browserbasierten Arbeitsbereich für Foto-Kontaktabzüge, Moodboards und Kundenauswahl.",
-      missionTitle: "Unsere Mission",
-      missionP1: "Make Contact Sheet entstand aus einer Zusammenarbeit von Software-Entwicklern und professionellen Fotografen. Die Kernfrage lautete: Warum erfordert das Erstellen einfacher, präziser Kontaktabzüge mit Dateinamen teure Monatsabos, zähe Katalogimporte oder den zeitraubenden Upload sensibler Bilder in Cloud-Speicher?",
-      missionP2: "Fotografen, Art Direktoren und Gestalter verdienen leichtgewichtige Werkzeuge, die die Vertraulichkeit ihrer Kunden wahren, die Hardwaregeschwindigkeit moderner Rechner voll ausnutzen und den kreativen Prozess nicht ausbremsen.",
-      archTitle: "Lokale Datenschutz-Architektur (Local-First)",
-      archP1: "Im Gegensatz zu herkömmlichen Web-Apps, die Fotos auf Server hochladen, arbeitet Make Contact Sheet vollständig clientseitig.",
-      archP2: "Wenn Sie ein Shooting mit 500 hochauflösenden Kundenbildern in Make Contact Sheet öffnen:",
-      archBullets: [
-        {
-          bold: "Keine Netzwerkübertragung:",
-          text: "Jedes Pixel, jeder Dateiname und alle EXIF-Metadaten werden lokal im Browser über HTML5 Canvas gerendert.",
-        },
-        {
-          bold: "Keine Serverspeicherung:",
-          text: "Wir betreiben keine Server zur Bildverarbeitung. Ihre Aufnahmen berühren niemals fremde Festplatten oder KI-Trainingspipelines.",
-        },
-        {
-          bold: "Verarbeitung in Echtzeit:",
-          text: "Ohne Upload-Warteschlangen erfolgen Rasteranordnung und 300 DPI PDF-Export mit maximaler Hardware-Geschwindigkeit.",
-        },
-      ],
-      commitmentsTitle: "Unsere Leitprinzipien",
-      commitments: [
-        {
-          bold: "Keine Anmeldeschranken:",
-          text: "Alle Arbeitsbereiche, Vorlagen und Exporte in Druckqualität sind ohne Benutzerkonto und ohne Bezahlschranke zugänglich.",
-        },
-        {
-          bold: "Präzise Metadaten:",
-          text: "Kamera-Dateinamen, Belichtungszeiten und Objektivangaben werden originalgetreu und ungekürzt abgebildet.",
-        },
-        {
-          bold: "Keine Telemetrie auf Bilddaten:",
-          text: "Wir erfassen keinerlei Nutzungsdaten über Ihre Bildinhalte, Dateinamen oder Bewertungsauswahlen.",
-        },
-      ],
-      communityTitle: "Community & Austausch",
-      communityP: "Make Contact Sheet wächst kontinuierlich durch das Feedback von Fotostudios, Filmlaboren, Retuscheuren und Fotografen weltweit.",
-      contactCta: "Haben Sie Feedback oder Vorlagenwünsche? Kontaktieren Sie unser Team",
+      heroLead: "Entwickelt und betreut von Divy Yadav",
+      missionTitle: "Wozu dient Make Contact Sheet?",
+      missionP1: "Bei zwei fast identischen Aufnahmen hilft „das linke Bild“ nur, solange die Reihenfolge gleich bleibt. Auf dem Kontaktbogen steht der Dateiname unter jedem Bild, damit du das ausgewählte Original wiederfindest.",
+      missionP2: "Probiere es mit vier Fotos aus. Blende die Dateinamen ein und exportiere ein PDF. Bitte jemanden, ein Bild auszuwählen, und suche das Original anhand des Dateinamens.",
+      archTitle: "Welche Daten werden weitergegeben?",
+      archP1: "Dein Browser verarbeitet die Fotos auf deinem Gerät. Du kannst den Bogen ohne Konto und ohne Upload der Originale erstellen.",
+      archP2: "Prüfe vor dem Versand die Vorschauen, Dateinamen und Notizen im PDF oder in der HTML-Galerie. Wer die Datei hat, kann die enthaltenen Angaben sehen.",
+      communityTitle: "Hilfe und Feedback",
+      communityP: "Bei einem Fehler helfen mir der Browser, das Dateiformat und der betroffene Schritt. Kundenfotos musst du nicht mitschicken.",
+      contactCta: "Divy kontaktieren",
       privacyPolicyLink: "Unsere vollständige Datenschutzerklärung lesen",
     },
     contactUs: {
@@ -914,7 +859,7 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       description: "Datenschutzerklärung von Make Contact Sheet. Alle Bildverarbeitungen erfolgen lokal im Browser. Keine Fotos werden auf externe Server übertragen.",
       breadcrumbsTitle: "Datenschutzerklärung",
       heroTitle: "Datenschutzerklärung",
-      lastUpdated: "Zuletzt aktualisiert: August 2026",
+      lastUpdated: "Zuletzt aktualisiert am 30. Dezember 2026",
       sections: [
         {
           title: "1. Grundsätzliches Datenschutzversprechen",
@@ -932,20 +877,23 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
           bullets: [
             "Wir speichern keine Benutzerkonten, Passwörter oder Anmeldedaten.",
             "Wir erfassen, sichten und speichern keinerlei Bilddateien.",
-            "Wir lesen oder übertragen keine EXIF-Kameradaten an Server (GPS, Seriennummern, Aufnahmezeiten).",
+            "Dein Browser liest EXIF-Daten lokal für Kamerabeschriftungen aus. Wir laden diese Daten nicht hoch.",
             "Wir verfolgen keine individuellen Bildbewertungen oder Auswahllisten.",
           ],
         },
         {
           title: "3. Lokale Speicherung und Projektdateien",
           content: [
+            "Dein Browser kann Design, Farbpalette und Einstellungen zur Einführung auf diesem Gerät speichern.",
             "Wenn Sie eine Projektdatei (.makecontactsheet.json) exportieren, wird diese clientseitig erzeugt und direkt auf Ihrer Festplatte gesichert. Beim erneuten Laden liest der Browser die Datei nur lokal ein.",
           ],
         },
         {
-          title: "4. Drittanbieter-Dienste & Analysen",
+          title: "4. Analyse, Werbung und Einstellungen",
           content: [
-            "Wir setzen lediglich sparsame, datenschutzfreundliche Analysedienste ein, um aggregierte Statistiken (wie Besucherzahlen und Browsertypen) einzusehen. Es werden dabei niemals Bilddaten oder Nutzeridentifikatoren erfasst.",
+            "Wir verwenden Google Analytics, um Besuche auszuwerten. Dabei können Cookies, Gerätekennungen, Seitenadressen und Browserinformationen verwendet werden. Fotos werden getrennt davon auf deinem Gerät verarbeitet.",
+            "Wenn wir AdSense aktivieren, können Google und weitere Werbepartner Cookies nutzen, um anhand deiner Besuche auf dieser und anderen Websites Anzeigen auszuspielen und zu messen. Wo erforderlich, bitten wir vorab um Einwilligung.",
+            "<a class=\"underline\" href=\"https://policies.google.com/technologies/partner-sites\">Datennutzung durch Google</a> · <a class=\"underline\" href=\"https://myadcenter.google.com/\">Personalisierte Werbung verwalten</a> · <a class=\"underline\" href=\"https://optout.aboutads.info/\">Weitere Werbeeinstellungen</a>",
           ],
         },
         {
@@ -1196,12 +1144,13 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
         },
         {
           feature: "Modèle de tarification",
+          id: "pricing",
           icon: "💰",
-          mcs: "Gratuit, sans compte",
+          mcs: "Gratuit sans compte",
           mcsHighlight: "lime",
-          ps: "~24€-65€/mois",
-          canva: "Freemium (12€/mois)",
-          vizua: "Gratuit (50 photos max)",
+          ps: "Abonnement",
+          canva: "Formules gratuites et payantes",
+          vizua: "Vérifier les limites de la formule",
         },
       ],
       section1Title: "Comprendre Contact Sheet II dans Photoshop",
@@ -1256,45 +1205,16 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       badge: "INGÉNIERIE ET MISSION",
       heroTitle: "À propos de ",
       heroHighlight: "Make Contact Sheet",
-      heroLead: "Nous concevons l'espace de travail en ligne le plus rapide et confidentiel pour créer planches contact, mood boards et épreuves photo.",
-      missionTitle: "Notre mission et notre vision",
-      missionP1: "Make Contact Sheet est né de la collaboration entre développeurs logiciels et photographes professionnels en activité, face à un constat récurrent : pourquoi créer une simple planche contact fidèle aux noms de fichiers nécessite-t-il des abonnements mensuels coûteux, des imports lourds ou l'envoi de photos confidentielles sur des serveurs distants ?",
-      missionP2: "Nous pensons que les photographes, directeurs artistiques, graphistes et créateurs visuels ont droit à des outils dédiés et légers qui respectent le secret professionnel de leurs clients, tirent parti de la puissance de calcul des appareils modernes et s'effacent devant la création.",
-      archTitle: "Architecture locale et respect absolu de la vie privée",
-      archP1: "À l'inverse des plateformes SaaS traditionnelles qui transfèrent vos clichés sur des serveurs cloud distants, Make Contact Sheet est conçu dès sa base comme une application 100% exécutée côté client.",
-      archP2: "Lorsque vous déposez une séance de 500 photos de studio ou un portrait confidentiel dans Make Contact Sheet :",
-      archBullets: [
-        {
-          bold: "Zéro transfert réseau :",
-          text: "Chaque pixel, chaque nom de fichier et chaque donnée EXIF est décodé et affiché localement dans votre navigateur grâce à HTML5 Canvas.",
-        },
-        {
-          bold: "Zéro stockage serveur :",
-          text: "Nous n'exploitons aucun serveur de traitement d'images. Vos créations ne touchent jamais un disque distant, une base de données cloud ou un algorithme d'entraînement d'IA.",
-        },
-        {
-          bold: "Rapidité instantanée :",
-          text: "Sans file d'attente de téléversement, l'affichage de la grille et la génération du PDF 300 DPI s'effectuent à la vitesse native de votre matériel.",
-        },
-      ],
-      commitmentsTitle: "Nos engagements fondamentaux",
-      commitments: [
-        {
-          bold: "Aucune obligation de compte :",
-          text: "Toutes les fonctions, tous les modèles et les exports haute résolution sont accessibles immédiatement sans inscription ni paywall.",
-        },
-        {
-          bold: "Intégrité des métadonnées :",
-          text: "Les noms de fichiers originaux, horodatages d'exposition et focales d'objectifs sont conservés sans troncature arbitraire.",
-        },
-        {
-          bold: "Zéro télémétrie sur vos médias :",
-          text: "Nous ne collectons aucune statistique sur le contenu de vos photos, leurs noms de fichiers ou vos sélections client.",
-        },
-      ],
-      communityTitle: "Une communauté créative ouverte",
-      communityP: "Make Contact Sheet évolue en continu grâce aux retours de studios professionnels, laboratoires photo, retoucheurs et photographes indépendants du monde entier.",
-      contactCta: "Vous avez des suggestions ou des demandes de modèles ? Contactez notre équipe",
+      heroLead: "Créé et maintenu par Divy Yadav",
+      missionTitle: "À quoi sert Make Contact Sheet ?",
+      missionP1: "Entre deux prises presque identiques, « celle de gauche » ne veut plus dire grand-chose une fois les photos réorganisées. Une planche-contact associe chaque aperçu à son nom de fichier pour retrouver la prise choisie.",
+      missionP2: "Essayez avec quatre photos. Affichez les noms de fichiers et exportez un PDF. Demandez à quelqu’un de choisir une photo, puis retrouvez l’original à partir du nom indiqué.",
+      archTitle: "Ce que vous partagez",
+      archP1: "Votre navigateur traite les photos sur votre appareil. Vous pouvez créer la planche sans compte ni envoi des originaux.",
+      archP2: "Avant de partager un PDF ou une galerie HTML, vérifiez les aperçus, les noms et les notes. Toute personne disposant du fichier peut consulter les informations qu’il contient.",
+      communityTitle: "Aide et suggestions",
+      communityP: "Pour signaler un problème, indiquez le navigateur, le format et l’étape concernée. Inutile de joindre des photos de clients.",
+      contactCta: "Contacter Divy",
       privacyPolicyLink: "Consulter notre politique de confidentialité",
     },
     contactUs: {
@@ -1316,7 +1236,7 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       description: "Politique de confidentialité de Make Contact Sheet. Tout le traitement d'image s'exécute localement dans votre navigateur sans transfert externe.",
       breadcrumbsTitle: "Politique de confidentialité",
       heroTitle: "Politique de confidentialité",
-      lastUpdated: "Dernière mise à jour : Août 2026",
+      lastUpdated: "Mise à jour du 30 décembre 2026",
       sections: [
         {
           title: "1. Principe fondamental de confidentialité",
@@ -1334,20 +1254,23 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
           bullets: [
             "Nous ne créons ni ne conservons aucun compte utilisateur, mot de passe ou identifiant.",
             "Nous ne collectons, ne visionnons et ne stockons aucun fichier image.",
-            "Nous n'analysons ni ne transmettons de métadonnées EXIF (coordonnées GPS, numéros de série, dates).",
+            "Le navigateur lit les données EXIF localement pour les légendes. Nous ne les envoyons pas au serveur.",
             "Nous ne traçons aucun tri de photos individuel ni choix de sélection client.",
           ],
         },
         {
           title: "3. Fichiers de projet et stockage local",
           content: [
+            "Le navigateur peut conserver sur cet appareil le thème, la palette et les préférences du tutoriel.",
             "Si vous exportez un fichier projet (.makecontactsheet.json), celui-ci est généré localement et enregistré sur votre appareil. Lors d'une réouverture, il est lu uniquement par votre navigateur pour restaurer votre mise en page.",
           ],
         },
         {
-          title: "4. Services tiers et analyses d'audience",
+          title: "4. Mesure d’audience, publicité et choix",
           content: [
-            "Nous pouvons employer des outils de mesure d'audience sobres et respectueux de la vie privée afin de suivre des données agrégées (nombre de visites, types de navigateurs). Aucun fichier média ni identifiant utilisateur n'est jamais transmis.",
+            "Nous utilisons Google Analytics pour comprendre les visites. Ce service peut utiliser des cookies, des identifiants d’appareil, les adresses des pages et des informations sur le navigateur. Les photos sont traitées séparément sur votre appareil.",
+            "Si nous activons AdSense, Google et ses partenaires pourront utiliser des cookies pour diffuser et mesurer des annonces selon vos visites sur ce site et ailleurs. Nous demanderons votre consentement préalable lorsque cela est requis.",
+            "<a class=\"underline\" href=\"https://policies.google.com/technologies/partner-sites\">Utilisation des données par Google</a> · <a class=\"underline\" href=\"https://myadcenter.google.com/\">Gérer les annonces personnalisées</a> · <a class=\"underline\" href=\"https://optout.aboutads.info/\">Autres choix publicitaires</a>",
           ],
         },
         {
@@ -1598,12 +1521,13 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
         },
         {
           feature: "料金体系",
+          id: "pricing",
           icon: "💰",
-          mcs: "完全無料・登録不要",
+          mcs: "無料・登録不要",
           mcsHighlight: "lime",
-          ps: "月額約2,000円〜7,000円",
-          canva: "フリーミアム（月額1,500円〜）",
-          vizua: "無料（50枚まで）",
+          ps: "サブスクリプション",
+          canva: "無料・有料プラン",
+          vizua: "プランの制限を確認",
         },
       ],
       section1Title: "Photoshopの「コンタクトシートII」の現状",
@@ -1658,45 +1582,16 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       badge: "エンジニアリング＆ミッション",
       heroTitle: "",
       heroHighlight: "Make Contact Sheet",
-      heroLead: "写真コンタクトシート、ムードボード、クライアント校正のための最も高速で安全なブラウザ完結型ワークスペースを構築しています。",
-      missionTitle: "私たちの理念と目的",
-      missionP1: "Make Contact Sheetは、ソフトウェアエンジニアと現役の商業写真家によって立ち上げられました。開発の契機はシンプルな疑問でした。「ファイル名が正確なベタ焼きや校正シートを作るだけのために、なぜ毎月の高額な課金や、時間のかかるカタログ読み込み、未公開写真のクラウド送信が必要なのか？」",
-      missionP2: "私たちは、写真家、アートディレクター、デザイナーが、クライアントの機密を守り、現代のPCスペックを余すことなく発揮できる、創作の邪魔をしない専用ツールを手にする権利があると考えています。",
-      archTitle: "完全ローカル・プライバシーアーキテクチャ",
-      archP1: "写真を外部サーバーに送信する一般的なWebサービスと異なり、Make Contact Sheetは100%クライアントサイドで完結するよう根本から設計されています。",
-      archP2: "500枚のコマーシャル撮影データや未発表のポートレートを投入した際も：",
-      archBullets: [
-        {
-          bold: "ネットワーク通信ゼロ：",
-          text: "画像ピクセル、ファイル名、EXIFメタデータは、ブラウザ内のHTML5 Canvasにより端末メモリ内でのみ処理されます。",
-        },
-        {
-          bold: "サーバー保存ゼロ：",
-          text: "画像処理サーバーを一切保有していません。大切な撮影素材が外部のストレージやAI学習に利用されることは構造上あり得ません。",
-        },
-        {
-          bold: "即座のレスポンス：",
-          text: "巨大な画像ファイルのアップロードやダウンロードの待ち時間がないため、300 DPI PDFの生成まで瞬時に完了します。",
-        },
-      ],
-      commitmentsTitle: "3つの基本原則",
-      commitments: [
-        {
-          bold: "アカウント登録不要：",
-          text: "すべてのワークスペース機能、テンプレート、高解像度書き出しはログインや課金なしで利用可能です。",
-        },
-        {
-          bold: "メタデータの厳格な保持：",
-          text: "カメラ元ファイル名、露出時間、レンズ焦点距離などの技術情報を正確にシートへ反映します。",
-        },
-        {
-          bold: "ユーザー素材の追跡ゼロ：",
-          text: "写真の内容、ファイル名、クライアントの選別内容に関するいかなるデータ収集も行いません。",
-        },
-      ],
-      communityTitle: "オープンなコミュニティと改善",
-      communityP: "Make Contact Sheetは、世界中の撮影スタジオ、ラボ、レタッチャー、写真家の皆様からのフィードバックによって日々進化しています。",
-      contactCta: "ご意見やテンプレートのご要望はありますか？ お気軽にご連絡ください",
+      heroLead: "開発・運営　Divy Yadav",
+      missionTitle: "Make Contact Sheet の使い方",
+      missionP1: "よく似た写真が2枚あるとき、「左の写真」という伝え方では、並べ替えた後にどちらか分からなくなります。コンタクトシートにファイル名を表示すれば、選んだ写真の元ファイルを探せます。",
+      missionP2: "まずは写真を4枚選び、ファイル名を表示してPDFに書き出します。別の人に1枚選んでもらい、そのファイル名で元の写真を見つけられるか確認してください。",
+      archTitle: "共有する情報",
+      archP1: "写真はお使いの端末のブラウザで処理します。アカウントの作成や元画像のアップロードは不要です。",
+      archP2: "PDFやHTMLギャラリーを送る前に、プレビュー、ファイル名、メモを確認してください。ファイルを受け取った人は、その中の情報を見ることができます。",
+      communityTitle: "ご意見・お問い合わせ",
+      communityP: "不具合の報告には、ブラウザ、ファイル形式、問題が起きた手順をお知らせください。お客様の写真を添付する必要はありません。",
+      contactCta: "Divy に問い合わせる",
       privacyPolicyLink: "プライバシーポリシー全文を読む",
     },
     contactUs: {
@@ -1718,7 +1613,7 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       description: "Make Contact Sheetのプライバシーポリシー。すべての画像処理は端末のブラウザ内でローカルに実行され、外部サーバーへ送信されません。",
       breadcrumbsTitle: "プライバシーポリシー",
       heroTitle: "プライバシーポリシー",
-      lastUpdated: "最終更新日：2026年8月",
+      lastUpdated: "最終更新日 2026年12月30日",
       sections: [
         {
           title: "1. 概要とデータプライバシーの基本保証",
@@ -1736,20 +1631,23 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
           bullets: [
             "ユーザーアカウント、パスワード、認証情報",
             "アップロードされた画像ファイルや写真本体",
-            "画像に埋め込まれたEXIFカメラデータ（GPS位置情報、カメラ製造番号、撮影日時）",
+            "カメラ情報の表示には端末内でEXIFデータを読み取ります。サーバーには送信しません。",
             "個別の写真選別ログやクライアントの採用・不採用ステータス",
           ],
         },
         {
           title: "3. ローカルストレージとプロジェクトファイル",
           content: [
+            "ブラウザはテーマ、配色、チュートリアル設定をこの端末に保存することがあります。",
             "プロジェクト設定（.makecontactsheet.json）を出力する場合、ファイルはブラウザ上で生成され、ご使用のPCに直接保存されます。再読み込み時もブラウザ内でのみ参照されます。",
           ],
         },
         {
-          title: "4. 第三者サービスおよびアクセス解析",
+          title: "4. アクセス解析と広告の設定",
           content: [
-            "当サイトでは、サービスの安定運用のためにプライバシーに配慮した最小限のアクセス解析（訪問者数やブラウザ種別等の統計情報）を使用することがあります。画像データや個人の特定につながる情報は一切含まれません。",
+            "訪問状況を把握するためにGoogle Analyticsを使用しています。Cookie、端末識別子、ページのURL、ブラウザ情報が利用される場合があります。写真はこれとは別に端末内で処理します。",
+            "AdSenseを有効にした場合、Googleや広告パートナーが当サイトや他のサイトへの訪問履歴に基づき、Cookieを使って広告の配信と効果測定を行うことがあります。必要な場合は使用前に同意を求めます。",
+            "<a class=\"underline\" href=\"https://policies.google.com/technologies/partner-sites\">Googleのデータ利用</a> · <a class=\"underline\" href=\"https://myadcenter.google.com/\">広告のパーソナライズ設定</a> · <a class=\"underline\" href=\"https://optout.aboutads.info/\">その他の広告設定</a>",
           ],
         },
         {
@@ -2000,12 +1898,13 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
         },
         {
           feature: "Modelo de preços",
+          id: "pricing",
           icon: "💰",
           mcs: "Grátis, sem conta",
           mcsHighlight: "lime",
-          ps: "~R$120-R$300/mês",
-          canva: "Freemium (R$35/mês)",
-          vizua: "Grátis (máx. 50 fotos)",
+          ps: "Assinatura",
+          canva: "Planos gratuitos e pagos",
+          vizua: "Confira os limites do plano",
         },
       ],
       section1Title: "Entendendo o Contact Sheet II do Photoshop",
@@ -2060,45 +1959,16 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       badge: "ENGENHARIA E MISSÃO",
       heroTitle: "Sobre o ",
       heroHighlight: "Make Contact Sheet",
-      heroLead: "Construindo o espaço de trabalho fotográfico mais rápido, privado e inteligente para folhas de contato, mood boards e aprovação com clientes.",
-      missionTitle: "Nossa missão e propósito",
-      missionP1: "O Make Contact Sheet foi idealizado por engenheiros de software e fotógrafos comerciais para solucionar uma dificuldade recorrente na produção visual: por que criar uma simples folha de provas com nomes de arquivo precisos exige assinaturas mensais caras, catálogos lentos ou o upload arriscado de fotos para nuvens de terceiros?",
-      missionP2: "Acreditamos que fotógrafos, diretores de arte, designers e criadores visuais merecem ferramentas de estúdio leves, que respeitem a confidencialidadade dos clientes, aproveitem a velocidade do hardware moderno e não atrapalhem a criação.",
-      archTitle: "Arquitetura local com privacidade absoluta (Local-First)",
-      archP1: "Ao contrário dos aplicativos web tradicionais que enviam suas fotos para servidores remotos, o Make Contact Sheet foi projetado como uma aplicação 100% executada no cliente.",
-      archP2: "Quando você arrasta um ensaio de 500 fotos ou retratos confidenciais para o Make Contact Sheet:",
-      archBullets: [
-        {
-          bold: "Zero transferência de rede:",
-          text: "Cada pixel, nome de arquivo e metadado EXIF é processado localmente no seu navegador via HTML5 Canvas.",
-        },
-        {
-          bold: "Zero armazenamento em servidores:",
-          text: "Não temos servidores de processamento de imagens. Seus arquivos nunca tocam discos externos, bancos de dados na nuvem ou sistemas de treino de IA.",
-        },
-        {
-          bold: "Execução imediata:",
-          text: "Sem filas de upload ou download, a montagem da grade e a geração do PDF em 300 DPI acontecem na velocidade nativa do seu dispositivo.",
-        },
-      ],
-      commitmentsTitle: "Compromissos essenciais do estúdio",
-      commitments: [
-        {
-          bold: "Sem bloqueio por cadastro:",
-          text: "Todas as ferramentas, predefinições e exportações em alta resolução estão disponíveis sem login ou assinaturas pagas.",
-        },
-        {
-          bold: "Integridade rigorosa de metadados:",
-          text: "Nomes de arquivo originais de câmera, tempos de exposição e distâncias focais são preservados sem cortes arbitrários.",
-        },
-        {
-          bold: "Zero telemetria sobre suas imagens:",
-          text: "Não coletamos nenhuma informação sobre o conteúdo visual, nomes de arquivos ou decisões de seleção dos seus clientes.",
-        },
-      ],
-      communityTitle: "Comunidade e aprimoramento contínuo",
-      communityP: "O Make Contact Sheet é um projeto vivo que evolui com as sugestões de estúdios profissionais, laboratórios de filme, retocadores e fotógrafos de todo o mundo.",
-      contactCta: "Tem sugestões ou pedidos de novos modelos? Fale com a nossa equipe",
+      heroLead: "Criado e mantido por Divy Yadav",
+      missionTitle: "Para que serve o Make Contact Sheet?",
+      missionP1: "Quando duas fotos são quase idênticas, “a da esquerda” deixa de fazer sentido assim que a ordem muda. A folha de contato mostra cada prévia com o nome do arquivo para você encontrar a foto escolhida.",
+      missionP2: "Experimente com quatro fotos. Exiba os nomes dos arquivos e exporte um PDF. Peça a alguém que escolha uma foto e procure o original pelo nome indicado.",
+      archTitle: "O que você compartilha",
+      archP1: "O navegador processa as fotos no seu dispositivo. Você pode criar a folha sem abrir uma conta nem enviar os originais.",
+      archP2: "Antes de enviar um PDF ou uma galeria HTML, confira as prévias, os nomes e as notas. Quem receber o arquivo poderá ver as informações incluídas.",
+      communityTitle: "Ajuda e sugestões",
+      communityP: "Ao relatar um problema, informe o navegador, o formato e a etapa em que ocorreu. Não é preciso enviar fotos de clientes.",
+      contactCta: "Falar com Divy",
       privacyPolicyLink: "Leia nossa política de privacidade completa",
     },
     contactUs: {
@@ -2120,7 +1990,7 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       description: "Política de privacidade do Make Contact Sheet. Todo o processamento de imagem roda localmente no navegador sem envio para servidores.",
       breadcrumbsTitle: "Política de privacidade",
       heroTitle: "Política de privacidade",
-      lastUpdated: "Última atualização: Agosto de 2026",
+      lastUpdated: "Atualizado em 30 de dezembro de 2026",
       sections: [
         {
           title: "1. Visão geral e compromisso de privacidade",
@@ -2138,20 +2008,23 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
           bullets: [
             "Não criamos nem armazenamos contas de usuário, senhas ou dados de login.",
             "Não coletamos, visualizamos nem mantemos arquivos de imagem ou fotos.",
-            "Não analisamos nem transmitimos dados EXIF embutidos (GPS, número de série da câmera, datas).",
+            "O navegador lê os dados EXIF localmente para mostrar informações da câmera. Não enviamos esses dados ao servidor.",
             "Não rastreamos seleções individuais de fotos nem triagens de clientes.",
           ],
         },
         {
           title: "3. Armazenamento local e arquivos de projeto",
           content: [
+            "O navegador pode salvar o tema, a paleta e as preferências do tutorial neste dispositivo.",
             "Ao exportar um arquivo de projeto (.makecontactsheet.json), ele é gerado pelo seu navegador e salvo no seu computador. Ao ser reaberto, é lido apenas localmente para recuperar a configuração.",
           ],
         },
         {
-          title: "4. Serviços de terceiros e estatísticas de uso",
+          title: "4. Análise, publicidade e escolhas",
           content: [
-            "Podemos utilizar ferramentas de métricas enxutas e focadas em privacidade para avaliar estatísticas agregadas (como total de visitas e navegadores utilizados). Nenhum arquivo de mídia ou identificador pessoal é enviado nesses registros.",
+            "Usamos o Google Analytics para entender as visitas. Ele pode usar cookies, identificadores do dispositivo, endereços das páginas e informações do navegador. As fotos são processadas separadamente no seu dispositivo.",
+            "Se ativarmos o AdSense, o Google e outros parceiros poderão usar cookies para exibir e medir anúncios com base nas visitas a este e a outros sites. Quando necessário, pediremos seu consentimento antes de usar esses cookies.",
+            "<a class=\"underline\" href=\"https://policies.google.com/technologies/partner-sites\">Uso de dados pelo Google</a> · <a class=\"underline\" href=\"https://myadcenter.google.com/\">Gerenciar anúncios personalizados</a> · <a class=\"underline\" href=\"https://optout.aboutads.info/\">Outras opções de publicidade</a>",
           ],
         },
         {
@@ -2402,12 +2275,13 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
         },
         {
           feature: "Pricing Model",
+          id: "pricing",
           icon: "💰",
           mcs: "Free, no account",
           mcsHighlight: "lime",
-          ps: "~$20-$55/month",
-          canva: "Freemium ($13/mo)",
-          vizua: "Free (50 imgs max)",
+          ps: "Subscription",
+          canva: "Free and paid plans",
+          vizua: "Check current plan limits",
         },
       ],
       section1Title: "Understanding Photoshop Contact Sheet II",
@@ -2462,45 +2336,16 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       badge: "ENGINEERING & MISSION",
       heroTitle: "About ",
       heroHighlight: "Make Contact Sheet",
-      heroLead: "Building the fastest, most private browser-first workspace for photo contact sheets, mood boards, and client proofing.",
-      missionTitle: "Our Mission & Purpose",
-      missionP1: "Make Contact Sheet was founded by software engineers and working commercial photographers to solve a persistent friction in visual production: why does creating a simple, filename-accurate contact sheet or client proof package require expensive monthly subscriptions, slow catalog indexing, or privacy-compromising cloud uploaders?",
-      missionP2: "We believe photographers, art directors, graphic designers, and visual creators deserve lightweight, dedicated studio instruments that respect client confidentiality, execute at the raw hardware speed of modern client devices, and get completely out of the way of the creative process.",
-      archTitle: "The Local-First Privacy Architecture",
-      archP1: "Unlike conventional SaaS web applications that funnel user photographs into centralized remote cloud storage buckets, Make Contact Sheet is fundamentally engineered as a 100% client-side application.",
-      archP2: "When you drag a 500-photo commercial shoot or unreleased client portrait session into Make Contact Sheet:",
-      archBullets: [
-        {
-          bold: "Zero Network Transfer:",
-          text: "Every byte of raw pixel bitmap data, camera filename text, and technical EXIF metadata is decoded and rendered directly within your local browser sandbox using HTML5 Canvas.",
-        },
-        {
-          bold: "Zero Server Storage:",
-          text: "We operate zero backend image processing servers. Your confidential client assets never touch a remote hard drive, third-party AI training pipeline, or cloud database.",
-        },
-        {
-          bold: "Instant Execution:",
-          text: "Because there are no multi-gigabyte upload or download queues, image rendering, grid formatting, and 300 DPI PDF generation happen immediately at hardware speed.",
-        },
-      ],
-      commitmentsTitle: "Core Studio Commitments",
-      commitments: [
-        {
-          bold: "Zero Account Gates:",
-          text: "Full workspace capabilities, template presets, and high-resolution exports are accessible without mandatory account registration or paywalls.",
-        },
-        {
-          bold: "Strict Metadata Integrity:",
-          text: "Original camera filenames, exposure timestamps, and lens parameters are preserved without arbitrary truncation.",
-        },
-        {
-          bold: "Zero Telemetry on User Media:",
-          text: "We collect zero analytics or telemetry on image contents, file names, or client proof selections.",
-        },
-      ],
-      communityTitle: "Open Community & Feedback",
-      communityP: "Make Contact Sheet is an evolving project shaped directly by feedback from professional studios, film laboratories, editorial retouchers, and independent photographers worldwide. We continually introduce new layout presets, color palettes, and workflow bridges based on real-world production requirements.",
-      contactCta: "Have feedback or template requests? Contact our team",
+      heroLead: "Built and maintained by Divy Yadav",
+      missionTitle: "Why put filenames under photos?",
+      missionP1: "When two frames look almost identical, “the one on the left” only makes sense until someone changes the order. A contact sheet puts a filename under each preview so you can find the exact frame a client picked.",
+      missionP2: "Try it with four photos. Turn on filename labels and export a PDF. Ask someone to pick a frame and see if you can find the original using just the name on the sheet.",
+      archTitle: "What you share",
+      archP1: "Your browser processes the photos on your device. You can make a sheet without creating an account or uploading your originals.",
+      archP2: "Before you send a PDF or HTML gallery, check the previews, filenames and notes. Anyone with a copy can see the information in the file.",
+      communityTitle: "Feedback and support",
+      communityP: "If something goes wrong, tell me which browser and file format you used and which step failed. You can leave client photos out of the report.",
+      contactCta: "Contact Divy",
       privacyPolicyLink: "Read our full Privacy Policy",
     },
     contactUs: {
@@ -2522,7 +2367,7 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
       description: "Make Contact Sheet privacy policy. All image processing runs locally in your browser. No photos are uploaded to external servers.",
       breadcrumbsTitle: "Privacy Policy",
       heroTitle: "Privacy Policy",
-      lastUpdated: "Last Updated: August 2026",
+      lastUpdated: "Last updated December 30, 2026",
       sections: [
         {
           title: "1. Overview & Core Privacy Guarantee",
@@ -2540,20 +2385,23 @@ export const TEMPLATES_AND_COMPANY_DATA: Record<Locale, TemplatesAndCompanyPageD
           bullets: [
             "We do not collect or store user accounts, passwords, or login credentials.",
             "We do not collect, view, or retain uploaded image files or photos.",
-            "We do not inspect or transmit embedded EXIF camera data (GPS, camera serials, timestamps).",
+            "Your browser reads EXIF data locally for features such as camera labels. We do not upload this data.",
             "We do not track individual photo selections or client review statuses.",
           ],
         },
         {
           title: "3. Local Storage and Session Manifests",
           content: [
+            "Your browser can remember your theme, palette and tutorial preferences on this device.",
             "If you choose to export a project manifest (.makecontactsheet.json), this file is generated client-side and saved directly to your local file system. When re-opened, it is read entirely within your browser to restore layout parameters.",
           ],
         },
         {
-          title: "4. Third-Party Services & Analytics",
+          title: "4. Analytics, advertising and choices",
           content: [
-            "We may use minimal, privacy-respecting website analytics to track coarse aggregated statistics (such as total page visits and browser operating systems). No media files or user identifiers are ever included in telemetry events.",
+            "We use Google Analytics to understand visits. It may use cookies, device identifiers, page addresses and browser information. Photo files are processed separately on your device.",
+            "If we enable AdSense, Google and other advertising partners may use cookies to serve and measure ads based on visits to this and other sites. Where required, we will ask for consent before using these cookies.",
+            "<a class=\"underline\" href=\"https://policies.google.com/technologies/partner-sites\">Google data use</a> · <a class=\"underline\" href=\"https://myadcenter.google.com/\">Manage personalized ads</a> · <a class=\"underline\" href=\"https://optout.aboutads.info/\">Other advertising choices</a>",
           ],
         },
         {

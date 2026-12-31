@@ -210,7 +210,7 @@ export const METADATA_REGISTRY: Record<string, RouteMetadata> = {
   },
   '/free-8x10-photo-prints': {
     title: '8×10 Photo Print Saver — Free Multi-Photo Layout Tool',
-    description: 'Fit multiple photos on an 8×10 print for cheap drugstore printing. Combine 5×7s, 4×5s, or wallets at 300 DPI. Free and private.',
+    description: 'Arrange two, four or eight photos on one 8×10 sheet. Check trim sizes and export a 2400 × 3000 pixel print layout for home or lab printing.',
     canonical: `${SITE_URL}/free-8x10-photo-prints`,
     robots: 'index, follow',
     ogType: 'website',
@@ -234,7 +234,7 @@ export const METADATA_REGISTRY: Record<string, RouteMetadata> = {
   },
   '/white-label-client-gallery': {
     title: 'White-Label Client Photo Gallery — Free Proofing Portal',
-    description: 'Build branded client photo proofing portals with your studio logo and colors. No monthly fees, no cloud limits, and 100% private.',
+    description: 'Build branded client photo proofing portals with your studio logo and colors. Export an HTML file with previews, ratings and notes to share with your client.',
     canonical: `${SITE_URL}/white-label-client-gallery`,
     robots: 'index, follow',
     ogType: 'website',

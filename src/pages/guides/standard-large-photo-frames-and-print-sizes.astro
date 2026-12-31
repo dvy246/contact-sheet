@@ -7,6 +7,7 @@ import HighlightText from '../../components/ui/HighlightText.astro';
 import { METADATA_REGISTRY } from '../../lib/seo/metadata';
 import { buildHowToSchema, buildFAQSchema } from '../../lib/seo/schemaGenerator';
 
+import { LARGE_FRAMES_GUIDE_DATA } from '../../i18n/data/guidesData';
 const meta = METADATA_REGISTRY['/guides/standard-large-photo-frames-and-print-sizes'];
 
 const steps = [
@@ -55,7 +56,7 @@ const faqs = [
   },
   {
     question: 'How can I print multiple photos onto one large poster frame to save money?',
-    answer: 'You can gang multiple 4×5, 5×7, or 8×10 images onto a single 16×20 or 24×36 poster canvas in Make Contact Sheet. Retail print labs like Walgreens, CVS, and Walmart offer large poster prints at deep discounts (often $10–$18 with coupons), saving up to 70% compared to ordering individual prints.',
+    answer: LARGE_FRAMES_GUIDE_DATA.en.faqs.at(-1)!.answer,
   },
 ];
 

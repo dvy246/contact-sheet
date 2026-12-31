@@ -83,11 +83,11 @@ const schemas = [
             <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
             <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
           </div>
-          <div class="text-[11px] font-mono text-workspace-muted font-medium">Large Print Studio · 11×14, 16×20 &amp; 24×36 Presets</div>
+          <div class="text-[11px] font-mono text-workspace-muted font-medium">{data.breadcrumbName} · 24×36</div>
           <div class="w-12"></div>
         </div>
 
-        <WorkspaceApp />
+        <WorkspaceApp initialLayout="preset/poster-24x36-gang" />
       </div>
     </div>
   </section>
@@ -133,15 +133,10 @@ const schemas = [
                   <div class="font-mono text-marketing-muted">{spec.dpi150}</div>
                 </div>
                 <div>
-                  <div class="text-[11px] text-marketing-muted font-medium">{locale === 'es' ? 'Capacidad combinada:' : locale === 'de' ? 'Kapazität:' : locale === 'fr' ? 'Capacité :' : locale === 'ja' ? '面付け枚数：' : 'Capacidade:'}</div>
+                  <div class="text-[11px] text-marketing-muted font-medium">{locale === 'es' ? 'Cuadrícula' : locale === 'de' ? 'Raster' : locale === 'fr' ? 'Grille' : locale === 'ja' ? '配置' : 'Grade'}</div>
                   <div class="font-semibold text-accent-ink">{spec.capacity}</div>
                 </div>
               </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-marketing-border/60 text-[11px] text-marketing-muted flex items-center gap-1.5">
-              <Icon name="check" size={13} class="text-emerald-500 shrink-0" />
-              <span>{spec.labs}</span>
             </div>
           </div>
         ))}
@@ -185,11 +180,6 @@ const schemas = [
 
     <h3>{data.proseH3_1}</h3>
     <p>{data.proseP3}</p>
-    <ul>
-      {data.proseBullets.map((bullet) => (
-        <li>{bullet}</li>
-      ))}
-    </ul>
 
     <h3>{data.proseH3_2}</h3>
     <p>{data.proseP4}</p>

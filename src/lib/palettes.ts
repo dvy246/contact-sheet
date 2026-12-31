@@ -1,5 +1,5 @@
 /**
- * Header colour palettes ("flavours"). Truffle is the site default and sets no
+ * Header colour palettes ("flavours"). Studio is the site default and sets no
  * `data-palette` attribute; the others are applied by `html[data-palette]`
  * rules generated into `src/styles/palettes.css`.
  *
@@ -9,9 +9,10 @@
  *
  * The ids are mirrored in BaseLayout's inline anti-flash script allowlist.
  */
-export const DEFAULT_PALETTE = 'truffle';
+export const DEFAULT_PALETTE = 'studio';
 
 export const PALETTES = [
+  { id: 'studio', labelKey: 'flavourStudio', accent: '#0070d5', cream: '#f5f5f5', cocoa: '#1b1b1d' },
   { id: 'truffle', labelKey: 'flavourTruffle', accent: '#9c5a1c', cream: '#f5eee5', cocoa: '#251a15' },
   { id: 'pistachio', labelKey: 'flavourPistachio', accent: '#4f822c', cream: '#edf1e8', cocoa: '#1b1e15' },
   { id: 'strawberry', labelKey: 'flavourStrawberry', accent: '#ca4568', cream: '#f8ebee', cocoa: '#25191c' },

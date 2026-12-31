@@ -2,7 +2,8 @@
  * the Chocolate Truffle token at the same OKLCH lightness with the flavour's
  * hue/chroma, and accent lightness is solved so white-on-accent, accent-ink,
  * text and muted all clear WCAG AA (4.5:1) on every surface they sit on.
- * Truffle itself is the default (no data-palette) and lives in global.css. */
+ * Studio is the default (no data-palette) and lives in global.css; the
+ * hand-written Truffle block is at the bottom of this file. */
 
 html[data-palette="pistachio"] {
   --accent: #4f822c;
@@ -626,4 +627,104 @@ html.dark[data-palette="butterscotch"] {
   --dropzone-hover-bottom: #0d0805;
   --accent-ink: #F4AE52;
   --accent-ink-rgb: 244 174 82;
+}
+
+/* Chocolate Truffle — the pre-redesign default, kept as a selectable flavour.
+ * Hand-written (not generated): values are the original global.css tokens.
+ * The default site is now the neutral "studio" look in global.css. */
+html:not(.dark)[data-palette="truffle"] {
+
+  /* 60% — Light marketing canvas: cream, the pale end of the chocolate-truffle
+     range. Warm-tinted rather than pure grey so the neutrals share an undertone
+     with the caramel accent instead of fighting it. */
+  --marketing-bg: #fbf7f2;
+  --marketing-panel: #ffffff;
+  --marketing-surface: #f5eee5;
+  --marketing-surface-hover: #ede2d5;
+  /* 30% — cocoa structure */
+  --marketing-border: #e7d9c9;
+  --marketing-border-subtle: #f3eae0;
+  --marketing-text: #2a1a12;
+  --marketing-muted: #7a6353;
+
+  /* Light Workspace Tokens */
+  --workspace-bg: #f5eee5;
+  --workspace-panel: #fffdfa;
+  --workspace-surface: #fbf7f2;
+  --workspace-surface-hover: #ede2d5;
+  --workspace-border: #dcc9b5;
+  --workspace-border-subtle: #ede2d5;
+  --workspace-text: #2a1a12;
+  --workspace-muted: #7a6353;
+
+  /* Elevation — light. Soft, close, multi-layer: depth without grey haze. The
+     shadow is tinted with the cocoa text colour, not neutral black, so it reads
+     as shade on warm paper. */
+  --elevation-card:
+    0 1px 2px -1px rgba(59, 36, 24, 0.07),
+    0 4px 12px -4px rgba(59, 36, 24, 0.08);
+  --elevation-card-hover:
+    0 2px 4px -2px rgba(59, 36, 24, 0.1),
+    0 12px 28px -8px rgba(59, 36, 24, 0.14),
+    0 0 0 1px rgb(var(--accent-rgb) / 0.2);
+  --accent-ink: #9c5a1c;
+  --accent-ink-rgb: 156 90 28;
+  --accent-glow-border: rgb(var(--accent-ink-rgb) / 0.5);
+  --accent-green: #c5f83a;
+
+  /* Accent fills are the same in both modes. They live here as variables —
+     not as literals in @theme — so a header palette (html[data-palette]) can
+     swap the whole 10% without touching markup. --accent-rgb is the light
+     tint as a space-separated triplet, for translucent glows. */
+  --accent: #9c5a1c;
+  --accent-hover: #824a16;
+  --accent-dark: #6b3c12;
+  --accent-light: #c98a46;
+  --accent-rgb: 201 138 70;
+
+  /* Surfaces that sit outside the 8-step neutral scale. */
+  --light-table-bg: #e8dcce;
+  --dropzone-hover-top: #fffaf4;
+  --dropzone-hover-bottom: #fbf2e7;
+}
+html.dark[data-palette="truffle"] {
+  /* 60% — Dark marketing canvas: dark chocolate. Deep enough to stay a true
+     backdrop, but on a brown undertone so it belongs to the same family as the
+     cream neutrals and the caramel accent. */
+  --marketing-bg: #120c09;
+  --marketing-panel: #1b1310;
+  --marketing-surface: #251a15;
+  --marketing-surface-hover: #32231c;
+  /* 30% — cocoa structure */
+  --marketing-border: #3a2921;
+  --marketing-border-subtle: #1f1613;
+  --marketing-text: #fbf6f0;
+  --marketing-muted: #b39c89;
+
+  /* Dark Workspace Tokens (Truffle Light-Table) */
+  --workspace-bg: #120c09;
+  --workspace-panel: #1a1210;
+  --workspace-surface: #251a15;
+  --workspace-surface-hover: #32231c;
+  --workspace-border: #3a2921;
+  --workspace-border-subtle: #1f1613;
+  --workspace-text: #fbf6f0;
+  --workspace-muted: #b39c89;
+
+  /* Elevation — dark. Deeper and wider: on dark chocolate, shadow reads as
+     recession, so the lit hairline in .card-surface::before does the lifting. */
+  --elevation-card:
+    0 1px 2px 0 rgba(0, 0, 0, 0.5),
+    0 8px 24px -12px rgba(0, 0, 0, 0.7);
+  --elevation-card-hover:
+    0 2px 6px 0 rgba(0, 0, 0, 0.55),
+    0 18px 40px -14px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgb(var(--accent-ink-rgb) / 0.22);
+  --accent-ink: #d99a4e;
+  --accent-ink-rgb: 217 154 78;
+  --accent-green: #b2eb1e;
+
+  --light-table-bg: #0d0806;
+  --dropzone-hover-top: #20150f;
+  --dropzone-hover-bottom: #0d0806;
 }

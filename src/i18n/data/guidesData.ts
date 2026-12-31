@@ -1,4 +1,5 @@
 import type { Locale } from '../config';
+import { COLLAGE_TEMPLATES, CONTACT_SHEET_PRESETS } from '../../lib/engine/templates';
 
 export interface GuideStep {
   name: string;
@@ -627,8 +628,8 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       {
         "criteria": "Cost & Licensing",
         "tool": "100% Free, no account",
-        "lightroom": "$19.99+/mo Creative Cloud",
-        "photoshop": "$20.99+/mo Creative Cloud"
+        "lightroom": "Subscription",
+        "photoshop": "Subscription"
       }
     ],
     "psychologyHeading": "Client Proofing Psychology: Eliminating Selection Bottlenecks",
@@ -653,7 +654,7 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       "title": "Ready to Generate Your Contact Sheets?",
       "text": "Process unlimited photos with zero cloud uploads. Create print-ready 300 DPI PDFs, customize grid margins, and preserve camera filenames locally.",
       "btnPrimary": "Launch Contact Sheet Maker",
-      "btnSecondary": "Explore 21 Layout Presets"
+      "btnSecondary": `Explore ${CONTACT_SHEET_PRESETS.length} Layout Presets`
     },
     "faqHeading": "Frequently Asked Questions",
     "faqSub": "Practical answers regarding contact sheet generation, paper dimensions, and Lightroom integrations.",
@@ -797,8 +798,8 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       {
         "criteria": "Coste y suscripción",
         "tool": "100% gratis, sin cuenta",
-        "lightroom": "19,99+ €/mes Creative Cloud",
-        "photoshop": "20,99+ €/mes Creative Cloud"
+        "lightroom": "Suscripción",
+        "photoshop": "Suscripción"
       }
     ],
     "psychologyHeading": "Psicología de selección con clientes: eliminación de cuellos de botella",
@@ -823,7 +824,7 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       "title": "¿Listo para crear tus hojas de contactos?",
       "text": "Procesa fotos ilimitadas sin subir nada a la nube. Genera PDF a 300 DPI listos para imprimir, personaliza márgenes y conserva los nombres de archivo localmente.",
       "btnPrimary": "Abrir creador de hojas de contactos",
-      "btnSecondary": "Explorar 21 plantillas de diseño"
+      "btnSecondary": `Explorar ${CONTACT_SHEET_PRESETS.length} plantillas de diseño`
     },
     "faqHeading": "Preguntas frecuentes",
     "faqSub": "Respuestas prácticas sobre generación de hojas de prueba, tamaños de papel e integración con Lightroom.",
@@ -967,8 +968,8 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       {
         "criteria": "Kosten & Lizenzierung",
         "tool": "100% kostenlos, ohne Konto",
-        "lightroom": "Ab 19,99 €/Monat Creative Cloud",
-        "photoshop": "Ab 20,99 €/Monat Creative Cloud"
+        "lightroom": "Abonnement",
+        "photoshop": "Abonnement"
       }
     ],
     "psychologyHeading": "Auswahlpsychologie mit Kunden: Engpässe vermeiden",
@@ -993,7 +994,7 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       "title": "Bereit für Ihre Kontaktabzüge?",
       "text": "Verarbeiten Sie unbegrenzt viele Fotos ohne Cloud-Upload. Erstellen Sie druckfertige 300-DPI-PDFs, passen Sie Ränder an und behalten Sie Dateinamen lokal bei.",
       "btnPrimary": "Kontaktabzug-Studio öffnen",
-      "btnSecondary": "21 Layout-Vorlagen ansehen"
+      "btnSecondary": `${CONTACT_SHEET_PRESETS.length} Layout-Vorlagen ansehen`
     },
     "faqHeading": "Häufig gestellte Fragen",
     "faqSub": "Praxisnahe Antworten zu Kontaktabzügen, Druckauflösungen und der Integration in Lightroom.",
@@ -1137,8 +1138,8 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       {
         "criteria": "Tarification et abonnement",
         "tool": "100% gratuit, sans compte",
-        "lightroom": "19,99+ €/mois Creative Cloud",
-        "photoshop": "20,99+ €/mois Creative Cloud"
+        "lightroom": "Abonnement",
+        "photoshop": "Abonnement"
       }
     ],
     "psychologyHeading": "Psychologie du tri client : lever les blocages de sélection",
@@ -1163,7 +1164,7 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       "title": "Prêt à créer vos planches contact ?",
       "text": "Traitez un nombre illimité de photos sans chargement cloud. Générez des PDF 300 DPI prêts à l'impression et préservez vos noms de fichiers localement.",
       "btnPrimary": "Lancer l'outil Planche Contact",
-      "btnSecondary": "Explorer les 21 modèles"
+      "btnSecondary": `Explorer les ${CONTACT_SHEET_PRESETS.length} modèles`
     },
     "faqHeading": "Foire aux questions",
     "faqSub": "Réponses utiles sur la création de planches contact, les formats papier et l'intégration Lightroom.",
@@ -1307,8 +1308,8 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       {
         "criteria": "利用料金とサブスクリプション",
         "tool": "完全無料・登録不要",
-        "lightroom": "Creative Cloud月額課金",
-        "photoshop": "Creative Cloud月額課金"
+        "lightroom": "サブスクリプション",
+        "photoshop": "サブスクリプション"
       }
     ],
     "psychologyHeading": "クライアント選定の心理学：曖昧な指示の排除",
@@ -1333,7 +1334,7 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       "title": "今すぐコンタクトシートを作成しませんか？",
       "text": "クラウドへの写真アップロードなし。枚数無制限で300 DPI印刷用PDFを作成し、ファイル名を正確に維持します。",
       "btnPrimary": "コンタクトシート作成を開く",
-      "btnSecondary": "21種類のプリセットを見る"
+      "btnSecondary": `${CONTACT_SHEET_PRESETS.length}種類のプリセットを見る`
     },
     "faqHeading": "よくある質問",
     "faqSub": "コンタクトシート作成、印刷解像度、Lightroom連携に関する実用的な回答です。",
@@ -1477,8 +1478,8 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       {
         "criteria": "Custo e assinatura",
         "tool": "100% grátis, sem conta",
-        "lightroom": "Mensalidade Creative Cloud",
-        "photoshop": "Mensalidade Creative Cloud"
+        "lightroom": "Assinatura",
+        "photoshop": "Assinatura"
       }
     ],
     "psychologyHeading": "Psicologia da seleção com clientes: eliminando ambiguidades",
@@ -1503,7 +1504,7 @@ export const CONTACT_SHEET_GUIDE_DATA: Record<Locale, ContactSheetGuideData> = {
       "title": "Pronto para criar suas folhas de contato?",
       "text": "Processe fotos ilimitadas sem uploads na nuvem. Gere PDFs em 300 DPI para impressão e mantenha os nomes de arquivo originais localmente.",
       "btnPrimary": "Abrir criador de folhas de contato",
-      "btnSecondary": "Explorar 21 modelos"
+      "btnSecondary": `Explorar ${CONTACT_SHEET_PRESETS.length} modelos`
     },
     "faqHeading": "Perguntas frequentes",
     "faqSub": "Respostas práticas sobre criação de folhas de prova, resolução para impressão e sincronização com o Lightroom.",
@@ -2568,9 +2569,9 @@ export const PHOTO_COLLAGE_GUIDE_DATA: Record<Locale, PhotoCollageGuideData> = {
     "cta": {
       "badge": "FREE IN-BROWSER WORKBENCH",
       "title": "Ready to Create Your Photo Collage?",
-      "text": "Choose from 18 curated geometric templates, adjust gallery borders, and export crisp 4K lossless images with zero watermarks.",
+      "text": `Choose from ${COLLAGE_TEMPLATES.length} curated geometric templates, adjust gallery borders, and export crisp 4K lossless images with zero watermarks.`,
       "btnPrimary": "Launch Collage Maker",
-      "btnSecondary": "Browse 18 Collage Templates"
+      "btnSecondary": `Browse ${COLLAGE_TEMPLATES.length} Collage Templates`
     },
     "faqHeading": "Frequently Asked Questions",
     "faqSub": "Expert guidance on photo collage composition, aspect ratios, and print resolution.",
@@ -2711,9 +2712,9 @@ export const PHOTO_COLLAGE_GUIDE_DATA: Record<Locale, PhotoCollageGuideData> = {
     "cta": {
       "badge": "ESPACIO DE TRABAJO GRATUITO EN NAVEGADOR",
       "title": "¿Listo para crear tu collage fotográfico?",
-      "text": "Elige entre 18 plantillas geométricas cuidadosamente diseñadas, ajusta los marcos y exporta imágenes 4K sin pérdidas y sin marcas de agua.",
+      "text": `Elige entre ${COLLAGE_TEMPLATES.length} plantillas geométricas cuidadosamente diseñadas, ajusta los marcos y exporta imágenes 4K sin pérdidas y sin marcas de agua.`,
       "btnPrimary": "Abrir creador de collages",
-      "btnSecondary": "Ver 18 plantillas de collage"
+      "btnSecondary": `Ver ${COLLAGE_TEMPLATES.length} plantillas de collage`
     },
     "faqHeading": "Preguntas frecuentes",
     "faqSub": "Orientación técnica sobre composición de collages, proporciones de pantalla y resolución de impresión.",
@@ -2854,9 +2855,9 @@ export const PHOTO_COLLAGE_GUIDE_DATA: Record<Locale, PhotoCollageGuideData> = {
     "cta": {
       "badge": "KOSTENLOSES BROWSER-STUDIO",
       "title": "Bereit für Ihre Fotocollage?",
-      "text": "Wählen Sie aus 18 kuratierten Rastern, passen Sie Passepartouts an und exportieren Sie gestochen scharfe 4K-Bilder ohne Wasserzeichen.",
+      "text": `Wählen Sie aus ${COLLAGE_TEMPLATES.length} kuratierten Rastern, passen Sie Passepartouts an und exportieren Sie gestochen scharfe 4K-Bilder ohne Wasserzeichen.`,
       "btnPrimary": "Collage-Studio öffnen",
-      "btnSecondary": "18 Layout-Vorlagen ansehen"
+      "btnSecondary": `${COLLAGE_TEMPLATES.length} Layout-Vorlagen ansehen`
     },
     "faqHeading": "Häufig gestellte Fragen",
     "faqSub": "Expertenantworten zu Komposition, Seitenverhältnissen und Druckauflösung von Fotocollagen.",
@@ -2997,9 +2998,9 @@ export const PHOTO_COLLAGE_GUIDE_DATA: Record<Locale, PhotoCollageGuideData> = {
     "cta": {
       "badge": "ESPACE DE TRAVAIL GRATUIT EN LIGNE",
       "title": "Prêt à créer votre collage photo ?",
-      "text": "Choisissez parmi 18 modèles géométriques soignés, ajustez les bordures et exportez en 4K sans perte et sans filigrane.",
+      "text": `Choisissez parmi ${COLLAGE_TEMPLATES.length} modèles géométriques soignés, ajustez les bordures et exportez en 4K sans perte et sans filigrane.`,
       "btnPrimary": "Lancer l'outil Collage",
-      "btnSecondary": "Explorer les 18 modèles"
+      "btnSecondary": `Explorer les ${COLLAGE_TEMPLATES.length} modèles`
     },
     "faqHeading": "Foire aux questions",
     "faqSub": "Conseils d'experts sur la composition de collages, les formats d'image et la résolution d'impression.",
@@ -3140,9 +3141,9 @@ export const PHOTO_COLLAGE_GUIDE_DATA: Record<Locale, PhotoCollageGuideData> = {
     "cta": {
       "badge": "完全無料・ブラウザ完結型スタジオ",
       "title": "今すぐ写真コラージュを作りませんか？",
-      "text": "18種類の厳選テンプレートから選び、余白を自由にカスタマイズ。透かしなしの4K可逆圧縮画像として書き出せます。",
+      "text": `${COLLAGE_TEMPLATES.length}種類の厳選テンプレートから選び、余白を自由にカスタマイズ。透かしなしの4K可逆圧縮画像として書き出せます。`,
       "btnPrimary": "コラージュ作成を開く",
-      "btnSecondary": "18種類のテンプレートを見る"
+      "btnSecondary": `${COLLAGE_TEMPLATES.length}種類のテンプレートを見る`
     },
     "faqHeading": "よくある質問",
     "faqSub": "写真コラージュの構図、縦横比、印刷解像度に関するプロの回答です。",
@@ -3283,9 +3284,9 @@ export const PHOTO_COLLAGE_GUIDE_DATA: Record<Locale, PhotoCollageGuideData> = {
     "cta": {
       "badge": "ESTÚDIO GRATUITO NO NAVEGADOR",
       "title": "Pronto para criar sua colagem de fotos?",
-      "text": "Escolha entre 18 modelos geométricos selecionados, ajuste molduras e exporte arquivos em 4K sem perdas e sem marcas d'água.",
+      "text": `Escolha entre ${COLLAGE_TEMPLATES.length} modelos geométricos selecionados, ajuste molduras e exporte arquivos em 4K sem perdas e sem marcas d'água.`,
       "btnPrimary": "Abrir criador de colagens",
-      "btnSecondary": "Explorar 18 modelos de colagem"
+      "btnSecondary": `Explorar ${COLLAGE_TEMPLATES.length} modelos de colagem`
     },
     "faqHeading": "Perguntas frequentes",
     "faqSub": "Orientações sobre composição de colagens, proporções de tela e qualidade de impressão.",
@@ -4211,7 +4212,7 @@ export const LARGE_FRAMES_GUIDE_DATA: Record<Locale, LargeFramesGuideData> = {
       },
       {
         "question": "How can I print multiple photos onto one large poster frame to save money?",
-        "answer": "You can gang multiple 4×5, 5×7, or 8×10 images onto a single 16×20 or 24×36 poster canvas in Make Contact Sheet. Retail print labs like Walgreens, CVS, and Walmart offer large poster prints at deep discounts (often $10–$18 with coupons), saving up to 70% compared to ordering individual prints."
+        "answer": "Try a 2×2 grid on a 16×20 inch sheet. Each cell is 8×10 inches only with zero gaps, borders and labels. Check the lab’s crop preview and compare the total including delivery and cutting with four separate prints."
       }
     ],
     "breadcrumbs": {
@@ -4378,7 +4379,7 @@ export const LARGE_FRAMES_GUIDE_DATA: Record<Locale, LargeFramesGuideData> = {
       },
       {
         "question": "¿Cómo puedo combinar varias fotos en un póster grande para ahorrar dinero?",
-        "answer": "Puedes agrupar varias fotos de 4×5, 5×7 u 8×10 pulgadas dentro de un único lienzo de 16×20 o 24×36 en Make Contact Sheet. Los laboratorios comerciales ofrecen precios muy reducidos para pósteres individuales, ahorrando hasta un 70% frente a pedir copias sueltas."
+        "answer": "Prueba una cuadrícula de 2×2 en una hoja de 16×20 pulgadas. Cada celda mide 8×10 solo sin márgenes, separación ni etiquetas. Revisa el recorte y compara el total con envío y corte con cuatro copias sueltas."
       }
     ],
     "breadcrumbs": {
@@ -4545,7 +4546,7 @@ export const LARGE_FRAMES_GUIDE_DATA: Record<Locale, LargeFramesGuideData> = {
       },
       {
         "question": "Wie kann ich mehrere Fotos auf ein großes Poster drucken?",
-        "answer": "In Make Contact Sheet können Sie mehrere 10×15 oder 13×18 cm Bilder auf einer einzigen 50×70 oder 60×90 cm Leinwand als Sammelbogen (Gang Sheet) anordnen und günstig drucken lassen."
+        "answer": "Ein 2×2-Raster auf einem 16×20-Zoll-Bogen ergibt vier Felder von 8×10 Zoll, sofern Rand, Abstand und Beschriftung entfallen. Prüfen Sie den Beschnitt und vergleichen Sie die Kosten inklusive Versand und Zuschnitt mit vier Einzelabzügen."
       }
     ],
     "breadcrumbs": {
@@ -4712,7 +4713,7 @@ export const LARGE_FRAMES_GUIDE_DATA: Record<Locale, LargeFramesGuideData> = {
       },
       {
         "question": "Comment imprimer plusieurs photos sur un seul grand poster pour économiser ?",
-        "answer": "Dans Make Contact Sheet, vous pouvez assembler plusieurs photos 10×15 ou 13×18 cm sur une toile 50×70 ou 60×90 cm (planche d'amalgame) et faire tirer l'ensemble au prix d'un seul poster."
+        "answer": "Sur une feuille de 16×20 pouces, une grille de 2×2 donne quatre cases de 8×10 pouces sans marge, espace ni légende. Vérifiez le cadrage et comparez le coût, livraison et découpe comprises, à celui de quatre tirages séparés."
       }
     ],
     "breadcrumbs": {
@@ -4879,7 +4880,7 @@ export const LARGE_FRAMES_GUIDE_DATA: Record<Locale, LargeFramesGuideData> = {
       },
       {
         "question": "1枚の大型ポスターに複数の写真をまとめて安く印刷できますか？",
-        "answer": "Make Contact Sheetを使えば、16×20や24×36インチのキャンバス上に複数の2L判や六つ切り写真を面付け（ギャングシート化）して、ポスター1枚分の格安料金で印刷できます。"
+        "answer": "16×20インチを縦横2分割すると、余白・間隔・ラベルがない場合に限り、8×10インチの枠が4つできます。注文画面で裁ち落としを確認し、送料と裁断費を含めた総額を個別プリント4枚と比べてください。"
       }
     ],
     "breadcrumbs": {
@@ -5046,7 +5047,7 @@ export const LARGE_FRAMES_GUIDE_DATA: Record<Locale, LargeFramesGuideData> = {
       },
       {
         "question": "Como colocar várias fotos num único pôster para baratear?",
-        "answer": "No Make Contact Sheet, você pode montar várias fotos menores numa única prancha de 50×70 ou 60×90 cm (gang sheet) e imprimir com o valor de um único pôster promocional."
+        "answer": "Em uma folha de 16×20 polegadas, uma grade 2×2 rende quatro espaços de 8×10 sem bordas, intervalos ou legendas. Confira o corte e compare o total com frete e acabamento ao preço de quatro cópias avulsas."
       }
     ],
     "breadcrumbs": {
@@ -5064,7 +5065,7 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
     "badge": "WEDDING WORKFLOW GUIDE · 10 MIN READ",
     "h1Pre": "The Modern Wedding Photography ",
     "h1Highlight": "Proofing Workflow",
-    "lead": "How to ingest, cull, and proof a 3,000+ photo wedding shoot in under two hours. Streamline client selections, preserve exact RAW camera filenames, and eliminate subscription cloud gallery bottlenecks.",
+    "lead": "Group the ceremony, portraits and reception separately. Give the couple a way to identify each photo and test how their picks come back to you.",
     "quickAnswerLabel": "Quick Answer / Standard Studio Workflow",
     "quickAnswerText": "The fastest wedding proofing workflow uses a two-pass local triage model: First, perform a rapid keyboard rejection pass (eliminating missed focus and duplicates using local sharpness scoring). Second, generate a structured, branded PDF contact sheet proof package displaying original camera filenames (_DSC4821.NEF) beneath every frame. Clients highlight their selects, and a single comma-separated text string syncs directly back into Adobe Lightroom Classic’s Library Filter.",
     "stepsHeading": "How do you organize and cull a large wedding shoot step-by-step?",
@@ -5091,43 +5092,33 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "text": "When your client returns their favorite frame numbers or review manifest, copy the comma-separated filename text string and paste it into Lightroom’s Library Filter bar (Text > Filename > Contains) or import the XMP sidecar rating packet for instant 5-star synchronization."
       }
     ],
-    "comparisonHeading": "Why are heavy cloud galleries slowing down wedding client delivery?",
-    "comparisonP1": "For the past decade, wedding photographers relied almost exclusively on subscription cloud gallery platforms (such as Pixieset, ShootProof, or Pic-Time). While functional for final high-res archival delivery, using them for initial proofing introduces severe workflow friction:",
+    "comparisonHeading": "Should you send a proof file or a gallery link?",
+    "comparisonP1": "Ask whether the couple wants to review the photos offline or keep a shared list of favorites.",
     "tableHeaders": {
-      "factor": "Workflow Factor",
-      "tool": "Make Contact Sheet (Local-First)",
-      "cloud": "Traditional Cloud Galleries"
+      "factor": "Decision",
+      "tool": "Make Contact Sheet",
+      "cloud": "Hosted gallery"
     },
     "tableRows": [
       {
-        "factor": "Upload Bandwidth & Time",
-        "tool": "0 Seconds (Instant Browser RAM)",
-        "cloud": "2 to 6 Hours (Gigabyte Cloud Spooling)"
+        "factor": "Delivery",
+        "tool": "Send an exported PDF or HTML file.",
+        "cloud": "Upload previews and share a link."
       },
       {
-        "factor": "Client Privacy & Data Security",
-        "tool": "100% Private (Zero Cloud Ingestion)",
-        "cloud": "Stored on 3rd-Party Cloud Buckets"
+        "factor": "Feedback",
+        "tool": "Ask for filenames or the HTML review file.",
+        "cloud": "Check whether both people can save and export picks."
       },
       {
-        "factor": "Camera Filename Fidelity",
-        "tool": "Preserves Exact RAW Filenames",
-        "cloud": "Often Strips or Re-indexes Filenames"
-      },
-      {
-        "factor": "Lightroom Selection Sync",
-        "tool": "1-Click Filename String or XMP Packet",
-        "cloud": "Requires Plugin or Manual CSV Cross-Check"
-      },
-      {
-        "factor": "Cost & Subscription Fees",
-        "tool": "$0 Free Forever",
-        "cloud": "$25 to $60 / Month recurring"
+        "factor": "Cost",
+        "tool": "Export is free. Check file delivery costs.",
+        "cloud": "Check storage, expiry and fees for your plan."
       }
     ],
-    "comparisonP2": "By decoupling the initial selection proofing phase from the final hi-res download delivery, studios eliminate cloud upload bottlenecks, allowing couples to review proofs while the excitement of their wedding day is fresh.",
+    "comparisonP2": "Ask both partners to select one photo. Check whether you can tell which person picked it and match it to the original.",
     "syncHeading": "How do you sync client proof selections directly into Adobe Lightroom Classic?",
-    "syncP1": "When a couple reviews their proof sheet document, they mark their preferred takes (e.g. 80 photos for the luxury wedding album and 300 photos for color grading). Here is the exact procedure to sync those selections into Adobe Lightroom in under 30 seconds:",
+    "syncP1": "If two cameras used the same filename, narrow the catalog to the right folder before matching selections.",
     "syncSteps": [
       {
         "label": "Receive Filename List",
@@ -5165,8 +5156,8 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "answer": "Professional wedding photographers use a two-pass culling strategy: Pass 1 is an aggressive rejection pass removing out-of-focus shots, lighting test frames, and awkward expressions in under 20 minutes. Pass 2 is an additive selection pass picking the strongest hero frames for color grading and album design."
       },
       {
-        "question": "Why should I send clients a PDF contact sheet instead of a heavy online gallery?",
-        "answer": "Traditional cloud galleries often overwhelm wedding clients with endless scrolling grids of 800+ unorganized files and require complex account logins. A categorized PDF proof sheet offers structured pagination, works offline on any device, and preserves exact camera filenames for error-free album revisions."
+        "question": "When is a PDF useful for a wedding review?",
+        "answer": "Use a PDF when the couple wants to print pages or compare photos offline. Include filenames and ask them to send back a list. For comments on individual frames, consider the interactive HTML file."
       },
       {
         "question": "How does client selection sync back into Adobe Lightroom Classic without manual searching?",
@@ -5197,7 +5188,7 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
     "badge": "GUÍA DE FOTOGRAFÍA DE BODAS · 10 MIN DE LECTURA",
     "h1Pre": "El flujo moderno de ",
     "h1Highlight": "Pruebas en fotografía de bodas",
-    "lead": "Cómo importar, descartar y preparar pruebas de una boda de más de 3.000 fotos en menos de dos horas. Acelera la selección de los novios, conserva los nombres RAW y elimina los cuellos de botella de la nube.",
+    "lead": "Separa la ceremonia, los retratos y la fiesta. Identifica cada foto y prueba cómo recibirás la selección de la pareja.",
     "quickAnswerLabel": "Respuesta rápida / Flujo de trabajo de estudio",
     "quickAnswerText": "El flujo más ágil de selección de bodas utiliza un modelo de triaje local en dos fases: Primero, un descarte rápido por teclado (eliminando fotos desenfocadas y ojos cerrados con ayuda del análisis local de nitidez). Segundo, la generación de un paquete de hojas de contacto en PDF con los nombres originales de cámara (_DSC4821.NEF) bajo cada foto. Los novios marcan sus favoritas y una sencilla cadena de texto separada por comas se sincroniza directamente en el filtro de Adobe Lightroom Classic.",
     "stepsHeading": "¿Cómo organizar y descartar una boda multitudinaria paso a paso?",
@@ -5224,43 +5215,33 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "text": "Cuando los novios envíen sus números elegidos, copia la lista de nombres y pégala en el Filtro de biblioteca de Lightroom (Texto > Nombre de archivo > Contiene) o importa los sidecars XMP para asignar 5 estrellas automáticamente."
       }
     ],
-    "comparisonHeading": "¿Por qué las galerías pesadas en la nube retrasan las entregas?",
-    "comparisonP1": "Durante años, los fotógrafos de bodas han dependido de suscripciones a galerías en la nube (Pixieset, ShootProof, Pic-Time). Aunque útiles para la descarga final, utilizarlas para la fase inicial de selección genera fricción:",
+    "comparisonHeading": "¿Enviar un archivo o un enlace a una galería?",
+    "comparisonP1": "Pregunta si la pareja quiere revisar las fotos sin conexión o compartir una lista de favoritas.",
     "tableHeaders": {
-      "factor": "Factor del flujo",
-      "tool": "Make Contact Sheet (Local)",
-      "cloud": "Galerías tradicionales en la nube"
+      "factor": "Criterio",
+      "tool": "Make Contact Sheet",
+      "cloud": "Galería en línea"
     },
     "tableRows": [
       {
-        "factor": "Tiempo y ancho de banda de subida",
-        "tool": "0 Segundos (RAM local inmediata)",
-        "cloud": "2 a 6 horas de subida en segundo plano"
+        "factor": "Entrega",
+        "tool": "Envía un PDF o un archivo HTML.",
+        "cloud": "Sube las vistas previas y comparte el enlace."
       },
       {
-        "factor": "Privacidad y seguridad del cliente",
-        "tool": "100% Privado (sin ingesta externa)",
-        "cloud": "Archivos alojados en servidores de terceros"
+        "factor": "Selección",
+        "tool": "Pide los nombres de archivo o las selecciones del HTML.",
+        "cloud": "Comprueba si ambos pueden guardar y exportar sus favoritas."
       },
       {
-        "factor": "Fidelidad de nombres de cámara",
-        "tool": "Preserva nombres RAW exactos",
-        "cloud": "A menudo renombra o elimina nombres"
-      },
-      {
-        "factor": "Sincronización con Lightroom",
-        "tool": "1 clic: texto o paquete XMP",
-        "cloud": "Requiere plugins o cotejo manual"
-      },
-      {
-        "factor": "Costes de suscripción",
-        "tool": "0 € Gratis para siempre",
-        "cloud": "25 a 60 € / mes recurrentes"
+        "factor": "Coste",
+        "tool": "Exportar es gratis. Revisa los gastos de envío.",
+        "cloud": "Consulta el espacio, la caducidad y el precio del plan."
       }
     ],
-    "comparisonP2": "Al separar la fase de selección inicial de la entrega final en alta resolución, tu estudio elimina demoras y permite a la pareja revivir la emoción de su boda sin esperas.",
+    "comparisonP2": "Pide a cada persona que elija una foto. Comprueba si puedes identificar quién la eligió y localizar el original.",
     "syncHeading": "¿Cómo sincronizar las fotos elegidas por los novios en Lightroom Classic?",
-    "syncP1": "Cuando la pareja entrega su selección (ej. 80 fotos para el álbum de lujo y 300 para edición cromática), el proceso de sincronización en Lightroom lleva menos de 30 segundos:",
+    "syncP1": "Si dos cámaras repiten nombres de archivo, limita la búsqueda a la carpeta correspondiente.",
     "syncSteps": [
       {
         "label": "Recibir la lista de nombres",
@@ -5298,8 +5279,8 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "answer": "Aplican un descarte en dos pasadas: la Fase 1 es una eliminación rápida en menos de 20 minutos de tomas desenfocadas y ojos cerrados. La Fase 2 es una selección cualitativa de las mejores fotos maestras para el retoque y el álbum."
       },
       {
-        "question": "¿Por qué enviar un PDF de contactos en lugar de una galería online pesada?",
-        "answer": "Las galerías en la nube abruman a las parejas con cientos de imágenes continuas que tardan en cargar y exigen contraseñas. Un PDF ofrece páginas ordenadas, funciona sin internet y muestra nombres de archivo para no equivocarse en el álbum."
+        "question": "¿Cuándo conviene enviar un PDF?",
+        "answer": "Un PDF permite imprimir páginas o comparar fotos sin conexión. Incluye los nombres de archivo y pide una lista. Para comentarios por foto, prueba el HTML interactivo."
       },
       {
         "question": "¿Cómo se sincroniza la selección en Lightroom sin buscar una por una?",
@@ -5330,7 +5311,7 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
     "badge": "HOCHZEITS-WORKFLOW-LEITFADEN · 10 MIN LESEZEIT",
     "h1Pre": "Der moderne ",
     "h1Highlight": "Hochzeitsfotografie-Workflow",
-    "lead": "Wie Sie ein Shooting mit über 3.000 Fotos in unter zwei Stunden sichten, aussortieren und dem Brautpaar vorlegen. Original-Dateinamen beibehalten und Cloud-Ladezeiten eliminieren.",
+    "lead": "Trennen Sie Trauung, Porträts und Feier. Kennzeichnen Sie jedes Bild und testen Sie die Rückgabe der Auswahl.",
     "quickAnswerLabel": "Kurzantwort / Studio-Standardablauf",
     "quickAnswerText": "Der schnellste Workflow für Hochzeitsreportagen setzt auf ein lokales 2-Phasen-Culling: Zuerst werden Fehlschüsse und geschlossene Augen per Tastatur und lokaler Schärfebewertung aussortiert. Danach wird ein gebrandeter PDF-Kontaktabzug mit Original-Dateinamen (_DSC4821.NEF) unter jedem Bild erstellt. Das Brautpaar nennt seine Favoriten und eine kommagetrennte Liste isoliert die RAWs direkt in Lightroom Classic.",
     "stepsHeading": "Große Hochzeitsreportagen Schritt für Schritt sortieren",
@@ -5357,43 +5338,33 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "text": "Sobald die Auswahl vorliegt, fügen Sie die kommagetrennte Dateinamenliste in den Bibliotheksfilter von Lightroom ein oder importieren Sie XMP-Sidecars für automatische 5-Sterne-Bewertungen."
       }
     ],
-    "comparisonHeading": "Warum verlangsamen schwere Cloud-Galerien die Abnahme?",
-    "comparisonP1": "Viele Fotografen nutzen Cloud-Galerien (wie Pixieset oder Pic-Time). Für die finale Auslieferung geeignet, erzeugen sie in der Auswahlphase jedoch unnötige Hürden:",
+    "comparisonHeading": "Datei oder Galerielink verschicken?",
+    "comparisonP1": "Fragen Sie das Paar, ob es offline vergleichen oder eine gemeinsame Favoritenliste führen möchte.",
     "tableHeaders": {
       "factor": "Kriterium",
-      "tool": "Make Contact Sheet (Lokal)",
-      "cloud": "Herkömmliche Cloud-Galerien"
+      "tool": "Make Contact Sheet",
+      "cloud": "Online-Galerie"
     },
     "tableRows": [
       {
-        "factor": "Upload-Dauer & Bandbreite",
-        "tool": "0 Sekunden (Sofortiger Browser-RAM)",
-        "cloud": "2 bis 6 Stunden Uploadzeit"
+        "factor": "Versand",
+        "tool": "PDF oder HTML-Datei versenden.",
+        "cloud": "Vorschauen hochladen und Link teilen."
       },
       {
-        "factor": "Datenschutz & Vertraulichkeit",
-        "tool": "100% Privat (Kein Cloud-Transfer)",
-        "cloud": "Speicherung auf Drittservern"
+        "factor": "Auswahl",
+        "tool": "Dateinamen oder die Auswahl aus der HTML-Datei anfordern.",
+        "cloud": "Prüfen, ob beide Favoriten speichern und exportieren können."
       },
       {
-        "factor": "Erhalt der RAW-Dateinamen",
-        "tool": "Exakte Kameranamen bleiben erhalten",
-        "cloud": "Oft umbenannt oder verkürzt"
-      },
-      {
-        "factor": "Synchronisation mit Lightroom",
-        "tool": "1-Klick-Namensliste oder XMP",
-        "cloud": "Erfordert Plugins oder CSV-Abgleich"
-      },
-      {
-        "factor": "Monatliche Kosten",
-        "tool": "0 € Dauerhaft kostenlos",
-        "cloud": "25 € bis 60 € / Monat"
+        "factor": "Kosten",
+        "tool": "Export kostenlos. Versandkosten prüfen.",
+        "cloud": "Speicherplatz, Laufzeit und Gebühren prüfen."
       }
     ],
-    "comparisonP2": "Indem Sie die Vorauswahl von der finalen Auslieferung trennen, vermeiden Sie Wartezeiten und lassen das Brautpaar die Bilder begutachten, solange die Erinnerung noch ganz frisch ist.",
+    "comparisonP2": "Bitten Sie beide, je ein Bild zu wählen. Prüfen Sie, wer welches Bild gewählt hat und ob Sie das Original finden.",
     "syncHeading": "Wie synchronisiert man die Auswahl mit Adobe Lightroom Classic?",
-    "syncP1": "Wenn das Paar seine Wunschbilder nennt (z. B. 80 Fotos fürs Album und 300 für die Reportage), dauert der Import in Lightroom unter 30 Sekunden:",
+    "syncP1": "Bei gleichen Dateinamen aus zwei Kameras zuerst den passenden Ordner wählen.",
     "syncSteps": [
       {
         "label": "Dateinamenliste erhalten",
@@ -5431,8 +5402,8 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "answer": "Über ein 2-Phasen-Culling: In Phase 1 werden unscharfe Fotos und geschlossene Augen in unter 20 Minuten gelöscht. In Phase 2 werden gezielt die stärksten Motive für die Bildbearbeitung ausgewählt."
       },
       {
-        "question": "Warum ein PDF-Kontaktabzug statt einer Online-Galerie?",
-        "answer": "Endlose Webalben überfordern Kunden oft. Ein PDF ist strukturiert paginiert, funktioniert offline und zeigt unverwechselbare Dateinamen für das Fotoalbum."
+        "question": "Wann eignet sich ein PDF?",
+        "answer": "Das Paar kann Seiten ausdrucken oder Bilder offline vergleichen. Dateinamen anzeigen und als Liste zurücksenden lassen. Für Kommentare pro Bild eignet sich die HTML-Datei."
       },
       {
         "question": "Wie funktioniert die Lightroom-Synchronisation?",
@@ -5463,7 +5434,7 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
     "badge": "GUIDE PHOTOGRAPHIE DE MARIAGE · 10 MIN DE LECTURE",
     "h1Pre": "Le flux moderne de ",
     "h1Highlight": "Validation en photo de mariage",
-    "lead": "Comment décharger, trier et présenter un mariage de plus de 3 000 photos en moins de deux heures. Préservez les noms de fichiers RAW et supprimez la lenteur des galeries en ligne.",
+    "lead": "Séparez la cérémonie, les portraits et la soirée. Identifiez chaque photo et testez le retour des sélections.",
     "quickAnswerLabel": "Réponse rapide / Méthode standard de studio",
     "quickAnswerText": "Le flux de sélection de mariage le plus rapide repose sur un tri local en deux temps : d'abord, une élimination rapide au clavier (des clichés flous et yeux fermés avec l'aide de l'analyse locale de netteté). Ensuite, la création d'une planche d'épreuves PDF personnalisée mentionnant le nom exact de chaque cliché (_DSC4821.NEF). Les mariés indiquent leurs choix et une simple chaîne de texte filtrera directement les fichiers dans Adobe Lightroom Classic.",
     "stepsHeading": "Comment organiser et trier un grand mariage pas à pas ?",
@@ -5490,43 +5461,33 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "text": "Lorsque le couple vous remet ses numéros favoris, copiez la liste de noms et collez-la dans le filtre de bibliothèque de Lightroom pour isoler les fichiers RAW correspondants."
       }
     ],
-    "comparisonHeading": "Pourquoi les galeries en ligne ralentissent-elles la validation ?",
-    "comparisonP1": "Les photographes utilisent souvent des galeries cloud avec abonnement (Pixieset, ShootProof). Si elles conviennent à la livraison finale, elles créent des frictions pour le tri initial :",
+    "comparisonHeading": "Envoyer un fichier ou un lien vers une galerie ?",
+    "comparisonP1": "Demandez au couple s’il souhaite comparer les photos hors ligne ou partager une liste de favoris.",
     "tableHeaders": {
       "factor": "Critère",
-      "tool": "Make Contact Sheet (Local)",
-      "cloud": "Galeries cloud traditionnelles"
+      "tool": "Make Contact Sheet",
+      "cloud": "Galerie en ligne"
     },
     "tableRows": [
       {
-        "factor": "Bande passante & temps de téléversement",
-        "tool": "0 seconde (traitement local direct)",
-        "cloud": "2 à 6 heures de téléversement"
+        "factor": "Envoi",
+        "tool": "Envoyez un PDF ou un fichier HTML.",
+        "cloud": "Déposez les aperçus et partagez le lien."
       },
       {
-        "factor": "Confidentialité & sécurité des données",
-        "tool": "100% privé (aucun transfert en ligne)",
-        "cloud": "Stocké sur des serveurs tiers"
+        "factor": "Sélection",
+        "tool": "Demandez les noms des fichiers ou la sélection issue du HTML.",
+        "cloud": "Vérifiez si chacun peut enregistrer et exporter ses favoris."
       },
       {
-        "factor": "Intégrité des noms de fichiers RAW",
-        "tool": "Noms boîtier rigoureusement préservés",
-        "cloud": "Fichiers souvent renommés"
-      },
-      {
-        "factor": "Synchronisation avec Lightroom",
-        "tool": "1 clic : liste texte ou paquet XMP",
-        "cloud": "Nécessite des plugins ou vérification manuelle"
-      },
-      {
-        "factor": "Coût & abonnement",
-        "tool": "0 € Gratuit à vie",
-        "cloud": "25 € à 60 € / mois"
+        "factor": "Coût",
+        "tool": "L’export est gratuit. Vérifiez les frais d’envoi.",
+        "cloud": "Consultez la capacité, la durée et le tarif de la formule."
       }
     ],
-    "comparisonP2": "En dissociant la sélection initiale de la livraison finale haute définition, vous gagnez un temps précieux et permettez aux mariés de choisir leurs photos dans l'euphorie du mariage.",
+    "comparisonP2": "Demandez à chacun de choisir une photo. Vérifiez que vous savez qui a choisi chaque photo et que vous retrouvez les originaux.",
     "syncHeading": "Comment synchroniser les choix des mariés dans Lightroom Classic ?",
-    "syncP1": "Quand le couple vous indique sa sélection (ex. 80 photos pour l'album et 300 pour la retouche), l'importation dans Lightroom prend moins de 30 secondes :",
+    "syncP1": "Si deux appareils ont créé des fichiers de même nom, limitez la recherche au dossier concerné.",
     "syncSteps": [
       {
         "label": "Recevoir la liste des fichiers",
@@ -5564,8 +5525,8 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "answer": "La méthode en 2 passes est idéale : la première élimine les photos floues en moins de 20 minutes, la seconde permet de retenir les moments forts pour l'album."
       },
       {
-        "question": "Pourquoi préférer une planche contact PDF à une galerie web ?",
-        "answer": "Un document PDF est paginé avec soin, consultable hors-ligne et affiche les noms réels pour éviter les confusions lors de la confection du livre."
+        "question": "Quand envoyer une planche PDF ?",
+        "answer": "Le couple peut imprimer les pages ou comparer les photos hors ligne. Affichez les noms des fichiers et demandez la liste des choix. Pour commenter chaque image, utilisez le fichier HTML interactif."
       },
       {
         "question": "Comment synchroniser les sélections sans recherche manuelle ?",
@@ -5596,7 +5557,7 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
     "badge": "ウェディング写真ガイド · 読了目安 10分",
     "h1Pre": "プロが実践する",
     "h1Highlight": "ウェディング写真選定ワークフロー",
-    "lead": "3,000枚を超える挙式・披露宴の撮影データを2時間以内に選別・納品準備。新郎新婦の選定をスムーズにし、クラウドアップロードの待ち時間をゼロにします。",
+    "lead": "挙式、記念撮影、披露宴に分けて写真を整理します。各写真を識別できるようにし、選定結果を受け取る手順を試します。",
     "quickAnswerLabel": "クイック回答 / 標準スタジオワークフロー",
     "quickAnswerText": "最速のウェディング写真選定ワークフローは「ローカル2段階セレクト」を採用します：第1段階としてピント判定とショートカットキーで手ブレ・目つぶり写真を高速除外。第2段階として、正確なカメラファイル名（_DSC4821.NEF）を明記したブランド入りPDFプルーフシートを作成します。新郎新婦が選んだ番号をコピーし、カンマ区切りテキストとしてLightroom Classicの検索バーにペーストするだけで即座にRAWデータが同期されます。",
     "stepsHeading": "膨大なウェディング撮影をステップバイステップで選別する手順",
@@ -5623,43 +5584,33 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "text": "返信された選定番号のカンマ区切りテキストをLightroomのライブラリフィルター（テキスト > ファイル名 > 含む）に貼り付けるか、XMPサイドカーで一括星付けします。"
       }
     ],
-    "comparisonHeading": "なぜ大容量クラウドギャラリーは納品を遅らせるのか？",
-    "comparisonP1": "近年のクラウド納品サービス（PixiesetやPic-Timeなど）は完成写真の納品には便利ですが、撮影直後の一次選定用としては大きな負担になります：",
+    "comparisonHeading": "ファイルとギャラリーのリンク、どちらを送る？",
+    "comparisonP1": "オフラインで見比べたいか、お気に入りを二人で共有したいかを確認しましょう。",
     "tableHeaders": {
-      "factor": "比較項目",
-      "tool": "Make Contact Sheet（ローカル完結）",
-      "cloud": "従来のクラウドギャラリー"
+      "factor": "項目",
+      "tool": "Make Contact Sheet",
+      "cloud": "オンラインギャラリー"
     },
     "tableRows": [
       {
-        "factor": "アップロード時間と回線負荷",
-        "tool": "0秒（端末RAMで即時処理）",
-        "cloud": "2〜6時間のアップロード待ち"
+        "factor": "共有",
+        "tool": "PDFまたはHTMLファイルを送付。",
+        "cloud": "プレビューをアップロードし、リンクを共有。"
       },
       {
-        "factor": "顧客プライバシーと安全性",
-        "tool": "100%安全（外部サーバー非経由）",
-        "cloud": "サードパーティのクラウドに保管"
+        "factor": "選定",
+        "tool": "ファイル名の一覧かHTMLから書き出した選定結果を受け取る。",
+        "cloud": "二人ともお気に入りを保存・出力できるか確認。"
       },
       {
-        "factor": "カメラの元ファイル名の保持",
-        "tool": "RAWファイル名を完全に維持",
-        "cloud": "リネームや連番変換される場合あり"
-      },
-      {
-        "factor": "Lightroomとの選定同期",
-        "tool": "1クリックでテキストまたはXMP出力",
-        "cloud": "CSV照合や手動検索が必要"
-      },
-      {
-        "factor": "月額利用料",
-        "tool": "永年完全無料",
-        "cloud": "月額3,000円〜8,000円の継続課金"
+        "factor": "費用",
+        "tool": "書き出しは無料。転送費用は別途確認。",
+        "cloud": "容量、公開期限、料金を確認。"
       }
     ],
-    "comparisonP2": "初期の「写真選定フェーズ」を重たい「高解像度ダウンロード納品」から切り離すことで、新郎新婦の挙式の熱気が冷めないうちに選定シートを届けることができます。",
+    "comparisonP2": "二人に1枚ずつ選んでもらい、誰がどの写真を選んだかと元ファイルを確認してください。",
     "syncHeading": "新郎新婦の選定写真をLightroom Classicへ同期する手順",
-    "syncP1": "アルバム用80枚や現像用300枚の選定リストが届いた際、30秒以内でLightroomに反映させる手順です：",
+    "syncP1": "複数のカメラで同じファイル名がある場合は、対象フォルダーに絞って検索します。",
     "syncSteps": [
       {
         "label": "ファイル名リストの受け取り",
@@ -5697,8 +5648,8 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "answer": "2段階選別が基本です。第1段階でピンボケや目つぶりを徹底的に除外し（約20分）、第2段階でアルバムや現像に回すベストショットをじっくり選びます。"
       },
       {
-        "question": "なぜWebギャラリーではなくPDFコンタクトシートが選ばれるのか？",
-        "answer": "Webギャラリーは枚数が多すぎるとスクロールに疲弊しがちです。整然とページ分けされたPDFならオフラインでも閲覧でき、アルバム制作時のコマ指定が確実になります。"
+        "question": "PDFでの確認が適しているのは？",
+        "answer": "印刷やオフラインでの比較に便利です。ファイル名を載せ、選んだ写真の一覧を返してもらいます。写真ごとにコメントを付ける場合はHTMLが便利です。"
       },
       {
         "question": "選定写真を1枚ずつ探さずにLightroomに反映できますか？",
@@ -5729,7 +5680,7 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
     "badge": "GUIA DE FOTOGRAFIA DE CASAMENTO · 10 MIN DE LEITURA",
     "h1Pre": "O moderno fluxo de ",
     "h1Highlight": "Aprovação em fotografia de casamento",
-    "lead": "Como descarregar, triar e apresentar um casamento de mais de 3.000 fotos em menos de duas horas. Preserve os nomes de arquivo RAW e acabe com a lentidão da nuvem.",
+    "lead": "Separe cerimônia, retratos e festa. Identifique cada foto e teste como receberá as escolhas do casal.",
     "quickAnswerLabel": "Resposta rápida / Fluxo padrão de estúdio",
     "quickAnswerText": "O fluxo de triagem de casamento mais ágil adota um modelo local em duas etapas: Primeiro, um descarte rápido no teclado (eliminando fotos desfocadas e olhos fechados com a ajuda da análise local de nitidez). Segundo, a geração de uma folha de contato em PDF exibindo os nomes reais da câmera (_DSC4821.NEF) sob cada imagem. Os noivos informam seus favoritos e uma lista de nomes em texto filtra os arquivos RAW diretamente no Lightroom Classic.",
     "stepsHeading": "Como organizar e triar casamentos grandes passo a passo",
@@ -5756,43 +5707,33 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "text": "Assim que os noivos retornarem suas escolhas, copie a lista de nomes e cole no Filtro de Biblioteca do Lightroom ou importe o pacote XMP sidecar para marcar 5 estrelas."
       }
     ],
-    "comparisonHeading": "Por que galerias na nuvem atrasam a aprovação dos noivos?",
-    "comparisonP1": "Muitos fotógrafos dependem de galerias online com planos mensais (Pixieset, ShootProof). Embora úteis para entrega final, elas atrasam a fase inicial de escolha:",
+    "comparisonHeading": "Enviar um arquivo ou um link para a galeria?",
+    "comparisonP1": "Pergunte se o casal prefere comparar as fotos offline ou compartilhar uma lista de favoritas.",
     "tableHeaders": {
-      "factor": "Fator",
-      "tool": "Make Contact Sheet (Local)",
-      "cloud": "Galerias tradicionais na nuvem"
+      "factor": "Critério",
+      "tool": "Make Contact Sheet",
+      "cloud": "Galeria online"
     },
     "tableRows": [
       {
-        "factor": "Banda e tempo de upload",
-        "tool": "0 segundos (abertura direta na RAM)",
-        "cloud": "2 a 6 horas de envio para a nuvem"
+        "factor": "Envio",
+        "tool": "Envie um PDF ou arquivo HTML.",
+        "cloud": "Carregue as prévias e compartilhe o link."
       },
       {
-        "factor": "Privacidade e segurança das fotos",
-        "tool": "100% privado (nada sai do seu PC)",
-        "cloud": "Armazenado em servidores de terceiros"
+        "factor": "Seleção",
+        "tool": "Peça os nomes dos arquivos ou a seleção exportada do HTML.",
+        "cloud": "Confira se ambos podem salvar e exportar favoritas."
       },
       {
-        "factor": "Integridade dos nomes de arquivo",
-        "tool": "Preserva nomes RAW originais",
-        "cloud": "Costuma renomear os arquivos"
-      },
-      {
-        "factor": "Sincronização com o Lightroom",
-        "tool": "1 clique: texto ou pacote XMP",
-        "cloud": "Exige plugins ou conferência manual"
-      },
-      {
-        "factor": "Custo de assinatura",
-        "tool": "R$ 0 Gratuito para sempre",
-        "cloud": "R$ 150 a R$ 350 / mês recorrentes"
+        "factor": "Custo",
+        "tool": "A exportação é gratuita. Confira o custo do envio.",
+        "cloud": "Verifique espaço, prazo e preço do plano."
       }
     ],
-    "comparisonP2": "Ao separar a fase de escolha da entrega dos arquivos finais em alta resolução, você agiliza o processo e permite que os noivos façam suas escolhas com a empolgação do casamento ainda recente.",
+    "comparisonP2": "Peça que cada pessoa escolha uma foto. Confira se consegue identificar quem escolheu cada foto e localizar o original.",
     "syncHeading": "Como sincronizar a escolha dos noivos no Lightroom Classic?",
-    "syncP1": "Quando o casal envia a lista de fotos aprovadas (ex.: 80 para o álbum e 300 para o tratamento de cor), o processo no Lightroom leva menos de 30 segundos:",
+    "syncP1": "Se duas câmeras geraram nomes iguais, limite a busca à pasta correspondente.",
     "syncSteps": [
       {
         "label": "Receber a lista de nomes",
@@ -5830,8 +5771,8 @@ export const WEDDING_WORKFLOW_DATA: Record<Locale, WeddingWorkflowData> = {
         "answer": "Utilize a estratégia de duas etapas: na primeira, descarte fotos desfocadas e olhos fechados em 20 minutos. Na segunda, selecione com calma os melhores momentos para o álbum."
       },
       {
-        "question": "Por que usar um PDF de contato em vez de galeria web?",
-        "answer": "Galerias pesadas cansam o cliente com centenas de fotos contínuas. Um PDF estruturado funciona offline e mantém os nomes corretos para montar o álbum."
+        "question": "Quando vale a pena enviar um PDF?",
+        "answer": "O casal pode imprimir páginas ou comparar fotos offline. Inclua os nomes dos arquivos e peça uma lista. Para comentários por foto, experimente o HTML interativo."
       },
       {
         "question": "Como sincronizar sem procurar foto por foto?",
@@ -5867,7 +5808,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
     "h1Highlight": "Proof Books",
     "lead": "Compare luxury heirloom albums, magazine photo books, and working contact sheet proof books. Understand production economics, gutter safety margins, layout geometry, and client delivery strategies.",
     "quickAnswerLabel": "Quick Answer / Comparison Summary",
-    "quickAnswerText": "The difference between a photo album and a proof book lies in intent and density: A large photo album (e.g. 12×12 flush mount) is a luxury heirloom displaying 50 to 80 fully retouched final selects with artistic white space ($200+ print cost). A proof book (or contact sheet book) is a high-density working document displaying 300 to 1,000+ raw thumbnails with verifiable camera filenames ($0 to $15 print cost) designed specifically for client culling and archival indexing.",
+    "quickAnswerText": "A proof book helps a client choose photos. An album presents the final selection. For example, 400 proofs in a 4×5 grid fill 20 pages. The same 20 pages with two finished photos per page hold 40 selections.",
     "stepsHeading": "How do you choose between an album and a proof book for client delivery?",
     "stepsIntro": "Follow this 5-step studio framework to select the right book format, calculate margin bleed tolerances, and export press-ready files:",
     "steps": [
@@ -5892,12 +5833,12 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
         "text": "Export high-resolution 300 DPI multi-page PDF documents for local spiral-bound proofing or high-resolution PNG image spreads calibrated in standard sRGB for commercial pro lab binding."
       }
     ],
-    "matrixHeading": "How do photo album formats compare in cost, capacity, and turnaround?",
-    "matrixP1": "Commercial portrait and wedding studios evaluate four distinct physical book formats when structuring client packages:",
+    "matrixHeading": "What affects the cost of each book format?",
+    "matrixP1": "Compare quotes for the same number of copies. The photo counts below are examples. Your page count and layout determine how many fit.",
     "tableHeaders": {
       "format": "Book Format",
       "capacity": "Photo Capacity",
-      "cost": "Production Cost",
+      "cost": "Cost factors",
       "binding": "Binding Style",
       "purpose": "Primary Purpose"
     },
@@ -5905,28 +5846,28 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       {
         "format": "Flush Mount Album",
         "capacity": "40 – 90 Photos",
-        "cost": "$180 – $450+",
+        "cost": "Cover and mounted spreads",
         "binding": "Thick board pages, seamless layflat",
         "purpose": "Wedding & Heirloom Keepsake"
       },
       {
         "format": "Layflat Photo Book",
         "capacity": "80 – 160 Photos",
-        "cost": "$60 – $140",
+        "cost": "Paper and extra spreads",
         "binding": "Hinged medium paper, 180° open",
         "purpose": "Family & Commercial Lookbook"
       },
       {
         "format": "Magazine / Softcover",
         "capacity": "100 – 250 Photos",
-        "cost": "$20 – $45",
+        "cost": "Page count and print run",
         "binding": "Perfect-bound text-weight paper",
         "purpose": "Editorial Preview & Lookbook"
       },
       {
         "format": "Contact Sheet Proof Book",
         "capacity": "300 – 1,200+ Photos",
-        "cost": "$0 (PDF) or $8 – $18 (Spiral)",
+        "cost": "Printing and spiral binding",
         "binding": "Spiral wire or digital multi-page PDF",
         "purpose": "Client Triage & Archival Index",
         "highlight": true
@@ -5964,7 +5905,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       },
       {
         "question": "How much does it cost to produce a flush-mount album vs a spiral proof book?",
-        "answer": "A professional flush-mount leather wedding album typically costs $150 to $450+ to print at pro labs (and retails to clients for $800 to $2,500). In contrast, a 50-page spiral-bound proof book or digital PDF contact sheet costs between $0 and $15 to produce."
+        "answer": "Ask the lab for a quote including the cover, page count, binding and shipping. Check whether it counts pages or two-page spreads. A PDF exported here is free. A printed proof book adds paper and binding costs."
       },
       {
         "question": "What is the gutter margin safety rule in photo album design?",
@@ -5997,7 +5938,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
     "h1Highlight": "Libros de pruebas",
     "lead": "Compara álbumes de lujo para bodas, fotolibros de revista y libros de contactos de trabajo. Analiza costes de producción, márgenes de seguridad en el lomo y entrega a clientes.",
     "quickAnswerLabel": "Respuesta rápida / Resumen comparativo",
-    "quickAnswerText": "La diferencia entre un álbum de fotos y un libro de pruebas radica en el propósito y la densidad: un álbum fotográfico grande (ej. 30×30 cm con apertura plana) es una pieza de lujo que reúne de 50 a 80 fotos retocadas con diseño artístico (coste de 150 a 400 €). Un libro de pruebas (o cuaderno de contactos) es un documento de trabajo de alta densidad con cientos de miniaturas y nombres de archivo (coste de 0 a 15 €) para que el cliente elija sus fotos.",
+    "quickAnswerText": "El libro de pruebas sirve para elegir fotos. El álbum muestra las elegidas. Con una cuadrícula de 4×5, 400 pruebas ocupan 20 páginas. A dos fotos por página caben 40 fotos finales.",
     "stepsHeading": "¿Cómo elegir entre un álbum y un libro de pruebas?",
     "stepsIntro": "Sigue este esquema de estudio en 5 pasos para seleccionar el soporte idóneo y preparar archivos listos para imprenta:",
     "steps": [
@@ -6022,12 +5963,12 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
         "text": "Genera documentos PDF de varias páginas a 300 DPI para impresión en espiral o pliegos PNG de alta definición en sRGB para laboratorios profesionales."
       }
     ],
-    "matrixHeading": "¿Cómo se comparan los formatos de fotolibros en coste, capacidad y encuadernación?",
-    "matrixP1": "Los estudios profesionales de retrato y boda valoran cuatro opciones físicas al armar sus presupuestos:",
+    "matrixHeading": "¿Qué influye en el coste de cada formato?",
+    "matrixP1": "Compara presupuestos para la misma cantidad de ejemplares. Las cifras son ejemplos y dependen del diseño y del número de páginas.",
     "tableHeaders": {
       "format": "Formato de libro",
       "capacity": "Capacidad de fotos",
-      "cost": "Coste de producción",
+      "cost": "Factores de coste",
       "binding": "Tipo de encuadernación",
       "purpose": "Uso principal"
     },
@@ -6035,28 +5976,28 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       {
         "format": "Álbum Flush Mount (Piel/Madera)",
         "capacity": "40 – 90 Fotos",
-        "cost": "180 – 450+ €",
+        "cost": "Cubierta y pliegos montados",
         "binding": "Hojas rígidas, apertura 180° plana",
         "purpose": "Bodas y piezas de herencia familiar"
       },
       {
         "format": "Fotolibro Layflat (Apertura plana)",
         "capacity": "80 – 160 Fotos",
-        "cost": "60 – 140 €",
+        "cost": "Papel y pliegos adicionales",
         "binding": "Papel semirrígido con bisagra",
         "purpose": "Sesiones familiares y lookbooks"
       },
       {
         "format": "Revista / Tapa blanda",
         "capacity": "100 – 250 Fotos",
-        "cost": "20 – 45 €",
+        "cost": "Páginas y tirada",
         "binding": "Encolado rústico, papel revista",
         "purpose": "Previas editoriales y portafolios"
       },
       {
         "format": "Libro de pruebas (Contact Sheet Book)",
         "capacity": "300 – 1.200+ Fotos",
-        "cost": "0 € (PDF) o 8 – 18 € (Espiral)",
+        "cost": "Impresión y espiral",
         "binding": "Espiral metálica o PDF digital",
         "purpose": "Selección de clientes e índice de archivo",
         "highlight": true
@@ -6094,7 +6035,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       },
       {
         "question": "¿Cuánto cuesta producir un álbum encuadernado frente a un libro en espiral?",
-        "answer": "Un álbum profesional de piel suele costar de 150 a 400 € en laboratorio (y se vende a clientes por 800 a 2.500 €). Un libro de pruebas en espiral de 50 páginas o un PDF cuesta entre 0 y 15 €."
+        "answer": "Pide un presupuesto con cubierta, páginas, encuadernación y envío. Confirma si cobran por página o por doble página. Exportar el PDF aquí es gratis. Imprimirlo y encuadernarlo tiene un coste."
       },
       {
         "question": "¿Qué es la regla del medianil en el diseño de fotolibros?",
@@ -6127,7 +6068,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
     "h1Highlight": "Proof-Bücher",
     "lead": "Vergleichen Sie edle Echtleder-Alben, Magazin-Fotobücher und Arbeits-Proof-Bücher. Verstehen Sie Produktionskosten, Bundsteg-Sicherheitszonen und Kundenübergaben.",
     "quickAnswerLabel": "Kurzantwort / Vergleich im Überblick",
-    "quickAnswerText": "Der Unterschied zwischen einem Fotoalbum und einem Proof-Buch liegt in Zweck und Bilddichte: Ein großes Fotoalbum (z. B. 30×30 cm Layflat) ist ein langlebiges Erbstück mit 50 bis 80 retuschierten Highlights und viel Weißraum (180–450 € Druckkosten). Ein Proof-Buch (oder Kontaktabzugsbuch) ist ein Arbeitsdokument mit 300 bis 1.000+ Fotos und sichtbaren Dateinamen (0–15 € Druckkosten), gedacht für die Auswahl und Archivierung.",
+    "quickAnswerText": "Das Korrekturbuch dient zur Bildauswahl. Das Album zeigt die fertigen Fotos. Bei einem 4×5-Raster passen 400 Vorschaubilder auf 20 Seiten. Bei zwei Bildern pro Seite sind es 40 Fotos.",
     "stepsHeading": "Wie wählt man zwischen Album und Proof-Buch?",
     "stepsIntro": "Folgen Sie diesem 5-Stufen-Leitfaden, um das passende Format zu bestimmen und druckfertige Daten zu erstellen:",
     "steps": [
@@ -6152,12 +6093,12 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
         "text": "Laden Sie mehrseitige 300-DPI-PDFs für den Bürodruck oder hochauflösende PNG-Einzelseiten für Fotofachlabore herunter."
       }
     ],
-    "matrixHeading": "Buchformate im Vergleich: Kosten, Kapazität und Fertigung",
-    "matrixP1": "Fotostudios unterscheiden bei Kundenangeboten vier Buchvarianten:",
+    "matrixHeading": "Was bestimmt die Kosten der Buchformate?",
+    "matrixP1": "Vergleichen Sie Angebote für die gleiche Auflage. Die Bildzahlen sind Beispiele und hängen von Layout und Seitenzahl ab.",
     "tableHeaders": {
       "format": "Buchformat",
       "capacity": "Bildkapazität",
-      "cost": "Produktionskosten",
+      "cost": "Kostenfaktoren",
       "binding": "Bindungsart",
       "purpose": "Haupteinsatzbereich"
     },
@@ -6165,28 +6106,28 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       {
         "format": "Flush-Mount-Album (Echtleder)",
         "capacity": "40 – 90 Fotos",
-        "cost": "180 – 450+ €",
+        "cost": "Einband und kaschierte Doppelseiten",
         "binding": "Starke Kartonseiten, 180° Layflat",
         "purpose": "Hochzeits- & Premium-Erbstücke"
       },
       {
         "format": "Layflat-Fotobuch",
         "capacity": "80 – 160 Fotos",
-        "cost": "60 – 140 €",
+        "cost": "Papier und Zusatzseiten",
         "binding": "Flexibles Papier mit Scharnierfalz",
         "purpose": "Familien- & Business-Lookbooks"
       },
       {
         "format": "Magazin / Softcover",
         "capacity": "100 – 250 Fotos",
-        "cost": "20 – 45 €",
+        "cost": "Seitenzahl und Auflage",
         "binding": "Klebebindung, Magazinpapier",
         "purpose": "Vorschauexemplare & Portfolios"
       },
       {
         "format": "Kontaktabzug-Proof-Buch",
         "capacity": "300 – 1.200+ Fotos",
-        "cost": "0 € (PDF) oder 8 – 18 € (Spirale)",
+        "cost": "Druck und Spiralbindung",
         "binding": "Drahtkammbindung oder Digital-PDF",
         "purpose": "Kundenauswahl & Archivindex",
         "highlight": true
@@ -6224,7 +6165,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       },
       {
         "question": "Was kostet die Produktion?",
-        "answer": "Ein professionelles Leder-Hochzeitsalbum kostet im Fachlabor 150 bis 450 € (Kundenverkaufspreis: 800 bis 2.500 €). Ein 50-seitiges Spiral-Proof-Buch oder PDF kostet 0 bis 15 €."
+        "answer": "Fragen Sie nach Einband, Seitenzahl, Bindung und Versand. Prüfen Sie, ob Einzel- oder Doppelseiten berechnet werden. Der PDF-Export ist hier kostenlos. Für die gedruckte Ausgabe kommen Druck und Bindung hinzu."
       },
       {
         "question": "Was besagt die Bundsteg-Regel?",
@@ -6257,7 +6198,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
     "h1Highlight": "Livres d'épreuves",
     "lead": "Comparez les albums d'art en cuir, les livres magazines et les recueils de planches contact d'épreuves. Maîtrisez les coûts d'impression, les zones de sécurité et la sélection client.",
     "quickAnswerLabel": "Réponse rapide / Synthèse comparative",
-    "quickAnswerText": "La différence entre un album photo et un livre d'épreuves tient à l'objectif et à la densité : un grand album photo (ex. 30×30 cm à ouverture à plat) est une pièce de luxe réunissant 50 à 80 photos retouchées avec un design épuré (180 à 450 € d'impression). Un livre d'épreuves (ou recueil de planches contact) est un document de travail dense regroupant 300 à 1 000+ vignettes avec noms de fichiers (0 à 15 €) pour permettre au client de faire ses choix.",
+    "quickAnswerText": "Le livre d’épreuves permet de choisir les photos. L’album présente la sélection finale. Avec une grille de 4×5, 400 épreuves occupent 20 pages. À deux photos par page, on y place 40 images.",
     "stepsHeading": "Comment choisir entre un album d'art et un livre d'épreuves ?",
     "stepsIntro": "Suivez ce protocole en 5 étapes pour sélectionner la reliure idéale et exporter des fichiers prêts pour l'impression :",
     "steps": [
@@ -6282,12 +6223,12 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
         "text": "Générez un PDF multipage 300 DPI pour impression de bureau ou des planches PNG haute résolution étalonnées en sRGB pour votre laboratoire pro."
       }
     ],
-    "matrixHeading": "Comparatif des formats : Coûts, capacité et façonnage",
-    "matrixP1": "Les studios de portrait et de mariage proposent généralement quatre catégories de livres :",
+    "matrixHeading": "Quels éléments font varier le prix de chaque format ?",
+    "matrixP1": "Comparez les devis pour un même tirage. Les quantités données en exemple dépendent de la mise en page et du nombre de pages.",
     "tableHeaders": {
       "format": "Type de livre",
       "capacity": "Capacité en photos",
-      "cost": "Coût de fabrication",
+      "cost": "Postes de coût",
       "binding": "Type de reliure",
       "purpose": "Usage privilégié"
     },
@@ -6295,28 +6236,28 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       {
         "format": "Album Flush Mount (Prestige)",
         "capacity": "40 – 90 Photos",
-        "cost": "180 – 450+ €",
+        "cost": "Couverture et doubles pages contrecollées",
         "binding": "Pages rigides, ouverture 180° à plat",
         "purpose": "Mariages & Souvenirs d'exception"
       },
       {
         "format": "Livre photo Layflat",
         "capacity": "80 – 160 Photos",
-        "cost": "60 – 140 €",
+        "cost": "Papier et pages supplémentaires",
         "binding": "Papier semi-rigide avec rainure",
         "purpose": "Séances famille & Lookbooks de mode"
       },
       {
         "format": "Magazine / Couverture souple",
         "capacity": "100 – 250 Photos",
-        "cost": "20 – 45 €",
+        "cost": "Pagination et tirage",
         "binding": "Dos carré collé, papier magazine",
         "purpose": "Prévisualisation éditoriale & Démo"
       },
       {
         "format": "Livre d'épreuves (Proof Book)",
         "capacity": "300 – 1 200+ Photos",
-        "cost": "0 € (PDF) ou 8 – 18 € (Spirale)",
+        "cost": "Impression et spirale",
         "binding": "Spirale métallique ou PDF numérique",
         "purpose": "Tri client & Index d'archivage",
         "highlight": true
@@ -6354,7 +6295,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       },
       {
         "question": "Combien coûte un album par rapport à un livre d'épreuves ?",
-        "answer": "Un album cuir haut de gamme coûte de 150 à 450 € chez un façonneur d'art (et se vend de 800 à 2 500 € au client). Un livre d'épreuves de 50 pages à spirale ou PDF coûte entre 0 et 15 €."
+        "answer": "Demandez un devis incluant couverture, pages, reliure et livraison. Vérifiez si le tarif porte sur une page ou une double page. L’export PDF est gratuit ici. Le tirage papier ajoute des frais d’impression et de reliure."
       },
       {
         "question": "Qu'est-ce que la règle du pli central en mise en page d'album ?",
@@ -6387,7 +6328,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
     "h1Highlight": "プルーフブック比較ガイド",
     "lead": "高級本革アルバム、雑誌風フォトブック、高密度コンタクトシート型プルーフブックを徹底比較。製造コスト、ノド余白の安全基準、クライアント納品戦略を解説。",
     "quickAnswerLabel": "クイック回答 / 比較まとめ",
-    "quickAnswerText": "写真アルバムとプルーフブックの決定的な違いは「目的と収録密度」にあります：大型写真アルバム（例：30×30cmのフルフラット製本）は、厳選・レタッチされた50〜80枚の写真を贅沢な余白とともに美しく残す一生モノの記念品です（印刷原価2〜5万円）。一方、プルーフブック（ベタ焼き見本帳）は、300〜1,000枚以上の未加工サムネイルを元ファイル名付きで高密度に並べた、写真選定と長期保管のための実用的な作業資料です（原価0〜2,000円程度）。",
+    "quickAnswerText": "プルーフブックは写真を選ぶための冊子で、アルバムは選んだ写真を見せるためのものです。4列5段なら400枚で20ページ、1ページ2枚なら同じ20ページに40枚入ります。",
     "stepsHeading": "アルバムとプルーフブックの選定・制作5ステップ",
     "stepsIntro": "用途に応じた製本様式の選択から余白計算、印刷所入稿データ作成までのスタジオ標準手順です：",
     "steps": [
@@ -6412,12 +6353,12 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
         "text": "リング製本用のマルチページ300 DPI PDF、またはプロラボの銀塩・デジタルオフセット印刷に適合した高解像度sRGB PNGデータを出力します。"
       }
     ],
-    "matrixHeading": "製本様式ごとのコスト・収録枚数・納期の比較",
-    "matrixP1": "フォトスタジオがクライアントプランを構成する際に比較する4つの主要ブック形態です：",
+    "matrixHeading": "製本形式によって費用はどう変わる？",
+    "matrixP1": "同じ部数で見積もりを比べましょう。掲載枚数は一例で、ページ数と配置によって変わります。",
     "tableHeaders": {
       "format": "製本スタイル",
       "capacity": "収録写真枚数",
-      "cost": "製造原価目安",
+      "cost": "費用の内訳",
       "binding": "製本・綴じ構造",
       "purpose": "主な用途"
     },
@@ -6425,28 +6366,28 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       {
         "format": "フラッシュマウント高級アルバム",
         "capacity": "40 – 90 枚",
-        "cost": "¥25,000 – ¥60,000+",
+        "cost": "表紙と台紙加工",
         "binding": "厚手合紙、180度フラット見開き",
         "purpose": "挙式記念品・一生の宝物"
       },
       {
         "format": "レイフラット・フォトブック",
         "capacity": "80 – 160 枚",
-        "cost": "¥8,000 – ¥20,000",
+        "cost": "用紙と見開きの追加",
         "binding": "ヒンジ付き中厚紙、見開き良好",
         "purpose": "家族写真・ファッションルックブック"
       },
       {
         "format": "ソフトカバー・マガジン",
         "capacity": "100 – 250 枚",
-        "cost": "¥3,000 – ¥7,000",
+        "cost": "ページ数と部数",
         "binding": "無線綴じ、雑誌紙質",
         "purpose": "事前確認・ポートフォリオ"
       },
       {
         "format": "コンタクトシート・プルーフブック",
         "capacity": "300 – 1,200+ 枚",
-        "cost": "¥0（PDF）または ¥1,000 – ¥2,500",
+        "cost": "印刷とリング製本",
         "binding": "リング綴じまたは電子PDF",
         "purpose": "クライアント選定・撮影全コマ保管",
         "highlight": true
@@ -6484,7 +6425,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       },
       {
         "question": "制作費用の目安は？",
-        "answer": "本革の本格アルバムはプロラボ印刷で2万〜5万円以上かかりますが、リング製本のプルーフブックやPDF形式なら0円〜2,000円程度で作成できます。"
+        "answer": "表紙、ページ数、製本、送料を含む見積もりを取り、片面と見開きのどちらが料金単位か確認してください。ここでのPDF出力は無料です。紙の冊子には印刷・製本代がかかります。"
       },
       {
         "question": "製本時の「ノド」に関する注意点とは？",
@@ -6517,7 +6458,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
     "h1Highlight": "Livros de provas",
     "lead": "Compare álbuns de luxo para casamentos, fotolivros estilo revista e cadernos de folhas de contato. Entenda custos de produção, margens de segurança na lombada e entrega aos clientes.",
     "quickAnswerLabel": "Resposta rápida / Resumo comparativo",
-    "quickAnswerText": "A diferença entre um álbum fotográfico e um livro de provas está no propósito e na densidade: um álbum grande (ex.: 30×30 cm com abertura panorâmica) é uma peça de luxo com 50 a 80 fotos tratadas e diagramação limpa (custo de R$ 400 a R$ 1.500). Um livro de provas (proof book) é um documento prático de alta densidade reunindo centenas de fotos com nomes de arquivo (custo de R$ 0 a R$ 50) para o cliente selecionar seus favoritos.",
+    "quickAnswerText": "O livro de provas ajuda a escolher fotos. O álbum apresenta a seleção final. Em uma grade de 4×5, 400 provas ocupam 20 páginas. Com duas fotos por página, cabem 40 imagens finais.",
     "stepsHeading": "Como escolher entre um álbum de luxo e um livro de provas?",
     "stepsIntro": "Siga este roteiro em 5 etapas para selecionar a encadernação correta e gerar arquivos prontos para a gráfica:",
     "steps": [
@@ -6542,12 +6483,12 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
         "text": "Gere arquivos PDF multipágina em 300 DPI para impressão em espiral ou lâminas em PNG de alta resolução para encadernadoras fotográficas profissionais."
       }
     ],
-    "matrixHeading": "Comparativo de formatos de livros: Custos, capacidade e acabamento",
-    "matrixP1": "Estúdios de retrato e casamento analisam quatro opções principais ao montar propostas comerciais:",
+    "matrixHeading": "O que influencia o custo de cada formato?",
+    "matrixP1": "Compare orçamentos para a mesma tiragem. As quantidades são exemplos e dependem da diagramação e do número de páginas.",
     "tableHeaders": {
       "format": "Formato de livro",
       "capacity": "Capacidade de fotos",
-      "cost": "Custo de produção",
+      "cost": "Fatores de custo",
       "binding": "Tipo de encadernação",
       "purpose": "Finalidade principal"
     },
@@ -6555,28 +6496,28 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       {
         "format": "Álbum Panorâmico Flush Mount",
         "capacity": "40 – 90 Fotos",
-        "cost": "R$ 400 – R$ 1.200+",
+        "cost": "Capa e montagem das lâminas",
         "binding": "Páginas rígidas, abertura plana 180°",
         "purpose": "Casamentos e lembranças de família"
       },
       {
         "format": "Fotolivro Layflat",
         "capacity": "80 – 160 Fotos",
-        "cost": "R$ 150 – R$ 380",
+        "cost": "Papel e lâminas extras",
         "binding": "Papel semirrígido articulado",
         "purpose": "Ensaios de família e catálogos"
       },
       {
         "format": "Revista / Capa flexível",
         "capacity": "100 – 250 Fotos",
-        "cost": "R$ 50 – R$ 120",
+        "cost": "Páginas e tiragem",
         "binding": "Colagem fresada, papel couché fino",
         "purpose": "Prévias editoriais e portfólios"
       },
       {
         "format": "Livro de Provas (Proof Book)",
         "capacity": "300 – 1.200+ Fotos",
-        "cost": "R$ 0 (PDF) ou R$ 25 – R$ 50 (Espiral)",
+        "cost": "Impressão e espiral",
         "binding": "Espiral metálica wire-o ou PDF",
         "purpose": "Triagem com clientes e arquivo geral",
         "highlight": true
@@ -6614,7 +6555,7 @@ export const ALBUMS_VS_PROOFS_DATA: Record<Locale, AlbumsVsProofsData> = {
       },
       {
         "question": "Quanto custa produzir cada um?",
-        "answer": "Um álbum profissional de casamento custa de R$ 400 a R$ 1.200+ na encadernadora (vendido ao casal por R$ 2.000 a R$ 7.000). Um livro de provas em espiral ou PDF custa de R$ 0 a R$ 50."
+        "answer": "Peça um orçamento com capa, páginas, encadernação e frete. Confirme se o preço é por página ou por página dupla. A exportação do PDF aqui é gratuita. A versão impressa inclui custos de papel e encadernação."
       },
       {
         "question": "O que é a regra da dobra central (canaleta)?",

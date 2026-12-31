@@ -1,4 +1,5 @@
 import type { Locale } from '../config';
+import { COLLAGE_TEMPLATES, CONTACT_SHEET_PRESETS } from '../../lib/engine/templates';
 
 export const HEADER_FOOTER_DATA: Record<Locale, any> = {
   "en": {
@@ -24,9 +25,9 @@ export const HEADER_FOOTER_DATA: Record<Locale, any> = {
     "toolLarge": "Large Poster Prints",
     "toolLargeDesc": "16×20 & 24×36 poster layouts",
     "tplContactSheet": "Contact Sheet Templates",
-    "tplContactSheetDesc": "21 print, film & review presets",
+    "tplContactSheetDesc": `${CONTACT_SHEET_PRESETS.length} print, film & review presets`,
     "tplCollage": "Collage Templates",
-    "tplCollageDesc": "18 geometric & social story layouts",
+    "tplCollageDesc": `${COLLAGE_TEMPLATES.length} geometric & social story layouts`,
     "tplMoodBoard": "Mood Board Templates",
     "tplMoodBoardDesc": "10 aesthetic & lookbook presets",
     "guideContactSheet": "How to Make a Contact Sheet",
@@ -57,6 +58,7 @@ export const HEADER_FOOTER_DATA: Record<Locale, any> = {
     "companyTerms": "Terms of Service",
     "paletteLabel": "Color palette",
     "flavourTruffle": "Chocolate Truffle",
+    "flavourStudio": "Studio White",
     "flavourPistachio": "Pistachio",
     "flavourStrawberry": "Strawberry",
     "flavourBlueberry": "Blueberry",
@@ -122,6 +124,7 @@ export const HEADER_FOOTER_DATA: Record<Locale, any> = {
     "companyTerms": "Términos del servicio",
     "paletteLabel": "Paleta de colores",
     "flavourTruffle": "Trufa de chocolate",
+    "flavourStudio": "Blanco estudio",
     "flavourPistachio": "Pistacho",
     "flavourStrawberry": "Fresa",
     "flavourBlueberry": "Arándano",
@@ -187,6 +190,7 @@ export const HEADER_FOOTER_DATA: Record<Locale, any> = {
     "companyTerms": "Nutzungsbedingungen",
     "paletteLabel": "Farbpalette",
     "flavourTruffle": "Schokotrüffel",
+    "flavourStudio": "Studio-Weiß",
     "flavourPistachio": "Pistazie",
     "flavourStrawberry": "Erdbeere",
     "flavourBlueberry": "Heidelbeere",
@@ -252,6 +256,7 @@ export const HEADER_FOOTER_DATA: Record<Locale, any> = {
     "companyTerms": "Conditions d'utilisation",
     "paletteLabel": "Palette de couleurs",
     "flavourTruffle": "Truffe au chocolat",
+    "flavourStudio": "Blanc studio",
     "flavourPistachio": "Pistache",
     "flavourStrawberry": "Fraise",
     "flavourBlueberry": "Myrtille",
@@ -317,6 +322,7 @@ export const HEADER_FOOTER_DATA: Record<Locale, any> = {
     "companyTerms": "利用規約",
     "paletteLabel": "カラーパレット",
     "flavourTruffle": "チョコトリュフ",
+    "flavourStudio": "スタジオホワイト",
     "flavourPistachio": "ピスタチオ",
     "flavourStrawberry": "ストロベリー",
     "flavourBlueberry": "ブルーベリー",
@@ -382,6 +388,7 @@ export const HEADER_FOOTER_DATA: Record<Locale, any> = {
     "companyTerms": "Termos de serviço",
     "paletteLabel": "Paleta de cores",
     "flavourTruffle": "Trufa de chocolate",
+    "flavourStudio": "Branco estúdio",
     "flavourPistachio": "Pistache",
     "flavourStrawberry": "Morango",
     "flavourBlueberry": "Mirtilo",

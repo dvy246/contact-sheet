@@ -20,7 +20,7 @@ const meta = METADATA_REGISTRY['/bulk-resize-photos-to-16-9'] || {
 const faqs = [
   {
     question: 'How do I resize photos to 16:9 in bulk?',
-    answer: 'Drag and drop your photos into the batch converter, go to the Resize & Convert tab, select the 16:9 Widescreen aspect ratio crop, and click Convert & Download.',
+    answer: 'Add a test image first. The converter opens with a 16:9 center crop and a maximum width of 1920 px. Check the download before adding the rest of the folder.',
   },
   {
     question: 'Does this crop my images?',
@@ -66,36 +66,17 @@ const schemas = [
 
   <section class="py-10 sm:py-14 lg:py-16 bg-marketing-bg border-b border-marketing-border transition-colors">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-      <BatchToolsApp />
+      <BatchToolsApp preset="wide" />
     </div>
   </section>
 
   <SeoToolProse currentUrl="/bulk-resize-photos-to-16-9">
-    <h2 class="mt-0">Why Bulk Resize Photos to 16:9?</h2>
-    <p>
-      The <strong>16:9 aspect ratio</strong> (widescreen) is the universal standard for video thumbnails, presentation slides, modern desktop wallpapers, and television displays. When preparing a photography portfolio or integrating still shots into a video edit, mixed aspect ratios (like 3:2 from DSLRs or 4:3 from mobile phones) create black bars (letterboxing) and ruin visual consistency.
-    </p>
-    <p>
-      Our bulk resizing tool standardizes your entire image batch instantly. By calculating the precise mathematical center of each image, the engine performs a non-destructive center-crop that fills the widescreen frame without distorting or stretching your subjects.
-    </p>
-
-    <h3>High-Performance Client-Side Cropping</h3>
-    <p>
-      Standard photo resizers force you to zip your images, upload them to a server, wait in a queue, and download them again. This is unacceptable for multi-gigabyte professional workflows. 
-    </p>
-    <p>
-      <strong>Make Contact Sheet</strong> eliminates the cloud entirely. Built on a local-first architecture, the resizing tool leverages the native <code>CanvasRenderingContext2D</code> inside your browser. This means:
-    </p>
-    <ul>
-      <li><strong>Zero Privacy Risks:</strong> Your unreleased or personal photos never leave your device.</li>
-      <li><strong>Instant Batch Processing:</strong> Crop hundreds of high-resolution images in seconds, constrained only by your local CPU.</li>
-      <li><strong>Format Flexibility:</strong> Convert your massive camera JPEGs directly to compressed WebP or PNG during the cropping phase.</li>
-    </ul>
-
-    <h3>How to Format for YouTube Thumbnails & Slides</h3>
-    <p>
-      If you are exporting specifically for YouTube thumbnails or digital presentations, selecting the <strong>16:9 Aspect Ratio</strong> along with a <strong>1080p Web Width</strong> cap provides the perfect balance. It ensures your images meet the strict 2MB limit for most thumbnail uploads while retaining crisp, high-definition 1920x1080 resolution.
-    </p>
+    <h2 class="mt-0">What gets cropped from a 4:3 photo?</h2>
+    <p>A 4000 × 3000 photo needs a 4000 × 2250 rectangle to fill a widescreen slide. The converter removes 375 pixels from the top and 375 from the bottom. It then scales that rectangle to 1920 × 1080 with the initial settings.</p>
+    <p>The crop stays in the center. It cannot tell that a face or a line of text is near the edge. If a group photo loses the top of someone’s head, reposition the crop in a photo editor first, or keep the original proportions and accept some empty space on the slide.</p>
+    <h3>Choosing an output size</h3>
+    <p>Use a 1920 px limit for a Full HD slide or 3840 px for a 4K display. These are upper limits. A 1280 × 720 source stays at that size even with 4K selected.</p>
+    <p>If a site limits file size, check the converted file. Two photos with the same dimensions can have very different sizes. Lower JPEG or WebP quality if the file is still too large.</p>
   </SeoToolProse>
 
   <section class="py-14 sm:py-20 bg-marketing-panel border-b border-marketing-border transition-colors">

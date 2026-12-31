@@ -1,4 +1,6 @@
-import { $images, addImages, batchSetCustomLabels } from '../../lib/store';
+import { batchControls } from '../../i18n/data/batchControls';
+import { isLocale, l } from '../../i18n/utils';
+import { $images, addImages } from '../../lib/store';
 import { loadImagesFromFiles } from '../../lib/media/imageLoader';
 import type { ImageItem } from '../../lib/types';
 import {
@@ -15,6 +17,9 @@ import { escapeHtml } from '../../lib/utils';
 
 
 export class BatchToolsApp {
+  private readonly locale = isLocale(document.documentElement.lang) ? document.documentElement.lang : 'en';
+  private readonly copy = batchControls[this.locale];
+  private lastResult = '';
   private container: HTMLElement;
   private activeTab: 'rename' | 'exif' | 'convert' = 'rename';
   private localImages: ImageItem[] = [];
@@ -41,6 +46,11 @@ export class BatchToolsApp {
 
   constructor(container: HTMLElement) {
     this.container = container;
+    const preset = container.dataset.preset;
+    if (preset === 'wide' || preset === 'web') {
+      this.activeTab = 'convert';
+      this.applyPreset(preset);
+    }
     
     // Check if store already has images from workspace
     const existing = $images.get();
@@ -51,6 +61,13 @@ export class BatchToolsApp {
     // render() binds its own listeners; calling attachEvents() here as well
     // double-bound the first render, so the first import loaded every file twice.
     this.render();
+  }
+
+  private applyPreset(preset?: string): void {
+    if (!preset) return;
+    this.convertAspectRatio = preset === 'wide' ? '16:9' : preset === 'insta' ? '1:1' : 'original';
+    this.convertMaxDimension = preset === 'wide' ? 1920 : 1080;
+    this.convertFormat = preset === 'web' ? 'image/webp' : 'image/jpeg';
   }
 
   private render(): void {
@@ -65,29 +82,29 @@ export class BatchToolsApp {
           <div class="space-y-1">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-ink">100% In-Browser Batch Operations</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-ink">${this.copy.local}</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-marketing-text">Batch Photo Toolkit</h2>
-            <p class="text-xs sm:text-sm text-marketing-muted">Rename files, inspect technical EXIF data, and convert formats with zero server uploads.</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-marketing-text">${this.container.dataset.preset ? this.copy.convert : this.copy.rename + " · EXIF · " + this.copy.convert}</h2>
+            <p class="text-xs sm:text-sm text-marketing-muted">${totalCount ? '' : this.container.dataset.preset === 'wide' ? this.copy.wide : this.container.dataset.preset === 'web' ? this.copy.web : 'JPEG · PNG · WebP · EXIF'}</p>
           </div>
 
           <!-- Quick Action Buttons -->
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <label class="px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-semibold cursor-pointer shadow-xs transition-all flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              <span>Add Photos</span>
+              <span>${this.copy.add}</span>
               <input type="file" id="batch-file-input" multiple accept="image/*,.heic,.heif,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.raf,.pef" class="hidden" />
             </label>
 
             <label class="px-4 py-2 rounded-xl bg-marketing-surface hover:bg-marketing-surface-hover border border-marketing-border text-marketing-text text-xs font-semibold cursor-pointer transition-colors flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-              <span>Add Folder</span>
+              <span>${this.copy.folder}</span>
               <input type="file" id="batch-folder-input" multiple webkitdirectory class="hidden" />
             </label>
 
             ${totalCount > 0 ? `
               <button id="batch-clear-btn" class="px-3 py-2 rounded-xl text-xs text-rose-500 hover:bg-rose-500/10 border border-rose-500/30 transition-colors">
-                Clear (${totalCount})
+                ${this.copy.clear} (${totalCount})
               </button>
             ` : ''}
           </div>
@@ -109,8 +126,8 @@ export class BatchToolsApp {
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
         </div>
-        <h3 class="text-base sm:text-lg font-bold text-marketing-text mb-1">Drag & Drop Your Photos or Folder Here</h3>
-        <p class="text-xs sm:text-sm text-marketing-muted max-w-md">Drop RAW exports, JPEGs, PNGs, or WebP images to perform batch operations entirely on your device with 100% privacy.</p>
+        <h3 class="text-base sm:text-lg font-bold text-marketing-text mb-1">${this.copy.drop}</h3>
+        <p class="text-xs sm:text-sm text-marketing-muted max-w-md">JPEG · PNG · WebP · AVIF</p>
       </div>
     `;
   }
@@ -120,25 +137,25 @@ export class BatchToolsApp {
       <div class="mt-6 flex flex-col space-y-6">
         
         <!-- Tab Navigation Bar -->
-        <div class="flex items-center gap-2 border-b border-marketing-border pb-3 overflow-x-auto no-scrollbar">
+        <div class="flex flex-wrap items-center gap-2 border-b border-marketing-border pb-3">
           <button data-tab="rename" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             this.activeTab === 'rename' ? 'bg-accent text-white shadow-xs' : 'bg-marketing-surface text-marketing-muted hover:text-marketing-text'
           }">
-            Batch Rename (${renameItems.length})
+            ${this.copy.rename} (${renameItems.length})
           </button>
           <button data-tab="exif" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             this.activeTab === 'exif' ? 'bg-accent text-white shadow-xs' : 'bg-marketing-surface text-marketing-muted hover:text-marketing-text'
           }">
-            Technical EXIF Data (${renameItems.length})
+            EXIF (${renameItems.length})
           </button>
           <button data-tab="convert" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
             this.activeTab === 'convert' ? 'bg-accent text-white shadow-xs' : 'bg-marketing-surface text-marketing-muted hover:text-marketing-text'
           }">
-            Resize &amp; Convert Format
+            ${this.copy.convert}
           </button>
           
-          <a href="/#workspace" class="ml-auto px-4 py-2 rounded-xl bg-marketing-surface hover:bg-marketing-surface-hover border border-marketing-border text-marketing-text text-xs font-semibold transition-colors flex items-center gap-1.5 shrink-0">
-            <span>Send to Studio</span>
+          <a href="${l('/#workspace', this.locale)}" target="_blank" rel="noopener" class="ml-auto max-w-full px-3 py-2 rounded-xl bg-marketing-surface hover:bg-marketing-surface-hover border border-marketing-border text-marketing-text text-xs font-semibold transition-colors flex items-center gap-1.5">
+            <span>${this.copy.studio}</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
         </div>
@@ -163,7 +180,7 @@ export class BatchToolsApp {
             <input 
               type="text" 
               id="recipe-prefix" 
-              value="${this.recipe.prefix}" 
+              value="${escapeHtml(this.recipe.prefix)}"
               placeholder="e.g. SHOOT_" 
               class="w-full px-3 py-2 rounded-lg bg-marketing-surface border border-marketing-border text-marketing-text font-mono text-xs focus:border-accent outline-none" 
             />
@@ -198,7 +215,7 @@ export class BatchToolsApp {
             <input 
               type="text" 
               id="recipe-suffix" 
-              value="${this.recipe.suffix}" 
+              value="${escapeHtml(this.recipe.suffix)}"
               placeholder="e.g. FINAL" 
               class="w-full px-3 py-2 rounded-lg bg-marketing-surface border border-marketing-border text-marketing-text font-mono text-xs focus:border-accent outline-none" 
             />
@@ -249,10 +266,6 @@ export class BatchToolsApp {
 
             <button id="download-csv-mapping-btn" class="px-3.5 py-1.5 rounded-xl bg-marketing-surface hover:bg-marketing-surface-hover border border-marketing-border text-marketing-text text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
               <span>Rename CSV Manifest</span>
-            </button>
-
-            <button id="apply-to-studio-btn" class="px-3.5 py-1.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer">
-              <span>Apply to Workspace</span>
             </button>
           </div>
         </div>
@@ -354,15 +367,15 @@ export class BatchToolsApp {
           
           <div class="flex flex-wrap gap-2 text-xs mb-2">
             <button class="preset-btn px-3 py-1.5 rounded-lg bg-marketing-surface border border-marketing-border hover:border-accent text-marketing-text transition-colors" data-preset="insta">Instagram 1:1</button>
-            <button class="preset-btn px-3 py-1.5 rounded-lg bg-marketing-surface border border-marketing-border hover:border-accent text-marketing-text transition-colors" data-preset="wide">Widescreen 16:9</button>
-            <button class="preset-btn px-3 py-1.5 rounded-lg bg-marketing-surface border border-marketing-border hover:border-accent text-marketing-text transition-colors" data-preset="web">Web 1080p WebP</button>
+            <button class="preset-btn px-3 py-1.5 rounded-lg bg-marketing-surface border border-marketing-border hover:border-accent text-marketing-text transition-colors" data-preset="wide">16:9 · 1920 px</button>
+            <button class="preset-btn px-3 py-1.5 rounded-lg bg-marketing-surface border border-marketing-border hover:border-accent text-marketing-text transition-colors" data-preset="web">WebP · 1080 px</button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
             
             <!-- Format Selector -->
             <div class="space-y-2">
-              <label class="font-bold text-marketing-text font-mono text-[11px]">TARGET FORMAT</label>
+              <label class="font-bold text-marketing-text font-mono text-[11px]">${this.copy.format}</label>
               <select id="convert-format-select" class="w-full px-3 py-2.5 rounded-xl bg-marketing-surface border border-marketing-border text-marketing-text font-mono text-xs focus:border-accent outline-none">
                 <option value="image/jpeg" ${this.convertFormat === 'image/jpeg' ? 'selected' : ''}>JPEG (.jpg)</option>
                 <option value="image/webp" ${this.convertFormat === 'image/webp' ? 'selected' : ''}>WebP (.webp)</option>
@@ -372,33 +385,34 @@ export class BatchToolsApp {
 
             <!-- Max Dimension Constraint -->
             <div class="space-y-2">
-              <label class="font-bold text-marketing-text font-mono text-[11px]">MAX EDGE RESOLUTION</label>
+              <label class="font-bold text-marketing-text font-mono text-[11px]">${this.copy.size}</label>
               <select id="convert-dimension-select" class="w-full px-3 py-2.5 rounded-xl bg-marketing-surface border border-marketing-border text-marketing-text font-mono text-xs focus:border-accent outline-none">
-                <option value="0" ${this.convertMaxDimension === 0 ? 'selected' : ''}>Original Resolution</option>
-                <option value="1920" ${this.convertMaxDimension === 1920 ? 'selected' : ''}>1080p Full HD (1920px)</option>
-                <option value="2560" ${this.convertMaxDimension === 2560 ? 'selected' : ''}>1440p 2K QHD (2560px)</option>
-                <option value="3840" ${this.convertMaxDimension === 3840 ? 'selected' : ''}>4K Ultra HD (3840px)</option>
-                <option value="1200" ${this.convertMaxDimension === 1200 ? 'selected' : ''}>Web Standard (1200px)</option>
+                <option value="0" ${this.convertMaxDimension === 0 ? 'selected' : ''}>${this.copy.original}</option>
+                <option value="1080" ${this.convertMaxDimension === 1080 ? 'selected' : ''}>1080 px</option>
+                <option value="1920" ${this.convertMaxDimension === 1920 ? 'selected' : ''}>1920 px</option>
+                <option value="2560" ${this.convertMaxDimension === 2560 ? 'selected' : ''}>2560 px</option>
+                <option value="3840" ${this.convertMaxDimension === 3840 ? 'selected' : ''}>3840 px</option>
+                <option value="1200" ${this.convertMaxDimension === 1200 ? 'selected' : ''}>1200 px</option>
               </select>
             </div>
 
             <!-- Aspect Ratio Crop -->
             <div class="space-y-2">
-              <label class="font-bold text-marketing-text font-mono text-[11px]">ASPECT RATIO CROP</label>
+              <label class="font-bold text-marketing-text font-mono text-[11px]">${this.copy.crop}</label>
               <select id="convert-aspect-ratio-select" class="w-full px-3 py-2.5 rounded-xl bg-marketing-surface border border-marketing-border text-marketing-text font-mono text-xs focus:border-accent outline-none">
-                <option value="original" ${this.convertAspectRatio === 'original' ? 'selected' : ''}>Original (No Crop)</option>
-                <option value="1:1" ${this.convertAspectRatio === '1:1' ? 'selected' : ''}>1:1 Square</option>
-                <option value="4:5" ${this.convertAspectRatio === '4:5' ? 'selected' : ''}>4:5 Portrait</option>
-                <option value="16:9" ${this.convertAspectRatio === '16:9' ? 'selected' : ''}>16:9 Widescreen</option>
-                <option value="9:16" ${this.convertAspectRatio === '9:16' ? 'selected' : ''}>9:16 Story</option>
-                <option value="3:2" ${this.convertAspectRatio === '3:2' ? 'selected' : ''}>3:2 Classic</option>
+                <option value="original" ${this.convertAspectRatio === 'original' ? 'selected' : ''}>${this.copy.original}</option>
+                <option value="1:1" ${this.convertAspectRatio === '1:1' ? 'selected' : ''}>1:1</option>
+                <option value="4:5" ${this.convertAspectRatio === '4:5' ? 'selected' : ''}>4:5</option>
+                <option value="16:9" ${this.convertAspectRatio === '16:9' ? 'selected' : ''}>16:9</option>
+                <option value="9:16" ${this.convertAspectRatio === '9:16' ? 'selected' : ''}>9:16</option>
+                <option value="3:2" ${this.convertAspectRatio === '3:2' ? 'selected' : ''}>3:2</option>
               </select>
             </div>
 
             <!-- Quality Slider -->
             <div class="space-y-2">
               <div class="flex justify-between items-center">
-                <label class="font-bold text-marketing-text font-mono text-[11px]">IMAGE QUALITY</label>
+                <label class="font-bold text-marketing-text font-mono text-[11px]">${this.copy.quality}</label>
                 <span class="font-mono text-accent-ink font-bold" id="quality-val">${Math.round(this.convertQuality * 100)}%</span>
               </div>
               <input 
@@ -414,6 +428,7 @@ export class BatchToolsApp {
 
           </div>
 
+          ${this.lastResult ? `<p role="status" class="text-sm text-marketing-text">${escapeHtml(this.lastResult)}</p>` : ''}
           <!-- Progress Bar (if active) -->
           ${this.isProcessing ? `
             <div class="space-y-2 p-4 rounded-xl bg-marketing-surface border border-marketing-border">
@@ -431,7 +446,7 @@ export class BatchToolsApp {
               class="w-full py-3.5 px-6 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-sm tracking-tight shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span>Convert &amp; Download ${this.localImages.length} Files</span>
+              <span>${this.copy.download} (${this.localImages.length})</span>
             </button>
           `}
         </div>
@@ -491,6 +506,7 @@ export class BatchToolsApp {
     // Clear Button
     const clearBtn = this.container.querySelector('#batch-clear-btn');
     clearBtn?.addEventListener('click', () => {
+      this.lastResult = '';
       this.localImages = [];
       this.render();
     });
@@ -556,16 +572,6 @@ export class BatchToolsApp {
       downloadTextContent(csv, 'rename-mapping.csv', 'text/csv');
     });
 
-    this.container.querySelector('#apply-to-studio-btn')?.addEventListener('click', () => {
-      const items = generateBatchRenameItems(this.localImages, this.recipe);
-      const labelMap: Record<string, string> = {};
-      items.forEach((item) => {
-        labelMap[item.id] = item.newName;
-      });
-      batchSetCustomLabels(labelMap);
-      window.location.href = '/#workspace';
-    });
-
     // EXIF Tab Actions
     this.container.querySelector('#export-exif-csv-btn')?.addEventListener('click', () => {
       const items = generateBatchRenameItems(this.localImages, this.recipe);
@@ -605,19 +611,7 @@ export class BatchToolsApp {
       btn.addEventListener('click', (e) => {
         const target = e.currentTarget as HTMLButtonElement;
         const preset = target.dataset.preset;
-        if (preset === 'insta') {
-          this.convertAspectRatio = '1:1';
-          this.convertMaxDimension = 1080;
-          this.convertFormat = 'image/jpeg';
-        } else if (preset === 'wide') {
-          this.convertAspectRatio = '16:9';
-          this.convertMaxDimension = 1920;
-          this.convertFormat = 'image/jpeg';
-        } else if (preset === 'web') {
-          this.convertAspectRatio = 'original';
-          this.convertMaxDimension = 1080;
-          this.convertFormat = 'image/webp';
-        }
+        this.applyPreset(preset);
         this.render();
       });
     });
@@ -629,7 +623,8 @@ export class BatchToolsApp {
 
   private async handleFiles(files: File[]): Promise<void> {
     const valid = files.filter(f => f.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|avif|heic|heif|cr2|cr3|nef|arw|dng|orf|rw2|raf|pef)$/i.test(f.name));
-    if (valid.length === 0) return;
+    if (valid.length === 0 || this.isProcessing) return;
+    this.lastResult = '';
 
     this.isProcessing = true;
     this.render();
@@ -667,7 +662,8 @@ export class BatchToolsApp {
 
     this.isProcessing = true;
     this.progressPercent = 0;
-    this.progressStatus = 'Starting batch conversion...';
+    this.lastResult = '';
+    this.progressStatus = this.copy.working;
     this.render();
 
     const options = {
@@ -678,24 +674,31 @@ export class BatchToolsApp {
       cropMode: 'cover' as const,
     };
 
-    for (let i = 0; i < this.localImages.length; i++) {
-      const img = this.localImages[i];
-      this.progressStatus = `Converting ${i + 1} of ${this.localImages.length}: ${img.name}`;
-      this.progressPercent = Math.round(((i + 1) / this.localImages.length) * 100);
+    let before = 0, after = 0, failed = 0;
+    const batch = [...this.localImages];
+    for (let i = 0; i < batch.length; i++) {
+      const img = batch[i];
+      this.progressStatus = `${this.copy.working} ${i + 1} / ${batch.length}`;
+      this.progressPercent = Math.round(((i + 1) / batch.length) * 100);
       this.render();
 
       try {
         const result = await convertAndResizeSingleImage(img.file, img.name, options);
         downloadBlob(result.blob, result.filename);
+        before += img.file.size;
+        after += result.blob.size;
         // Small async pause to yield execution
         await new Promise((r) => setTimeout(r, 40));
       } catch (err) {
-        console.error('Batch convert failed for:', img.name, err);
+        failed++;
+        console.error('Batch conversion failed', err);
       }
     }
 
     this.isProcessing = false;
-    this.progressStatus = 'Batch conversion completed!';
+    const size = (bytes: number) => (bytes / 1024).toLocaleString(this.locale, { maximumFractionDigits: 1 }) + ' KiB';
+    const summary = before ? ` · ${size(before)} → ${size(after)}` : '';
+    this.lastResult = `${this.copy.result} · ${batch.length - failed}/${batch.length}${summary}${failed ? ' · ' + this.copy.failed + ' ' + failed : ''}`;
     this.render();
   }
 }

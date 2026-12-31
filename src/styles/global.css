@@ -5,7 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Open Sans", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Workspace Adaptive Palette */
@@ -87,100 +87,101 @@
 :root {
   --content-max: 1240px;
 
-  /* 60% — Light marketing canvas: cream, the pale end of the chocolate-truffle
-     range. Warm-tinted rather than pure grey so the neutrals share an undertone
-     with the caramel accent instead of fighting it. */
-  --marketing-bg: #fbf7f2;
+  /* DJI-style showroom canvas (see research/dji/DESIGN.md): pure white page,
+     fog-grey tiles and hairline dividers. Neutral on purpose so uploaded
+     photography is the only colour on the page; the blue below is spent on
+     actions only. The previous Chocolate Truffle set lives on as the
+     "truffle" flavour in palettes.css. */
+  --marketing-bg: #ffffff;
   --marketing-panel: #ffffff;
-  --marketing-surface: #f5eee5;
-  --marketing-surface-hover: #ede2d5;
-  /* 30% — cocoa structure */
-  --marketing-border: #e7d9c9;
-  --marketing-border-subtle: #f3eae0;
-  --marketing-text: #2a1a12;
-  --marketing-muted: #7a6353;
+  --marketing-surface: #f5f5f5;
+  --marketing-surface-hover: #ebebeb;
+  --marketing-border: #e8e8e8;
+  --marketing-border-subtle: #f0f0f0;
+  --marketing-text: #262626;
+  --marketing-muted: #595959;
 
-  /* Light Workspace Tokens */
-  --workspace-bg: #f5eee5;
-  --workspace-panel: #fffdfa;
-  --workspace-surface: #fbf7f2;
-  --workspace-surface-hover: #ede2d5;
-  --workspace-border: #dcc9b5;
-  --workspace-border-subtle: #ede2d5;
-  --workspace-text: #2a1a12;
-  --workspace-muted: #7a6353;
+  --workspace-bg: #f5f5f5;
+  --workspace-panel: #ffffff;
+  --workspace-surface: #fafafa;
+  --workspace-surface-hover: #ebebeb;
+  --workspace-border: #d9d9d9;
+  --workspace-border-subtle: #ebebeb;
+  --workspace-text: #262626;
+  --workspace-muted: #595959;
 
-  /* Elevation — light. Soft, close, multi-layer: depth without grey haze. The
-     shadow is tinted with the cocoa text colour, not neutral black, so it reads
-     as shade on warm paper. */
+  /* Elevation — light. Almost flat: DJI separates tiles with gutters and
+     hairlines, not shadow, so lift is a faint close shadow only. */
   --elevation-card:
-    0 1px 2px -1px rgba(59, 36, 24, 0.07),
-    0 4px 12px -4px rgba(59, 36, 24, 0.08);
+    0 1px 2px 0 rgba(0, 0, 0, 0.04),
+    0 4px 14px -8px rgba(0, 0, 0, 0.08);
   --elevation-card-hover:
-    0 2px 4px -2px rgba(59, 36, 24, 0.1),
-    0 12px 28px -8px rgba(59, 36, 24, 0.14),
-    0 0 0 1px rgb(var(--accent-rgb) / 0.2);
-  --accent-ink: #9c5a1c;
-  --accent-ink-rgb: 156 90 28;
+    0 2px 4px -2px rgba(0, 0, 0, 0.08),
+    0 14px 30px -12px rgba(0, 0, 0, 0.16),
+    0 0 0 1px rgb(var(--accent-rgb) / 0.35);
+  /* #0a5fc2 on white is 6.1:1; the fill blue alone is 4.9:1. */
+  --accent-ink: #0a5fc2;
+  --accent-ink-rgb: 10 95 194;
   --accent-glow-border: rgb(var(--accent-ink-rgb) / 0.5);
   --accent-green: #c5f83a;
 
-  /* Accent fills are the same in both modes. They live here as variables —
-     not as literals in @theme — so a header palette (html[data-palette]) can
-     swap the whole 10% without touching markup. --accent-rgb is the light
-     tint as a space-separated triplet, for translucent glows. */
-  --accent: #9c5a1c;
-  --accent-hover: #824a16;
-  --accent-dark: #6b3c12;
-  --accent-light: #c98a46;
-  --accent-rgb: 201 138 70;
+  /* DJI Blue. White on #0070d5 is 4.9:1, clearing AA for button labels. */
+  --accent: #0070d5;
+  --accent-hover: #005cb0;
+  --accent-dark: #004a8f;
+  --accent-light: #4da3f0;
+  --accent-rgb: 77 163 240;
 
-  /* Surfaces that sit outside the 8-step neutral scale. */
-  --light-table-bg: #e8dcce;
-  --dropzone-hover-top: #fffaf4;
-  --dropzone-hover-bottom: #fbf2e7;
+  /* Headline/shimmer stops for the neutral default (flavours override). */
+  --title-shimmer-base: #262626;
+  --title-shimmer-mid: #0070d5;
+  --title-shimmer-peak: #4da3f0;
+  --title-shimmer-dark-lo: #cfe5ff;
+  --title-shimmer-dark-hi: #e6f1ff;
+  --shimmer-dark-hi: #cfe5ff;
+  --shimmer-dark-peak: #ffffff;
+
+  --light-table-bg: #ececec;
+  --dropzone-hover-top: #ffffff;
+  --dropzone-hover-bottom: #f2f6fb;
 }
 
 html.dark {
-  /* 60% — Dark marketing canvas: dark chocolate. Deep enough to stay a true
-     backdrop, but on a brown undertone so it belongs to the same family as the
-     cream neutrals and the caramel accent. */
-  --marketing-bg: #120c09;
-  --marketing-panel: #1b1310;
-  --marketing-surface: #251a15;
-  --marketing-surface-hover: #32231c;
-  /* 30% — cocoa structure */
-  --marketing-border: #3a2921;
-  --marketing-border-subtle: #1f1613;
-  --marketing-text: #fbf6f0;
-  --marketing-muted: #b39c89;
+  /* Neutral near-black, not brown: lets photos carry the colour on the
+     light-table the same way the white canvas does in light mode. */
+  --marketing-bg: #0b0b0c;
+  --marketing-panel: #131314;
+  --marketing-surface: #1b1b1d;
+  --marketing-surface-hover: #262628;
+  --marketing-border: #2c2c2f;
+  --marketing-border-subtle: #1c1c1e;
+  --marketing-text: #f5f5f5;
+  --marketing-muted: #a6a6ab;
 
-  /* Dark Workspace Tokens (Truffle Light-Table) */
-  --workspace-bg: #120c09;
-  --workspace-panel: #1a1210;
-  --workspace-surface: #251a15;
-  --workspace-surface-hover: #32231c;
-  --workspace-border: #3a2921;
-  --workspace-border-subtle: #1f1613;
-  --workspace-text: #fbf6f0;
-  --workspace-muted: #b39c89;
+  --workspace-bg: #0b0b0c;
+  --workspace-panel: #121213;
+  --workspace-surface: #1b1b1d;
+  --workspace-surface-hover: #262628;
+  --workspace-border: #2c2c2f;
+  --workspace-border-subtle: #1c1c1e;
+  --workspace-text: #f5f5f5;
+  --workspace-muted: #a6a6ab;
 
-  /* Elevation — dark. Deeper and wider: on dark chocolate, shadow reads as
-     recession, so the lit hairline in .card-surface::before does the lifting. */
   --elevation-card:
     0 1px 2px 0 rgba(0, 0, 0, 0.5),
     0 8px 24px -12px rgba(0, 0, 0, 0.7);
   --elevation-card-hover:
     0 2px 6px 0 rgba(0, 0, 0, 0.55),
     0 18px 40px -14px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgb(var(--accent-ink-rgb) / 0.22);
-  --accent-ink: #d99a4e;
-  --accent-ink-rgb: 217 154 78;
+    0 0 0 1px rgb(var(--accent-ink-rgb) / 0.3);
+  /* #5aa9ff on #0b0b0c is 8:1. */
+  --accent-ink: #5aa9ff;
+  --accent-ink-rgb: 90 169 255;
   --accent-green: #b2eb1e;
 
-  --light-table-bg: #0d0806;
-  --dropzone-hover-top: #20150f;
-  --dropzone-hover-bottom: #0d0806;
+  --light-table-bg: #060607;
+  --dropzone-hover-top: #1a1d22;
+  --dropzone-hover-bottom: #060607;
 }
 
 
@@ -218,13 +219,14 @@ body {
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     margin: 0;
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    letter-spacing: -0.03em;
     color: inherit;
   }
 
   p {
     margin: 0;
+    letter-spacing: -0.01em;
     line-height: 1.6;
   }
 }
@@ -779,4 +781,61 @@ html.dark .title-shimmer {
   .palette-option[aria-checked="true"] .palette-check {
     opacity: 1;
   }
+}
+
+
+/* ==========================================================================
+   Studio (default) look — DJI-style showroom polish.
+   Scoped to html:not([data-palette]) so the optional flavours, including
+   Truffle, keep their atmospheric treatment.
+   ========================================================================== */
+html:not([data-palette]) .global-atmosphere-wrap {
+  display: none;
+}
+
+html:not([data-palette]) .card-surface::before {
+  display: none;
+}
+
+/* Quiet cards: hairline border, near-flat shadow, no lift-and-tilt. */
+html:not([data-palette]) .card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+/* Marker-pen highlights become plain accent-coloured words in the Studio look;
+   the flavours keep the coloured marker. */
+html:not([data-palette]) .hl-wrap {
+  padding-inline: 0;
+  margin-inline: 0;
+}
+html:not([data-palette]) .hl-bg {
+  display: none;
+}
+html:not([data-palette]) .hl-label {
+  color: var(--accent-ink);
+  font-weight: inherit;
+  filter: none;
+}
+
+/* Pill buttons everywhere a solid accent CTA is used (DJI: every action is a pill). */
+html:not([data-palette]) a.bg-accent,
+html:not([data-palette]) button.bg-accent {
+  border-radius: 9999px;
+  box-shadow: none;
+}
+
+/* DJI charcoal footer (#272727, links #b3b3b3, rules #414141). Overrides the
+   resolved --color-* tokens directly: those are var() copies computed on :root,
+   so redefining --marketing-* inside the footer would not reach the utilities. */
+html:not([data-palette]) .site-footer {
+  --color-marketing-panel: #272727;
+  --color-marketing-surface: #383838;
+  --color-marketing-surface-hover: #414141;
+  --color-marketing-border: #414141;
+  --color-marketing-border-subtle: #333333;
+  --color-marketing-text: #ffffff;
+  --color-marketing-muted: #b3b3b3;
+  --color-accent-ink: #6db4ff;
+  background-color: #272727;
+  border-top-color: #272727;
 }

@@ -2,9 +2,21 @@
 import Icon from '../common/Icon.astro';
 import ImportPanel from './ImportPanel.astro';
 import '../../styles/workspace.css';
+import { l, isLocale } from '../../i18n/utils';
+
+interface Props { initialLayout?: string }
+const lang = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const studioLink = {
+  en: 'Or open the full-screen Contact Sheet Studio',
+  es: 'Abrir el estudio a pantalla completa',
+  de: 'Studio im Vollbildmodus öffnen',
+  fr: 'Ouvrir le studio en plein écran',
+  ja: 'スタジオを全画面で開く',
+  pt: 'Abrir o estúdio em tela cheia',
+}[lang];
 ---
 
-<div id="frameproof-workspace" class="is-empty flex flex-col w-full min-w-0 overflow-hidden bg-workspace-bg text-workspace-text relative select-none">
+<div id="frameproof-workspace" data-initial-layout={Astro.props.initialLayout} class="is-empty flex flex-col w-full min-w-0 overflow-hidden bg-workspace-bg text-workspace-text relative select-none">
   <!-- Top Review Toolbar Container -->
   <div id="review-toolbar-mount" class="w-full flex-shrink-0 z-20 min-w-0"></div>
 
@@ -19,10 +31,10 @@ import '../../styles/workspace.css';
            batch wants the full-height studio, so say so here rather than
            letting them fight a 700px viewport. -->
       <a
-        href="/studio/contact-sheet"
+        href={l('/studio/contact-sheet', lang)}
         class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink hover:underline"
       >
-        <span>Or open the full-screen Contact Sheet Studio</span>
+        <span>{studioLink}</span>
         <Icon name="arrow-right" size={13} />
       </a>
     </div>
@@ -98,7 +110,7 @@ import '../../styles/workspace.css';
       <!-- Studio upsell. The island canvas is capped by the 700px shell, so
            point anyone who needs to actually see their frames at the studio. -->
       <a
-        href="/studio/contact-sheet"
+        href={l('/studio/contact-sheet', lang)}
         class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-workspace-panel/90 backdrop-blur-xs border border-workspace-border text-[11px] font-semibold text-accent-ink hover:border-accent shadow-lg transition-colors"
       >
         <Icon name="maximize" size={12} />
@@ -112,6 +124,7 @@ import '../../styles/workspace.css';
 </div>
 
 <script>
+  import { openLayoutFragment } from '../../lib/workspaceEntry';
   import { $images } from '../../lib/store';
   import { DropZone } from './DropZone';
   import { ThumbnailGrid } from './ThumbnailGrid';
@@ -203,6 +216,20 @@ import '../../styles/workspace.css';
           if (entries.some((entry) => entry.isIntersecting)) run();
         }, { rootMargin: '400px 0px' })
       : null;
+    // A fragment never creates a separate crawlable page. Consume the
+    // selection once so the same card can be picked again after editing.
+    const launch = () => {
+      if (!openLayoutFragment(location.hash)) return false;
+      history.replaceState(history.state, '', '#workspace');
+      run();
+      (document.getElementById('workspace') ?? root).scrollIntoView();
+      return true;
+    };
+    window.addEventListener('hashchange', launch);
+    if (launch()) return;
+    if (root.dataset.initialLayout && !$images.get().length) {
+      openLayoutFragment('#workspace/' + root.dataset.initialLayout);
+    }
     if (observer) observer.observe(root);
     else run();
     triggers.forEach((type) => window.addEventListener(type, run, { capture: true, passive: true }));

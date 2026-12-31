@@ -1,4 +1,5 @@
 ---
+import { HEADER_FOOTER_DATA } from '../../i18n/data/headerFooterData';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import FaqAccordion from '../../components/common/FaqAccordion.astro';
@@ -141,7 +142,7 @@ const schemas = [
           <li>
             <a href={l('/collage-templates', locale)} class="font-medium text-marketing-text hover:text-accent-ink flex items-center gap-2 transition-colors">
               <Icon name="crop" size={14} class="text-marketing-muted" />
-              <span>{locale === 'es' ? 'Plantillas de collage (18 diseños)' : locale === 'de' ? 'Collagen-Vorlagen (18 Layouts)' : locale === 'fr' ? 'Modèles de collage (18 dispositions)' : locale === 'ja' ? 'コラージュテンプレート（18種）' : 'Modelos de colagem (18 layouts)'}</span>
+              <span>{HEADER_FOOTER_DATA[locale].tplCollage}</span>
             </a>
           </li>
           <li>
@@ -153,7 +154,7 @@ const schemas = [
           <li>
             <a href={l('/contact-sheet-template', locale)} class="font-medium text-marketing-text hover:text-accent-ink flex items-center gap-2 transition-colors">
               <Icon name="columns" size={14} class="text-marketing-muted" />
-              <span>{locale === 'es' ? 'Plantillas de hojas de contactos' : locale === 'de' ? 'Kontaktabzug-Vorlagen' : locale === 'fr' ? 'Modèles de planches contact' : locale === 'ja' ? 'コンタクトシートテンプレート' : 'Modelos de folha de contato'}</span>
+              <span>{HEADER_FOOTER_DATA[locale].tplContactSheet}</span>
             </a>
           </li>
           <li>

@@ -1,4 +1,5 @@
 ---
+import { COLLAGE_TEMPLATES, CONTACT_SHEET_PRESETS } from '../lib/engine/templates';
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Breadcrumbs from '../components/common/Breadcrumbs.astro';
 import FaqAccordion from '../components/common/FaqAccordion.astro';
@@ -186,7 +187,7 @@ const schemas = [
           <li>
             <a href="/collage-templates" class="font-medium text-marketing-text hover:text-accent-ink flex items-center gap-2 transition-colors">
               <Icon name="crop" size={14} class="text-marketing-muted" />
-              <span>Collage Templates (18 Layouts)</span>
+              <span>Collage Templates ({COLLAGE_TEMPLATES.length} Layouts)</span>
             </a>
           </li>
           <li>
@@ -198,7 +199,7 @@ const schemas = [
           <li>
             <a href="/contact-sheet-template" class="font-medium text-marketing-text hover:text-accent-ink flex items-center gap-2 transition-colors">
               <Icon name="columns" size={14} class="text-marketing-muted" />
-              <span>Contact Sheet Templates (21 Presets)</span>
+              <span>Contact Sheet Templates ({CONTACT_SHEET_PRESETS.length} Presets)</span>
             </a>
           </li>
           <li>

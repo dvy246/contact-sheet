@@ -7,6 +7,8 @@ import HighlightText from '../../components/ui/HighlightText.astro';
 import { METADATA_REGISTRY } from '../../lib/seo/metadata';
 import { buildHowToSchema, buildFAQSchema } from '../../lib/seo/schemaGenerator';
 
+import { ALBUMS_VS_PROOFS_DATA } from '../../i18n/data/guidesData';
+const data = ALBUMS_VS_PROOFS_DATA.en;
 const meta = METADATA_REGISTRY['/guides/large-photo-albums-vs-proof-books'];
 
 const steps = [
@@ -39,7 +41,7 @@ const faqs = [
   },
   {
     question: 'How much does it cost to produce a flush-mount album vs a spiral proof book?',
-    answer: 'A professional flush-mount leather wedding album typically costs $150 to $450+ to print at pro labs (and retails to clients for $800 to $2,500). In contrast, a 50-page spiral-bound proof book or digital PDF contact sheet costs between $0 and $15 to produce.',
+    answer: data.faqs[1].answer,
   },
   {
     question: 'What is the gutter margin safety rule in photo album design?',
@@ -105,7 +107,7 @@ const schemas = [
       <div class="p-6 sm:p-7 rounded-2xl bg-accent/10 border border-accent/30 text-marketing-text space-y-2.5">
         <div class="text-xs font-bold uppercase tracking-wider text-accent-ink font-mono">Quick Answer / Comparison Summary</div>
         <p class="text-sm sm:text-base leading-relaxed font-medium">
-          The difference between a photo album and a proof book lies in <strong>intent and density</strong>: A <strong>large photo album</strong> (e.g. 12×12 flush mount) is a luxury heirloom displaying 50 to 80 fully retouched final selects with artistic white space ($200+ print cost). A <strong>proof book</strong> (or contact sheet book) is a high-density working document displaying 300 to 1,000+ raw thumbnails with verifiable camera filenames ($0 to $15 print cost) designed specifically for client culling and archival indexing.
+          {data.quickAnswerText}
         </p>
       </div>
 
@@ -138,52 +140,31 @@ const schemas = [
         
         <div class="space-y-4">
           <h2 class="text-2xl sm:text-3xl font-bold text-marketing-text tracking-tight">
-            How do photo album formats compare in cost, capacity, and turnaround?
+            {data.matrixHeading}
           </h2>
-          <p>
-            Commercial portrait and wedding studios evaluate four distinct physical book formats when structuring client packages:
-          </p>
+          <p>{data.matrixP1}</p>
 
           <div class="overflow-x-auto my-4 border border-marketing-border rounded-xl bg-marketing-surface shadow-xs">
             <table class="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr class="bg-marketing-panel border-b border-marketing-border text-marketing-text font-bold">
-                  <th class="p-3 sm:p-4">Book Format</th>
-                  <th class="p-3 sm:p-4">Photo Capacity</th>
-                  <th class="p-3 sm:p-4">Production Cost</th>
-                  <th class="p-3 sm:p-4">Binding Style</th>
-                  <th class="p-3 sm:p-4">Primary Purpose</th>
+                  <th class="p-3 sm:p-4">{data.tableHeaders.format}</th>
+                  <th class="p-3 sm:p-4">{data.tableHeaders.capacity}</th>
+                  <th class="p-3 sm:p-4">{data.tableHeaders.cost}</th>
+                  <th class="p-3 sm:p-4">{data.tableHeaders.binding}</th>
+                  <th class="p-3 sm:p-4">{data.tableHeaders.purpose}</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-marketing-border text-marketing-text/90 text-xs">
-                <tr>
-                  <td class="p-3 sm:p-4 font-semibold text-marketing-text">Flush Mount Album</td>
-                  <td class="p-3 sm:p-4 font-mono">40 – 90 Photos</td>
-                  <td class="p-3 sm:p-4 font-mono text-accent-ink font-semibold">$180 – $450+</td>
-                  <td class="p-3 sm:p-4">Thick board pages, seamless layflat</td>
-                  <td class="p-3 sm:p-4">Wedding &amp; Heirloom Keepsake</td>
-                </tr>
-                <tr>
-                  <td class="p-3 sm:p-4 font-semibold text-marketing-text">Layflat Photo Book</td>
-                  <td class="p-3 sm:p-4 font-mono">80 – 160 Photos</td>
-                  <td class="p-3 sm:p-4 font-mono text-accent-ink font-semibold">$60 – $140</td>
-                  <td class="p-3 sm:p-4">Hinged medium paper, 180° open</td>
-                  <td class="p-3 sm:p-4">Family &amp; Commercial Lookbook</td>
-                </tr>
-                <tr>
-                  <td class="p-3 sm:p-4 font-semibold text-marketing-text">Magazine / Softcover</td>
-                  <td class="p-3 sm:p-4 font-mono">100 – 250 Photos</td>
-                  <td class="p-3 sm:p-4 font-mono">$20 – $45</td>
-                  <td class="p-3 sm:p-4">Perfect-bound text-weight paper</td>
-                  <td class="p-3 sm:p-4">Editorial Preview &amp; Lookbook</td>
-                </tr>
-                <tr>
-                  <td class="p-3 sm:p-4 font-semibold text-accent-ink">Contact Sheet Proof Book</td>
-                  <td class="p-3 sm:p-4 font-mono font-bold">300 – 1,200+ Photos</td>
-                  <td class="p-3 sm:p-4 font-mono text-emerald-600 dark:text-emerald-400 font-bold">$0 (PDF) or $8 – $18 (Spiral)</td>
-                  <td class="p-3 sm:p-4">Spiral wire or digital multi-page PDF</td>
-                  <td class="p-3 sm:p-4 font-semibold">Client Triage &amp; Archival Index</td>
-                </tr>
+              <tbody class="divide-y divide-marketing-border text-marketing-text/90">
+                {data.tableRows.map((row) => (
+                  <tr class={row.highlight ? 'bg-accent/5' : ''}>
+                    <td class="p-3 sm:p-4 font-bold text-marketing-text">{row.format}</td>
+                    <td class="p-3 sm:p-4 font-mono text-xs">{row.capacity}</td>
+                    <td class="p-3 sm:p-4 font-mono text-xs font-semibold text-accent-ink">{row.cost}</td>
+                    <td class="p-3 sm:p-4">{row.binding}</td>
+                    <td class="p-3 sm:p-4">{row.purpose}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>

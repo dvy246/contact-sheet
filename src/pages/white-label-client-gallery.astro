@@ -6,17 +6,19 @@ import FaqAccordion from '../components/common/FaqAccordion.astro';
 import { METADATA_REGISTRY } from '../lib/seo/metadata';
 import { buildSoftwareApplicationSchema } from '../lib/seo/schemaGenerator';
 
+import { WHITE_LABEL_DATA } from '../i18n/data/toolsData';
+const data = WHITE_LABEL_DATA.en;
 const route = '/white-label-client-gallery';
 const meta = METADATA_REGISTRY[route];
 
 const faqs = [
   {
     question: 'How much does white-labeling cost?',
-    answer: 'It is 100% free. Unlike traditional cloud photo gallery platforms that charge monthly fees to remove their branding, Make Contact Sheet allows you to export completely white-labeled HTML proofing portals with your custom studio logo and colors at no cost.',
+    answer: 'You can add a logo and hide the platform badge for free. You arrange your own file delivery or hosting.',
   },
   {
     question: 'Where are the white-label galleries hosted?',
-    answer: 'The HTML portals are completely self-contained. You can send the single HTML file to your client directly, or host it on your own domain or Dropbox. There is zero cloud storage limit because Make Contact Sheet does not host the files.',
+    answer: 'You get one HTML file with embedded previews. Share it through a channel your client can open. File size and attachment restrictions depend on that service.',
   },
   {
     question: 'Can clients still send selections back?',
@@ -54,51 +56,20 @@ const schemas = [
           White Label Client Photo Gallery
         </h1>
         <p class="text-lg text-stone-600 dark:text-stone-400">
-          Create custom-branded, serverless client photo proofing portals with your own studio logo and colors. Zero monthly fees, zero cloud storage limits, 100% local.
+          {data.lead}
         </p>
       </div>
 
       <div class="my-12">
-        <WorkspaceApp initialMode="contact-sheet" contentBelow={true} />
+        <WorkspaceApp />
       </div>
 
       <div class="max-w-5xl mx-auto space-y-12 my-20">
         <section>
-          <h2 class="text-2xl font-bold text-stone-900 dark:text-white mb-6 text-center">Stop Paying to Remove Branding</h2>
-          
-          <div class="overflow-hidden rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#121215]">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-stone-50 dark:bg-[#18181b] border-b border-stone-200 dark:border-stone-800 text-stone-900 dark:text-white">
-                <tr>
-                  <th class="p-4 font-semibold">Feature</th>
-                  <th class="p-4 font-semibold border-l border-stone-200 dark:border-stone-800">Pixieset / Pic-Time</th>
-                  <th class="p-4 font-semibold border-l border-stone-200 dark:border-stone-800 text-blue-600 dark:text-blue-400">Make Contact Sheet</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-stone-200 dark:divide-stone-800 text-stone-700 dark:text-stone-300">
-                <tr>
-                  <td class="p-4 font-medium">Remove Platform Branding</td>
-                  <td class="p-4 border-l border-stone-200 dark:border-stone-800 text-red-600 dark:text-red-400 font-medium">Requires $20-25/mo Tier</td>
-                  <td class="p-4 border-l border-stone-200 dark:border-stone-800 text-emerald-600 dark:text-emerald-400 font-medium">100% Free</td>
-                </tr>
-                <tr>
-                  <td class="p-4 font-medium">Custom Studio Logo</td>
-                  <td class="p-4 border-l border-stone-200 dark:border-stone-800">Paid Tier Only</td>
-                  <td class="p-4 border-l border-stone-200 dark:border-stone-800 text-emerald-600 dark:text-emerald-400 font-medium">Included Free</td>
-                </tr>
-                <tr>
-                  <td class="p-4 font-medium">Custom Brand Colors</td>
-                  <td class="p-4 border-l border-stone-200 dark:border-stone-800">Paid Tier Only</td>
-                  <td class="p-4 border-l border-stone-200 dark:border-stone-800 text-emerald-600 dark:text-emerald-400 font-medium">Included Free</td>
-                </tr>
-                <tr>
-                  <td class="p-4 font-medium">Storage Limits</td>
-                  <td class="p-4 border-l border-stone-200 dark:border-stone-800 text-red-600 dark:text-red-400 font-medium">Capped (e.g. 10GB - 100GB)</td>
-                  <td class="p-4 border-l border-stone-200 dark:border-stone-800 text-emerald-600 dark:text-emerald-400 font-medium">Unlimited (Runs Offline)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-2xl font-bold text-marketing-text mb-6">{data.checkHeading}</h2>
+          <ol class="list-decimal pl-5 space-y-4 text-marketing-muted leading-relaxed">
+            {data.checks.map((step) => <li>{step}</li>)}
+          </ol>
         </section>
 
         <section class="border-t border-stone-200 dark:border-stone-800 pt-12 max-w-3xl mx-auto">

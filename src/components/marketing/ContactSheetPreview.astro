@@ -27,14 +27,14 @@ const isDarkPreset = preset.category === 'film' || config.pageSize === '16-9';
 
 // Curated thumbnail gradients for visual variety across the grid
 const THUMB_GRADIENTS = [
-  'from-amber-700/60 via-stone-700/70 to-stone-800',
-  'from-blue-700/50 via-stone-700/70 to-stone-800',
-  'from-emerald-700/50 via-stone-700/70 to-stone-800',
-  'from-orange-700/50 via-stone-700/70 to-stone-800',
-  'from-rose-700/50 via-stone-700/70 to-stone-800',
-  'from-indigo-700/50 via-stone-700/70 to-stone-800',
-  'from-teal-700/50 via-stone-700/70 to-stone-800',
-  'from-purple-700/50 via-stone-700/70 to-stone-800',
+  'from-amber-700/60 via-zinc-700/70 to-zinc-800',
+  'from-blue-700/50 via-zinc-700/70 to-zinc-800',
+  'from-emerald-700/50 via-zinc-700/70 to-zinc-800',
+  'from-orange-700/50 via-zinc-700/70 to-zinc-800',
+  'from-rose-700/50 via-zinc-700/70 to-zinc-800',
+  'from-indigo-700/50 via-zinc-700/70 to-zinc-800',
+  'from-teal-700/50 via-zinc-700/70 to-zinc-800',
+  'from-purple-700/50 via-zinc-700/70 to-zinc-800',
 ];
 ---
 
@@ -46,8 +46,8 @@ const THUMB_GRADIENTS = [
   <div 
     class={`h-[145px] sm:h-[155px] ${paperAspect} max-w-full relative rounded-md border shadow-md flex flex-col justify-between p-2 sm:p-2.5 transition-transform duration-300 group-hover/sheet:scale-[1.03] overflow-hidden ${
       isDarkPreset 
-        ? 'bg-[#151210] border-stone-800 text-stone-300' 
-        : 'bg-[#FAF7F2] dark:bg-[#1E1916] border-stone-300/60 dark:border-stone-700/60 text-stone-800 dark:text-stone-200'
+        ? 'bg-[#101011] border-zinc-800 text-zinc-300'
+        : 'bg-[#FAFAFA] dark:bg-[#18181a] border-zinc-300/60 dark:border-zinc-700/60 text-zinc-800 dark:text-zinc-200'
     }`}
   >
     <!-- Paper Header Band -->

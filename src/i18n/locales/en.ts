@@ -152,7 +152,7 @@ export const en = {
     "valPrivacyCloud": "Full Server Upload Required",
     "featureCost": "Cost",
     "valCostApp": "100% Free Forever",
-    "valCostDesktop": "$20–$55/mo Subscription",
+    "valCostDesktop": "Subscription",
     "valCostCloud": "Freemium Paywall",
     "featureExif": "EXIF & Filename Overlay",
     "valExifApp": "Automatic & Token-Driven",

@@ -154,7 +154,7 @@ export const ja: TranslationDict = {
     "valPrivacyCloud": "全画像がサーバーにアップロードされる",
     "featureCost": "費用・料金",
     "valCostApp": "完全無料（永久無料）",
-    "valCostDesktop": "月額 20〜55ドル のサブスクリプション",
+    "valCostDesktop": "サブスクリプション",
     "valCostCloud": "機能制限 / 有料課金（Freemium）",
     "featureExif": "ファイル名 & EXIF印字",
     "valExifApp": "自動抽出 & トークンで自由設定",

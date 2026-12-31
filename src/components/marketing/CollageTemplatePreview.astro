@@ -10,15 +10,15 @@ const { template, class: className = '' } = Astro.props;
 
 // Curated atmospheric photographic color themes for mockup cells
 const CELL_THEMES = [
-  { bg: 'from-amber-900/40 via-stone-800/60 to-stone-900', label: 'Portra 400', accent: '#e08a32' },
-  { bg: 'from-blue-950/40 via-stone-900 to-stone-950', label: 'Cine 800T', accent: '#60a5fa' },
-  { bg: 'from-emerald-950/30 via-stone-900 to-stone-900', label: 'Fuji 400H', accent: '#34d399' },
-  { bg: 'from-orange-950/40 via-stone-900 to-stone-950', label: 'Tri-X 400', accent: '#fb923c' },
-  { bg: 'from-rose-950/30 via-stone-900 to-stone-950', label: 'Gold 200', accent: '#f43f5e' },
-  { bg: 'from-amber-950/30 via-stone-850 to-stone-950', label: 'Ektar 100', accent: '#f59e0b' },
-  { bg: 'from-indigo-950/30 via-stone-900 to-stone-950', label: 'Velvia 50', accent: '#818cf8' },
-  { bg: 'from-teal-950/30 via-stone-900 to-stone-950', label: 'Pro 400H', accent: '#2dd4bf' },
-  { bg: 'from-purple-950/30 via-stone-900 to-stone-950', label: 'Ilford HP5', accent: '#a855f7' },
+  { bg: 'from-amber-900/40 via-zinc-800/60 to-zinc-900', label: 'Portra 400', accent: '#e08a32' },
+  { bg: 'from-blue-950/40 via-zinc-900 to-zinc-950', label: 'Cine 800T', accent: '#60a5fa' },
+  { bg: 'from-emerald-950/30 via-zinc-900 to-zinc-900', label: 'Fuji 400H', accent: '#34d399' },
+  { bg: 'from-orange-950/40 via-zinc-900 to-zinc-950', label: 'Tri-X 400', accent: '#fb923c' },
+  { bg: 'from-rose-950/30 via-zinc-900 to-zinc-950', label: 'Gold 200', accent: '#f43f5e' },
+  { bg: 'from-amber-950/30 via-zinc-850 to-zinc-950', label: 'Ektar 100', accent: '#f59e0b' },
+  { bg: 'from-indigo-950/30 via-zinc-900 to-zinc-950', label: 'Velvia 50', accent: '#818cf8' },
+  { bg: 'from-teal-950/30 via-zinc-900 to-zinc-950', label: 'Pro 400H', accent: '#2dd4bf' },
+  { bg: 'from-purple-950/30 via-zinc-900 to-zinc-950', label: 'Ilford HP5', accent: '#a855f7' },
 ];
 
 const aspectRatioStyle = template.aspectRatio >= 1 

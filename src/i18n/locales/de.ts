@@ -154,7 +154,7 @@ export const de: TranslationDict = {
     "valPrivacyCloud": "Vollständiger Server-Upload erforderlich",
     "featureCost": "Kosten",
     "valCostApp": "100% Kostenlos für immer",
-    "valCostDesktop": "$20–$55/Monat Abonnement",
+    "valCostDesktop": "Abonnement",
     "valCostCloud": "Freemium-Bezahlschranke",
     "featureExif": "EXIF- & Dateinamen-Überlagerung",
     "valExifApp": "Automatisch & tokenbasiert",

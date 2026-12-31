@@ -1,4 +1,5 @@
 ---
+import { TEMPLATES_AND_COMPANY_DATA } from '../../i18n/data/templatesAndCompanyData';
 import HighlightText from '../ui/HighlightText.astro';
 import { type Locale, DEFAULT_LOCALE } from '../../i18n/config';
 
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { locale = DEFAULT_LOCALE } = Astro.props;
+const pricing = TEMPLATES_AND_COMPANY_DATA[locale].comparePhotoshop.comparisonRows.find(row => row.id === 'pricing')!;
 const isEnglish = locale === DEFAULT_LOCALE;
 
 const TRANSLATIONS: Record<Exclude<Locale, 'en'>, any> = {
@@ -49,11 +51,6 @@ const TRANSLATIONS: Record<Exclude<Locale, 'en'>, any> = {
     f6Ps: 'Ninguno',
     f6Canva: 'Plantillas extensas',
     f6Vizua: 'Ninguno',
-    f7Name: 'Modelo de precios',
-    f7Us: 'Gratis, sin cuenta',
-    f7Ps: '~$20-$55/mes',
-    f7Canva: 'Freemium ($13/mes)',
-    f7Vizua: 'Gratis (máx. 50 imgs)'
   },
   de: {
     badge: 'BENCHMARK & PRIVATSPHÄRE',
@@ -94,11 +91,6 @@ const TRANSLATIONS: Record<Exclude<Locale, 'en'>, any> = {
     f6Ps: 'Keine',
     f6Canva: 'Umfangreiche Vorlagen',
     f6Vizua: 'Keine',
-    f7Name: 'Preise',
-    f7Us: 'Kostenlos & unbegrenzt',
-    f7Ps: 'ca. 20–55 €/Monat',
-    f7Canva: 'Freemium (13 €/Monat)',
-    f7Vizua: 'Kostenlos (max. 50 Bilder)'
   },
   fr: {
     badge: 'COMPARATIF & CONFIDENTIALITÉ',
@@ -139,11 +131,6 @@ const TRANSLATIONS: Record<Exclude<Locale, 'en'>, any> = {
     f6Ps: 'Aucun',
     f6Canva: 'Nombreux modèles',
     f6Vizua: 'Aucun',
-    f7Name: 'Modèle tarifaire',
-    f7Us: 'Gratuit & illimité',
-    f7Ps: '~20-55 €/mois',
-    f7Canva: 'Freemium (13 €/mois)',
-    f7Vizua: 'Gratuit (max 50 imgs)'
   },
   ja: {
     badge: '機能比較・プライバシー',
@@ -184,11 +171,6 @@ const TRANSLATIONS: Record<Exclude<Locale, 'en'>, any> = {
     f6Ps: '非対応',
     f6Canva: '豊富なテンプレート',
     f6Vizua: '非対応',
-    f7Name: '料金体系',
-    f7Us: '完全無料・無制限',
-    f7Ps: '月額約 2,000〜5,000 円',
-    f7Canva: '一部有料（月額約 1,500 円）',
-    f7Vizua: '無料（50枚まで）'
   },
   pt: {
     badge: 'BENCHMARK E PRIVACIDADE',
@@ -229,11 +211,6 @@ const TRANSLATIONS: Record<Exclude<Locale, 'en'>, any> = {
     f6Ps: 'Nenhum',
     f6Canva: 'Modelos variados',
     f6Vizua: 'Nenhum',
-    f7Name: 'Preço',
-    f7Us: 'Grátis para sempre',
-    f7Ps: '~R$ 100-250/mês',
-    f7Canva: 'Freemium (R$ 35/mês)',
-    f7Vizua: 'Grátis (até 50 fotos)'
   }
 };
 
@@ -360,14 +337,14 @@ const t = isEnglish ? null : (TRANSLATIONS[locale as Exclude<Locale, 'en'>] || T
           <tr class="group hover:bg-marketing-surface/30 transition-colors">
             <td class="p-4 sm:p-5 font-medium flex items-center gap-2">
               <span class="card-emoji text-base" aria-hidden="true">💰</span>
-              <span>{isEnglish ? 'Pricing Model' : t.f7Name}</span>
+              <span>{pricing.feature}</span>
             </td>
             <td class="p-4 sm:p-5 bg-accent/5 border-x border-accent/20 font-semibold">
-              <HighlightText variant="lime">{isEnglish ? 'Free, No Account' : t.f7Us}</HighlightText>
+              <HighlightText variant="lime">{pricing.mcs}</HighlightText>
             </td>
-            <td class="p-4 sm:p-5 text-marketing-muted">{isEnglish ? '~$20-$55/month' : t.f7Ps}</td>
-            <td class="p-4 sm:p-5 text-marketing-muted">{isEnglish ? 'Freemium ($13/mo)' : t.f7Canva}</td>
-            <td class="p-4 sm:p-5 text-emerald-600 dark:text-emerald-400">{isEnglish ? 'Free (50 imgs max)' : t.f7Vizua}</td>
+            <td class="p-4 sm:p-5 text-marketing-muted">{pricing.ps}</td>
+            <td class="p-4 sm:p-5 text-marketing-muted">{pricing.canva}</td>
+            <td class="p-4 sm:p-5 text-emerald-600 dark:text-emerald-400">{pricing.vizua}</td>
           </tr>
         </tbody>
       </table>

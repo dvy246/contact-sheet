@@ -491,8 +491,8 @@ export const CONTACT_SHEET_PRESETS: ContactSheetPreset[] = [
   },
   {
     id: 'print-8x10-2up-5x7',
-    name: 'Two 5×7s on 8×10 Sheet (Print Saver)',
-    description: 'Save money by printing two 5×7 photos on a single 8×10 sheet at the pharmacy or lab',
+    name: "2 photos · 8×10",
+    description: "Two stacked rows. Measure the cells before trimming. Spacing and margins reduce the print area.",
     category: 'standard',
     config: {
       pageSize: '8x10',
@@ -507,8 +507,8 @@ export const CONTACT_SHEET_PRESETS: ContactSheetPreset[] = [
   },
   {
     id: 'print-8x10-4up-4x5',
-    name: 'Four 4×5s on 8×10 Sheet (Print Saver)',
-    description: 'Print four 4×5 photos perfectly on one 8×10 sheet',
+    name: "4 photos · 8×10",
+    description: "Two columns and two rows. Measure the cells before trimming. Spacing and margins reduce the print area.",
     category: 'standard',
     config: {
       pageSize: '8x10',
@@ -523,8 +523,8 @@ export const CONTACT_SHEET_PRESETS: ContactSheetPreset[] = [
   },
   {
     id: 'print-8x10-8up-wallet',
-    name: 'Eight Wallet Prints on 8×10',
-    description: 'Print eight 2.5×3.5 wallet size photos on a single 8×10 sheet',
+    name: "8 photos · 8×10",
+    description: "Two columns and four rows. Measure the cells before trimming. Spacing and margins reduce the print area.",
     category: 'standard',
     config: {
       pageSize: '8x10',
@@ -556,7 +556,7 @@ export const CONTACT_SHEET_PRESETS: ContactSheetPreset[] = [
   {
     id: 'poster-16x20-gang',
     name: '16×20 Gang Sheet (6-Up)',
-    description: 'Six 5×7 prints on a 16×20 poster sheet (2×3 grid) for pharmacy and lab print savings',
+    description: 'Six photos in two columns and three rows with space for trimming',
     category: 'standard',
     config: {
       pageSize: '16x20',
@@ -875,8 +875,8 @@ export const COLLAGE_TEMPLATES: CollageTemplate[] = [
   },
   {
     id: 'collage-8x10-2up-5x7',
-    name: 'Two 5x7s on 8x10 (Print Saver)',
-    description: 'Two 5x7 stacked/split cells on 8x10',
+    name: "2 photos · 8×10",
+    description: "Two stacked rows. Measure the cells before trimming. Spacing and margins reduce the print area.",
     category: 'comparison',
     aspectRatio: 0.8,
     defaultSpacing: 10,
@@ -888,8 +888,8 @@ export const COLLAGE_TEMPLATES: CollageTemplate[] = [
   },
   {
     id: 'collage-8x10-4up-4x5',
-    name: 'Four 4x5s on 8x10 (Print Saver)',
-    description: '2x2 grid of 4x5 ratio cells on 8x10',
+    name: "4 photos · 8×10",
+    description: "Two columns and two rows. Measure the cells before trimming. Spacing and margins reduce the print area.",
     category: 'basic',
     aspectRatio: 0.8,
     defaultSpacing: 10,
@@ -903,8 +903,8 @@ export const COLLAGE_TEMPLATES: CollageTemplate[] = [
   },
   {
     id: 'collage-8x10-8up-wallet',
-    name: 'Eight Wallet Prints on 8x10',
-    description: '2x4 grid of wallet cells on 8x10',
+    name: "8 photos · 8×10",
+    description: "Two columns and four rows. Measure the cells before trimming. Spacing and margins reduce the print area.",
     category: 'basic',
     aspectRatio: 0.8,
     defaultSpacing: 10,
@@ -958,8 +958,8 @@ export const COLLAGE_TEMPLATES: CollageTemplate[] = [
   },
   {
     id: 'poster-16x20-gang-sheet',
-    name: 'Six 5×7s on 16×20 (Gang Sheet)',
-    description: '6-Up 5×7 Gang Print Saver on 16×20 poster format',
+    name: 'Six photos on 16×20 (Gang Sheet)',
+    description: 'Six photos in a 2×3 grid on a 4:5 canvas',
     category: 'basic',
     aspectRatio: 0.8,
     defaultSpacing: 10,

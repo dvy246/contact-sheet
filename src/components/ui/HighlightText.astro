@@ -17,14 +17,14 @@ const highlightVariants: Record<NonNullable<Props["variant"]>, string> = {
 };
 ---
 
-<span class="relative inline-block font-inherit px-1 mx-0.5">
+<span class="hl-wrap relative inline-block font-inherit px-1 mx-0.5">
   <span
     class={cn(
-      "absolute inset-0 scale-x-105 scale-y-95 -skew-y-1 rounded-md -z-0 opacity-90 transition-all duration-300 ease-out group-hover:scale-x-110 group-hover:rotate-0 shadow-xs",
+      "hl-bg absolute inset-0 scale-x-105 scale-y-95 -skew-y-1 rounded-md -z-0 opacity-90 transition-all duration-300 ease-out group-hover:scale-x-110 group-hover:rotate-0 shadow-xs",
       highlightVariants[variant],
       className
     )}
     aria-hidden="true"
   ></span>
-  <span class="relative z-10 font-bold drop-shadow-xs"><slot /></span>
+  <span class="hl-label relative z-10 font-bold drop-shadow-xs"><slot /></span>
 </span>

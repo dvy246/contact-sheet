@@ -13,48 +13,35 @@ const meta = METADATA_REGISTRY['/large-photo-prints'];
 
 const faqs = [
   {
-    question: 'What pixel dimensions and DPI do I need for 16×20 and 24×36 poster prints?',
-    answer: 'For standard poster viewing distances (3+ feet), 150 DPI is standard (2400×3000 px for 16×20, 3600×5400 px for 24×36). For gallery-quality fine art prints viewed up close, 300 DPI is the gold standard (4800×6000 px for 16×20, 7200×10800 px for 24×36). Make Contact Sheet allows you to export at 150 DPI or full 300 DPI resolution, as a lossless PNG or a maximum-quality JPEG.',
+    question: 'What pixel dimensions do I need for 16×20 and 24×36 prints?',
+    answer: 'Multiply each edge in inches by the pixels per inch your lab requests. At 300 pixels per inch, 16×20 needs 4800 × 6000 pixels and 24×36 needs 7200 × 10800. These dimensions describe the whole sheet, including borders.',
   },
   {
-    question: 'How much money can I save with the multi-photo gang sheet poster hack?',
-    answer: 'Commercial photo labs (like Walgreens, CVS, and Walmart) frequently charge $3.99 to $8.99 for individual 5×7 or 8×10 prints, but offer 24×36 or 16×20 poster prints for $15–$30 (often discounted 40% to 50% with coupons). By ganging 6 to 12 photos onto a single poster canvas and trimming them at home, you save between $30 and $70+ per batch.',
+    question: 'Can I cut six 5×7 prints from the 16×20 preset?',
+    answer: 'The preset makes two columns and three rows. Each cell measures about 7.90 × 6.58 inches when printed at 16×20. For a 5×7 frame, check the crop against the frame opening before you order.',
   },
   {
-    question: 'Which file format and color profile should I upload to Walgreens, CVS, or Walmart?',
-    answer: 'Almost all pharmacy and retail photo kiosks (Walgreens, CVS, Walmart) require 8-bit JPEG or PNG files in standard sRGB color space. Make Contact Sheet renders directly in standard sRGB with accurate sub-pixel clipping, ensuring the physical print colors match your screen.',
+    question: 'Which file should I send to the lab?',
+    answer: 'Check the accepted formats and file size limit before you export. Open the finished JPEG or PNG and compare the edges with the order preview. If the lab zooms in to fill the paper, your outside borders may be trimmed.',
   },
   {
-    question: 'Can I create custom large poster dimensions (e.g. 12×18, 18×24, 20×30)?',
-    answer: 'Yes! In addition to built-in presets for 11×14, 12×18, 16×20, and 24×36 posters, the studio supports custom millimeter and inch dimensions. You can enter any custom width and height up to large-format architectural sizes, and the engine will calculate the exact aspect ratios and pixel bounds.',
+    question: 'Can I set a custom poster size?',
+    answer: 'In Paper & grid, choose Custom size (mm). Multiply inches by 25.4 to get millimeters. The studio rounds to whole millimeters. Use the built-in page sizes for the four inch formats listed here.',
   },
   {
-    question: 'Will generating a 7200×10800 pixel canvas crash my browser or run out of memory?',
-    answer: 'No. Make Contact Sheet is engineered with memory-bounded offscreen canvas streaming. Thumbnails are rendered for real-time interactive previews, and full-resolution uncompressed pixels are drawn during the export phase and immediately released from memory, preventing browser tab crashes.',
+    question: 'Why might a large poster fail to export?',
+    answer: 'A 7200 × 10800 canvas alone needs about 297 MiB for four bytes per pixel. Photos and encoding require more memory. Test a single page first. If it fails, try a smaller page size or a device with more available memory.',
   },
 ];
 
+const howToHeading = 'How to arrange twelve photos on a 24×36 poster';
+const howToLead = 'Use the twelve-photo preset to check the crop and trim size before placing an order.';
 const howToSteps = [
-  {
-    name: 'Import High-Resolution Photos',
-    text: 'Drag and drop your photos into the Make Contact Sheet workspace. They load instantly into the local browser enclave with zero server uploads.',
-  },
-  {
-    name: 'Select a Large Poster Preset',
-    text: 'In the sidebar, choose a large poster size (e.g. 24×36 Twelve-Up Gang Sheet, 16×20 Six-Up, or 11×14 Print Saver) or enter custom dimensions.',
-  },
-  {
-    name: 'Adjust Spacing, Borders & Framing',
-    text: 'Set your photo fit (cover or contain), cell padding, outer margins, and background color (paper white, studio black, or neutral grey).',
-  },
-  {
-    name: 'Export at 300 DPI High-Resolution',
-    text: 'Click Export and choose PNG or JPEG. Select 300 DPI to render the crisp master file (up to 7200×10800 pixels) calibrated for commercial poster printers.',
-  },
-  {
-    name: 'Print at Local Lab & Slice at Home',
-    text: 'Upload the exported poster file to Walgreens, CVS, or Walmart photo center. Apply a coupon code, pick up your print, and trim the individual frames using a ruler or paper cutter.',
-  },
+  { name: 'Import your photos', text: 'Drop twelve photos into the workspace above. The page starts with the 24×36 poster preset.' },
+  { name: 'Check the grid', text: 'In Paper & grid, check that the page is portrait with three columns and four rows. Drag the thumbnails into reading order.' },
+  { name: 'Allow room for trimming', text: 'In Spacing, check Gap between photos and Page border. The preset fills each cell by cropping. Keep faces and important details away from the edges.' },
+  { name: 'Inspect the export', text: 'Export a JPEG or PNG and check its dimensions. At the default 2× scale, the 24×36 sheet measures 7200 × 10800 pixels. Zoom in to inspect individual photos.' },
+  { name: 'Check the order preview', text: 'Select the same paper size at the lab. Check all four edges for trimming before you pay.' },
 ];
 
 const breadcrumbs = [
@@ -69,8 +56,7 @@ const posterSpecs = [
     ratio: '11:14',
     dpi150: '1650 × 2100 px',
     dpi300: '3300 × 4200 px (13.9 MP)',
-    capacity: '4 Photos (4×5 / 5×7)',
-    labs: 'Walgreens, CVS, Walmart',
+    capacity: '2 × 2',
     badge: 'Small Poster',
     tagVariant: 'border-zinc-500/20 text-zinc-400',
   },
@@ -80,8 +66,7 @@ const posterSpecs = [
     ratio: '2:3 (Native DSLR)',
     dpi150: '1800 × 2700 px',
     dpi300: '3600 × 5400 px (19.4 MP)',
-    capacity: '6 Photos (4×6 native)',
-    labs: 'Pro Labs, Mpix, Shutterfly',
+    capacity: '2 × 3',
     badge: 'DSLR Ratio',
     tagVariant: 'border-blue-500/30 text-blue-400 bg-blue-500/5',
   },
@@ -91,8 +76,7 @@ const posterSpecs = [
     ratio: '4:5 (Standard Art)',
     dpi150: '2400 × 3000 px',
     dpi300: '4800 × 6000 px (28.8 MP)',
-    capacity: '6 Photos (5×7 Gang Sheet)',
-    labs: 'Walgreens, CVS, Costco',
+    capacity: '2 × 3',
     badge: 'Popular Wall Art',
     tagVariant: 'border-accent/40 text-accent-ink bg-accent/10',
   },
@@ -102,9 +86,8 @@ const posterSpecs = [
     ratio: '2:3 (Grand Poster)',
     dpi150: '3600 × 5400 px',
     dpi300: '7200 × 10800 px (77.8 MP)',
-    capacity: '12 Photos (Gang Print Saver)',
-    labs: 'Walgreens, CVS, Walmart Kiosks',
-    badge: 'Maximum Savings',
+    capacity: '3 × 4',
+    badge: 'Large Poster',
     tagVariant: 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10',
   },
 ];
@@ -115,11 +98,7 @@ const schemas = [
     meta.description,
     meta.canonical
   ),
-  buildHowToSchema(
-    'How to Gang Multiple Photos onto One 24×36 Poster to Save $50+',
-    'Learn how to format and arrange multiple photos on a single 16x20 or 24x36 large poster print for CVS, Walgreens, or custom labs.',
-    howToSteps
-  ),
+  buildHowToSchema(howToHeading, howToLead, howToSteps),
   buildFAQSchema(faqs),
 ];
 ---
@@ -140,7 +119,7 @@ const schemas = [
           Large Photo Print Layouts &amp; <HighlightText variant="lime">Poster Gang Sheets</HighlightText>
         </h1>
         <p class="text-sm sm:text-base text-marketing-muted leading-relaxed">
-          Format and arrange photos for 11×14, 16×20, and 24×36 large poster prints online. Create multi-photo collages and 300 DPI gang sheets for CVS, Walgreens, and pro labs. 100% free &amp; private in your browser.
+          Arrange photos for 11×14, 12×18, 16×20 or 24×36 prints. Start with a twelve-photo poster, adjust the gaps for trimming and export the sheet in your browser.
         </p>
 
         <a
@@ -148,7 +127,7 @@ const schemas = [
           class="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-sm tracking-tight shadow-lg shadow-accent/25 active:scale-[0.98] transition-all"
         >
           <Icon name="maximize" size={15} />
-          <span>Open Full-Screen Poster Studio</span>
+          <span>Open Full-Screen Studio</span>
           <Icon name="arrow-right" size={15} />
         </a>
       </div>
@@ -170,7 +149,7 @@ const schemas = [
           <div class="w-12"></div>
         </div>
 
-        <WorkspaceApp />
+        <WorkspaceApp initialLayout="preset/poster-24x36-gang" />
       </div>
     </div>
   </section>
@@ -187,7 +166,7 @@ const schemas = [
           What are the required dimensions and DPI for large photo prints?
         </h2>
         <p class="text-sm sm:text-base text-marketing-muted">
-          Compare pixel requirements across standard commercial photo poster sizes. Ensure your camera resolution meets the strict minimums for sharp printing at Walgreens, CVS, Walmart, or fine art print houses.
+          Use the pixel dimensions requested by your lab. The example grids show columns × rows. Borders and gaps reduce the space available to each photo.
         </p>
       </div>
 
@@ -216,15 +195,10 @@ const schemas = [
                   <div class="font-mono text-marketing-muted">{spec.dpi150}</div>
                 </div>
                 <div>
-                  <div class="text-[11px] text-marketing-muted font-medium">Gang Capacity:</div>
+                  <div class="text-[11px] text-marketing-muted font-medium">Example grid</div>
                   <div class="font-semibold text-accent-ink">{spec.capacity}</div>
                 </div>
               </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-marketing-border/60 text-[11px] text-marketing-muted flex items-center gap-1.5">
-              <Icon name="check" size={13} class="text-emerald-500 shrink-0" />
-              <span>{spec.labs}</span>
             </div>
           </div>
         ))}
@@ -237,10 +211,10 @@ const schemas = [
     <div class="max-w-[850px] mx-auto px-4 sm:px-6 space-y-12">
       <div class="space-y-4">
         <h2 class="text-2xl sm:text-3xl font-bold text-marketing-text">
-          How can I save money by ganging multiple photos on a 24x36 poster?
+          {howToHeading}
         </h2>
         <p class="text-sm sm:text-base text-marketing-muted leading-relaxed">
-          Follow this 5-step workflow to combine multiple smaller photos onto a single 24×36 or 16×20 poster sheet, saving substantial money at retail photo labs.
+          {howToLead}
         </p>
       </div>
 
@@ -262,50 +236,27 @@ const schemas = [
 
   <!-- Comprehensive SEO Prose Section -->
   <SeoToolProse currentUrl="/large-photo-prints">
-    <h2 class="mt-0">The Economics of Large Photo Prints: The Gang Sheet Advantage</h2>
+    <h2 class="mt-0">What size will each photo be after trimming?</h2>
     <p>
-      When ordering photo prints from commercial labs such as <strong>Walgreens, CVS, Walmart, or Shutterfly</strong>, individual smaller prints carry high unit markups. For example, ordering twelve individual 5×7 prints often costs between $35 and $60. In contrast, retail photo labs frequently offer massive <strong>24×36 inch poster prints</strong> for $20 to $30—and frequently discount them by 40% to 50% with weekly promotional coupon codes.
+      Divide a 24×36 inch sheet into three columns and four rows. With no gaps or borders, each photo gets 8×9 inches.
+      The preset leaves room for scissors. At the default export scale, each cell is 2373 × 2675 pixels, about
+      <strong>7.91 × 8.92 inches</strong> if the lab prints the sheet at 24×36 without scaling.
     </p>
     <p>
-      By using a <strong>gang sheet layout</strong> (a commercial printing technique where multiple images are tiled onto a single master substrate), you can arrange twelve 5×7 photos onto one 24×36 poster sheet. After printing for as little as $12 to $15, a quick pass with a rotary paper trimmer or craft knife yields a full dozen high-grade prints at a fraction of the standard retail cost.
+      If you need a specific frame size, measure the opening first. A 3:2 landscape photo will lose part of each side when
+      cropped to fill this tall cell. Choose the fit setting that keeps the whole image if you can accept blank space.
     </p>
-
-    <h3>Pixel Density &amp; Resolution Math: 150 DPI vs. 300 DPI</h3>
+    <h3>Is a gang sheet cheaper than individual prints?</h3>
     <p>
-      Understanding pixel density (PPI/DPI) is critical when stepping up to large-format photo printing. While small handheld 4×6 prints require 300 DPI because they are inspected at close range (10–12 inches), larger posters are typically viewed from a distance of 3 to 6 feet:
+      Add the poster price, delivery and trimming costs. Divide by the number of photos you can actually use.
+      For example, if your total is 24 and you keep twelve prints, each costs 2. If only eight fit your frames,
+      each costs 3. Compare that figure with individual prints on the same paper, including delivery.
     </p>
-    <ul>
-      <li>
-        <strong>150 DPI (Standard Lab Baseline):</strong> A 24×36 inch print at 150 DPI requires a $3600 \times 5400$ pixel canvas (19.4 Megapixels). At standard wall-hanging viewing distances, 150 DPI is perceptually sharp and virtually indistinguishable from higher densities to the human eye.
-      </li>
-      <li>
-        <strong>300 DPI (Gallery &amp; Fine Art Standard):</strong> A 24×36 inch print at 300 DPI requires a $7200 \times 10800$ pixel canvas (77.8 Megapixels). This resolution is ideal for fine art exhibitions, close-up gallery inspection, and multi-photo gang sheets where each smaller sub-image demands maximum optical sharpness.
-      </li>
-      <li>
-        <strong>16×20 in (4:5 Ratio):</strong> Requires $2400 \times 3000$ px at 150 DPI, and $4800 \times 6000$ px at 300 DPI. This is the most popular standard frame size in North America.
-      </li>
-      <li>
-        <strong>11×14 in (Small Poster):</strong> Requires $1650 \times 2100$ px at 150 DPI, and $3300 \times 4200$ px at 300 DPI. Perfect for compact home office gallery walls.
-      </li>
-    </ul>
-
-    <h3>Avoiding Digital Interpolation &amp; Upscaling Artifacts</h3>
+    <h3>Check one photo at print size</h3>
     <p>
-      Many online collage generators quietly downsample or compress your photos when generating large canvases, causing muddy gradients, pixelation, and blurry edges on physical prints. 
-    </p>
-    <p>
-      <strong>Make Contact Sheet</strong> renders your layout using high-precision Canvas 2D rasterization. Images are composited directly from their original decoded source bitmaps without intermediate lossy JPEG compression. When you click Export, the canvas is rendered at full sub-pixel accuracy, preserving every ounce of optical sharpness captured by your camera sensor and lens.
-    </p>
-    <p>
-      A sharp file is only half of a good poster; the other half is judging color on a screen you can trust. An uncalibrated display that runs too warm or too bright will make a balanced photo look off, so you end up correcting problems that are not in the file and the print comes back darker or more muted than the preview. Before you approve a 24×36 gang sheet, run a quick <a href="https://displaytestonline.com/monitor-color-calibration/" target="_blank" rel="noopener">monitor color calibration test</a> to check white balance, gamma, and grayscale, so the colors you sign off on screen are the colors the lab prints.
-    </p>
-
-    <h3>100% In-Browser Privacy for Professional &amp; Personal Work</h3>
-    <p>
-      Large photo prints frequently feature sensitive, high-value assets—such as unreleased commercial product photography, wedding portfolios, boudoir shoots, or personal family archives.
-    </p>
-    <p>
-      Unlike traditional web-based graphic tools that upload every high-resolution photo to cloud servers for server-side rendering, <strong>Make Contact Sheet operates entirely inside your local browser memory enclave</strong>. Your photos never leave your device, never touch a remote server, and are never indexed by AI training datasets.
+      A larger canvas cannot restore missing detail. Inspect a face or fine texture at full resolution.
+      A <a href="https://displaytestonline.com/monitor-color-calibration/" target="_blank" rel="noopener">monitor color test</a>
+      can help you spot display issues. Order a small test print on the same paper if color matters.
     </p>
   </SeoToolProse>
 

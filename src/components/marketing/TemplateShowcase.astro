@@ -267,7 +267,7 @@ const t = isEnglish ? null : (TRANSLATIONS[locale as Exclude<Locale, 'en'>] || T
             </div>
 
             <a 
-              href={l("/#workspace", locale)} 
+              href={l(`/#workspace/preset/${preset.id}`, locale)}
               class="w-full h-10 rounded-xl bg-marketing-surface hover:bg-marketing-surface-hover text-marketing-text font-semibold text-xs text-center border border-marketing-border transition-colors flex items-center justify-center group-hover:border-accent/60 active:scale-[0.98] cursor-pointer"
             >
               {isEnglish ? 'Use Preset' : t.usePreset}
@@ -346,7 +346,7 @@ const t = isEnglish ? null : (TRANSLATIONS[locale as Exclude<Locale, 'en'>] || T
             </div>
 
             <a 
-              href={l("/#workspace", locale)} 
+              href={l(`/#workspace/collage/${template.id}`, locale)}
               class="w-full h-10 rounded-xl bg-marketing-surface hover:bg-marketing-surface-hover text-marketing-text font-semibold text-xs text-center border border-marketing-border transition-colors flex items-center justify-center group-hover:border-accent/60 active:scale-[0.98] cursor-pointer"
             >
               {isEnglish ? 'Select Template' : t.useLayout}

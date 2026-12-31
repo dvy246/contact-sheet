@@ -38,7 +38,6 @@ export interface PosterSpec {
   dpi150: string;
   dpi300: string;
   capacity: string;
-  labs: string;
   badge: string;
   tagVariant: string;
 }
@@ -531,7 +530,7 @@ export const BATCH_TOOLS_DATA: Record<Locale, BatchPhotoToolData> = {
       { question: 'How does the batch photo rename tool work?', answer: 'The batch photo renamer allows you to construct custom naming recipes using prefixes, sequenced index numbers with zero-padding (e.g. 001, 0001), suffixes, and dynamic metadata tokens ({name}, {date}, {camera}, {fstop}, {iso}). You can preview the changes in real time and download a local Mac/Linux Bash (.sh) script, Windows PowerShell (.ps1) script, or CSV mapping table to apply the renames directly on your device.' },
       { question: 'Can I extract EXIF camera settings for my whole photo shoot?', answer: 'Yes! When you drop your images or a whole directory into the tool, Make Contact Sheet reads the camera make and model, lens details, focal length, aperture (f-number), shutter speed, ISO, and original capture timestamps using client-side binary parsing. You can export this technical data into a CSV spreadsheet or Lightroom search filter query with one click.' },
       { question: 'Does Make Contact Sheet upload my files to any server?', answer: 'No. All file operations, decoding, thumbnail generation, EXIF parsing, and format conversions execute 100% locally in your browser. Your images and filenames never leave your computer.' },
-      { question: 'Can I send my batch directly to the Contact Sheet or Collage Maker?', answer: 'Yes! Clicking "Send to Studio" immediately loads your batch into the interactive light-table workspace, where you can arrange photos on A4/Letter proof sheets, review picks with keyboard shortcuts, and export high-DPI PDF contact sheets.' }
+      { question: 'Can I send my batch directly to the Contact Sheet or Collage Maker?', answer: "The studio opens in a new tab. Add your originals or the converted files there. Photos and preview names stay in the batch tab." }
     ]
   },
   es: {
@@ -554,7 +553,7 @@ export const BATCH_TOOLS_DATA: Record<Locale, BatchPhotoToolData> = {
       { question: '¿Cómo funciona la herramienta de renombrado de fotos por lotes?', answer: 'Permite construir recetas personalizadas con prefijos, números correlativos con ceros a la izquierda (001, 0001), sufijos y tokens de metadatos ({name}, {date}, {camera}, {fstop}, {iso}). Puedes previsualizar en tiempo real y descargar un script de Bash (.sh), PowerShell (.ps1) o archivo CSV.' },
       { question: '¿Puedo extraer los ajustes técnicos EXIF de toda una sesión?', answer: '¡Sí! Al soltar tus imágenes o una carpeta, el sistema lee la marca y modelo de cámara, objetivo, distancia focal, apertura, velocidad, ISO y fecha de captura mediante análisis binario en el navegador. Puedes exportar esta información a una hoja de cálculo CSV.' },
       { question: '¿Sube Make Contact Sheet mis archivos a algún servidor?', answer: 'No. Todas las operaciones de decodificación, generación de miniaturas, análisis EXIF y conversión de formato se ejecutan 100% de manera local.' },
-      { question: '¿Puedo enviar mi lote directamente al creador de hojas de contactos o collage?', answer: '¡Sí! Al hacer clic en "Enviar al estudio", tu lote se carga instantáneamente en la mesa de luz interactiva para componer hojas de prueba o collages.' }
+      { question: '¿Puedo enviar mi lote directamente al creador de hojas de contactos o collage?', answer: "El estudio se abre en otra pestaña. Añade allí los originales o las copias convertidas. Las fotos y la vista previa de los nombres quedan en esta pestaña." }
     ]
   },
   de: {
@@ -577,7 +576,7 @@ export const BATCH_TOOLS_DATA: Record<Locale, BatchPhotoToolData> = {
       { question: 'Wie funktioniert das Stapel-Umbenennungs-Tool?', answer: 'Baue eigene Namensmuster aus Präfixen, Zählern mit führenden Nullen (001, 0001) und EXIF-Tokens ({name}, {date}, {camera}, {fstop}, {iso}). Lade passende Bash- (.sh), PowerShell- (.ps1) oder CSV-Dateien herunter.' },
       { question: 'Kann ich EXIF-Einstellungen für ein ganzes Shooting auslesen?', answer: 'Ja. Das Tool liest Kamera, Objektiv, Blende, Verschlusszeit, ISO und Aufnahmezeitpunkt im Browser aus und exportiert sie als CSV-Tabelle.' },
       { question: 'Werden Dateien auf einen Server geladen?', answer: 'Nein. Alle Vorgänge laufen vollständig im lokalen Browser ab.' },
-      { question: 'Kann ich die Bilder direkt ins Kontaktabzug-Studio übergeben?', answer: 'Ja, mit einem Klick auf "An Studio senden" lädst du die Serie direkt in den Leuchttisch.' }
+      { question: 'Kann ich die Bilder direkt ins Kontaktabzug-Studio übergeben?', answer: "Das Studio öffnet sich in einem neuen Tab. Importiere dort die Originale oder die konvertierten Dateien. Die Fotos und die Namensvorschau bleiben in diesem Tab." }
     ]
   },
   fr: {
@@ -600,7 +599,7 @@ export const BATCH_TOOLS_DATA: Record<Locale, BatchPhotoToolData> = {
       { question: 'Comment fonctionne le renommage par lots ?', answer: 'Définissez un modèle avec préfixe, numérotation (ex. 001) et jetons ({name}, {date}, {camera}, {fstop}, {iso}), puis téléchargez le script de renommage local.' },
       { question: 'Peut-on extraire les paramètres de prise de vue d\'un shooting complet ?', answer: 'Oui, l\'outil lit instantanément l\'ouverture, la focale, la vitesse et l\'ISO de tous vos fichiers et les exporte sous forme de tableau CSV.' },
       { question: 'Y a-t-il un transfert vers un serveur ?', answer: 'Non, toutes les opérations s\'exécutent localement dans votre navigateur.' },
-      { question: 'Puis-je basculer mon lot vers le studio de planche contact ?', answer: 'Oui, un clic sur "Envoyer au studio" transfère directement l\'ensemble de vos images sur la table lumineuse.' }
+      { question: 'Puis-je basculer mon lot vers le studio de planche contact ?', answer: "Le studio s’ouvre dans un nouvel onglet. Importez-y les originaux ou les fichiers convertis. Les photos et les aperçus des noms restent dans cet onglet." }
     ]
   },
   ja: {
@@ -623,7 +622,7 @@ export const BATCH_TOOLS_DATA: Record<Locale, BatchPhotoToolData> = {
       { question: '一括リネームツールはどのように機能しますか？', answer: '接頭辞、ゼロ埋め連番、EXIFトークン（{name}, {date}, {camera}, {fstop}, {iso}など）を組み合わせて命名パターンを作成し、Mac/Linux用Bashスクリプト（.sh）やWindows用PowerShellスクリプト（.ps1）、CSVファイルを書き出してPC上で安全に実行できます。' },
       { question: '撮影セッション全体のEXIF情報を一覧出力できますか？', answer: 'はい。写真を読み込ませるだけでカメラやレンズ、露光パラメータを解析し、スプレッドシート等で開けるCSV形式でダウンロードできます。' },
       { question: 'ファイルがサーバーに送信されることはありますか？', answer: 'いいえ。サムネイル生成、EXIFパース、画像変換処理は100%ブラウザ内部で実行されます。' },
-      { question: '処理した写真をそのままコンタクトシートに読み込めますか？', answer: 'はい。「スタジオに送る」ボタンを押すと、読み込んだ写真群がそのままコンタクトシート編集画面へ引き継がれます。' }
+      { question: '処理した写真をそのままコンタクトシートに読み込めますか？', answer: "スタジオは新しいタブで開きます。元の写真または変換したファイルをそこで読み込んでください。写真とファイル名のプレビューはこのタブに残ります。" }
     ]
   },
   pt: {
@@ -646,7 +645,7 @@ export const BATCH_TOOLS_DATA: Record<Locale, BatchPhotoToolData> = {
       { question: 'Como funciona o renomeador de fotos em lote?', answer: 'Defina regras com prefixos, números sequenciais (001, 0001) e tokens EXIF ({name}, {date}, {camera}, {fstop}, {iso}) e baixe scripts locais em Bash (.sh) ou PowerShell (.ps1), ou uma planilha CSV.' },
       { question: 'É possível extrair dados técnicos EXIF de uma sessão inteira?', answer: 'Sim. O sistema lê câmera, lente, abertura, velocidade e ISO de todos os arquivos e exporta tudo em formato de planilha CSV.' },
       { question: 'Os arquivos são enviados para algum servidor?', answer: 'Não. Decodificação, miniaturas, análise EXIF e conversões rodam 100% no seu navegador.' },
-      { question: 'Posso enviar o lote direto para o estúdio de folhas de contato?', answer: 'Sim, ao clicar em "Enviar ao estúdio", todas as imagens são carregadas instantaneamente na mesa de luz.' }
+      { question: 'Posso enviar o lote direto para o estúdio de folhas de contato?', answer: "O estúdio abre em outra aba. Importe os originais ou as cópias convertidas nessa aba. As fotos e a prévia dos nomes ficam na aba de processamento." }
     ]
   }
 };
@@ -673,170 +672,170 @@ export interface Free8x10ToolData {
 export const FREE_8X10_DATA: Record<Locale, Free8x10ToolData> = {
   en: {
     title: 'Free 8x10 Photo Prints — Multi-Photo Collage Layout Maker',
-    description: 'Create multi-photo 8x10 collage prints to save on printing at Walgreens, CVS, or home. Place 2x 5x7s or 4x 4x5s onto one 8x10 sheet for free.',
+    description: 'Arrange 2, 4 or 8 photos on an 8×10 sheet. Compare the trim sizes and check the crop before ordering a print.',
     heading: 'Free 8x10 Photo Prints Multi-Photo Collage Maker',
-    lead: 'Save money at pharmacy photo counters by arranging multiple photos onto a single 8x10 inch sheet. Fit two 5x7s, four 4x5s, or eight wallet photos onto one print at 300 DPI.',
+    lead: 'The layout tool is free. Print prices depend on your lab. Choose a grid and check the dimensions before cutting.',
     breadcrumbName: 'Free 8x10 Photo Prints',
     howToHeading: 'How to make multi-photo 8x10 prints',
     howToSteps: [
-      { name: 'Choose your 8x10 layout preset', text: 'Select whether you want two 5x7 prints, four 4x5 prints, or eight wallet-sized photos on your 8x10 sheet.' },
-      { name: 'Drop in your photos', text: 'Drag and drop your photos into the layout cells. Position and crop each picture to fit precisely.' },
+      { name: 'Choose a grid', text: 'Start with two stacked photos or choose four or eight cells in the layout panel.' },
+      { name: 'Add photos', text: 'Check the center crop, especially faces near the edges.' },
       { name: 'Export at 300 DPI', text: 'Download a full-resolution JPEG or PNG file calibrated at 2400x3000 pixels (300 DPI).' },
       { name: 'Print at pharmacy or home', text: 'Order a single 8x10 print at Walgreens, CVS, Walmart, or print on your home photo printer, then trim along the margins.' }
     ],
     specsHeading: 'Exact 8x10 Print Mathematics & Geometry',
-    specsP1: 'An 8x10 inch print at 300 DPI measures exactly 2400 x 3000 pixels. Photo labs and retail pharmacies charge a single flat price for an 8x10 enlargement, regardless of whether it holds one portrait or eight wallet pictures.',
-    specsP2: 'By arranging two 5x7 photos (each 1500 x 2100 px) or four 4x5 photos side by side with neat cutting gutters, you get multiple high-grade prints for the cost of a single 8x10 print coupon.',
+    specsP1: 'An 8×10 sheet at 300 pixels per inch measures 2400 × 3000 pixels. Margins and gaps reduce the space available for each photo.',
+    specsP2: 'For four 4×5 prints use a 2×2 grid with zero margins and spacing. Turn off labels, headers and page numbers.',
     layoutsHeading: 'Popular 8x10 Gang Sheet Layouts',
     layouts: [
-      { title: 'Two 5x7 Prints on 8x10', desc: 'Fits two standard 5x7 portraits horizontally or vertically. Perfect for framing matching portraits or school photos.' },
-      { title: 'Four 4x5 Prints on 8x10', desc: 'Four 4x5 inch proofs in a neat 2x2 grid. Ideal for small desktop frames, holiday gifts, and mood boards.' },
-      { title: 'Eight Wallet Prints on 8x10', desc: 'Eight 2.5x3.5 inch wallet-sized pictures arranged in a 2x4 grid with cutting guides.' }
+      { title: 'Two photos', desc: 'Two stacked cells, each 2360 × 1470 px.' },
+      { title: 'Four photos', desc: 'Two rows and two columns, each cell 1170 × 1470 px.' },
+      { title: 'Eight photos', desc: 'Four rows and two columns, each cell 1170 × 725 px.' }
     ],
     faqs: [
       { question: 'How do I print multiple photos on one 8x10 sheet?', answer: 'Use our free 8x10 gang sheet templates to place 2, 4, or 8 photos onto one 8x10 canvas, export at 300 DPI (2400x3000 px), and order an 8x10 print at your local pharmacy lab.' },
       { question: 'What is the pixel resolution of an 8x10 photo print?', answer: 'At 300 DPI, an 8x10 inch print is exactly 2400 x 3000 pixels. Our export engine generates files at this exact studio dimension.' },
-      { question: 'Can I use this for free Walgreens 8x10 promo codes?', answer: 'Yes! When pharmacies offer free 8x10 promo coupons, you can upload your arranged multi-photo 8x10 file and receive multiple prints for free.' }
+      { question: 'Can I use a coupon for an 8×10 print?', answer: 'Check the terms with your print provider before ordering.' }
     ]
   },
   es: {
     title: 'Impresiones 8x10 gratuitas — Creador de collages multifoto',
-    description: 'Crea impresiones de collage 8x10 multifoto para ahorrar en farmacias o en casa. Coloca 2 de 5x7 o 4 de 4x5 en una hoja 8x10 gratis.',
+    description: "Prepara una hoja de 8×10 pulgadas con 2, 4 u 8 fotos. La herramienta es gratuita. El laboratorio fija el precio de impresión.",
     heading: 'Creador de Collages Multifoto para Impresiones 8x10',
-    lead: 'Ahorra dinero en mostradores de revelado organizando varias fotos en una sola hoja de 8x10 pulgadas. Coloca dos 5x7, cuatro 4x5 u ocho fotos de cartera a 300 DPI.',
+    lead: "Prepara una hoja de 8×10 pulgadas con 2, 4 u 8 fotos. La herramienta es gratuita. El laboratorio fija el precio de impresión.",
     breadcrumbName: 'Impresiones 8x10 gratis',
     howToHeading: 'Cómo hacer impresiones multifoto 8x10',
     howToSteps: [
-      { name: 'Elige tu plantilla 8x10', text: 'Selecciona si deseas dos fotos 5x7, cuatro 4x5 u ocho fotos de cartera en tu hoja de 8x10.' },
-      { name: 'Coloca tus fotos', text: 'Arrastra y suelta tus fotos en las celdas. Ajusta el encuadre para que encaje a la perfección.' },
+      { name: 'Elige tu plantilla 8x10', text: "Añade las fotos y elige la cuadrícula en el panel de diseño." },
+      { name: 'Coloca tus fotos', text: "Revisa el recorte central de cada foto, en especial las caras cerca del borde." },
       { name: 'Exporta a 300 DPI', text: 'Descarga un archivo JPEG o PNG a resolución completa calibrado a 2400x3000 píxeles (300 DPI).' },
       { name: 'Imprime y recorta', text: 'Pide una sola copia 8x10 en tu laboratorio o imprímela en casa, y luego corta por las guías.' }
     ],
     specsHeading: 'Geometría y medidas exactas de impresión 8x10',
-    specsP1: 'Una copia de 8x10 pulgadas a 300 DPI mide exactamente 2400 x 3000 píxeles. Los laboratorios cobran un precio fijo por la hoja 8x10 sin importar cuántas imágenes contenga.',
-    specsP2: 'Al colocar dos fotos 5x7 o cuatro 4x5 juntas con líneas de corte limpias, obtienes múltiples copias de alta calidad por el precio de una sola ampliación.',
+    specsP1: "8 × 10 in · 300 ppi · 2400 × 3000 px. Comprueba el tamaño antes de cortar. Los márgenes y la separación reducen el espacio de cada foto.",
+    specsP2: "Con los ajustes iniciales de la hoja de contactos, cada celda mide lo indicado abajo. Para obtener cuatro fotos de 4×5 pulgadas, usa una cuadrícula de 2×2 sin márgenes ni separación y desactiva las etiquetas.",
     layoutsHeading: 'Diseños populares de hojas combinadas 8x10',
     layouts: [
-      { title: 'Dos fotos 5x7 en 8x10', desc: 'Dos retratos clásicos 5x7 en horizontal o vertical. Ideal para marcos dobles o fotos escolares.' },
-      { title: 'Cuatro fotos 4x5 en 8x10', desc: 'Cuatro fotos de 4x5 pulgadas en cuadrícula 2x2. Perfecto para pequeños marcos y recuerdos.' },
-      { title: 'Ocho fotos de cartera en 8x10', desc: 'Ocho fotos de tamaño billetera (2.5x3.5 pulgadas) en cuadrícula 2x4 con guías de corte.' }
+      { title: "2 fotos", desc: "Dos filas superpuestas · 2360 × 1470 px" },
+      { title: "4 fotos", desc: "Dos columnas y dos filas · 1170 × 1470 px" },
+      { title: "8 fotos", desc: "Dos columnas y cuatro filas · 1170 × 725 px" },
     ],
     faqs: [
       { question: '¿Cómo imprimo varias fotos en una hoja 8x10?', answer: 'Usa nuestras plantillas combinadas 8x10 para colocar 2, 4 u 8 fotos en un lienzo, exporta a 300 DPI (2400x3000 px) e imprime la hoja 8x10.' },
       { question: '¿Cuál es la resolución en píxeles de una foto 8x10?', answer: 'A 300 DPI, una foto de 8x10 pulgadas tiene exactamente 2400 x 3000 píxeles. Nuestro generador exporta a esta medida exacta.' },
-      { question: '¿Puedo aprovechar cupones y ofertas de ampliación 8x10?', answer: '¡Sí! Cuando las farmacias o tiendas ofrecen cupones para fotos 8x10 gratis, puedes subir este archivo combinado y llevarte varias fotos sin pagar extra.' }
+      { question: '¿Puedo aprovechar cupones y ofertas de ampliación 8x10?', answer: "Consulta las condiciones del cupón y la vista previa antes de hacer el pedido." }
     ]
   },
   de: {
     title: 'Kostenlose 8x10 Fotodrucke — Mehrfachfoto-Collagen-Ersteller',
-    description: 'Erstelle 8x10-Zoll Mehrfach-Fotodrucke und spare Druckkosten. Platziere 2x 5x7 oder 4x 4x5 auf einem einzigen 8x10 Bogen bei 300 DPI.',
+    description: "Ordne 2, 4 oder 8 Fotos auf einem 8×10-Zoll-Bogen an. Das Erstellen ist kostenlos. Die Druckkosten legt das Labor fest.",
     heading: 'Kostenloser 8x10 Fotodruck & Mehrfach-Collagen-Ersteller',
-    lead: 'Spare Druckkosten: Ordne mehrere Bilder auf einem einzigen 8x10-Zoll-Bogen an. Platziere zwei 5x7, vier 4x5 oder acht Passfotos auf einem Blatt bei 300 DPI.',
+    lead: "Ordne 2, 4 oder 8 Fotos auf einem 8×10-Zoll-Bogen an. Das Erstellen ist kostenlos. Die Druckkosten legt das Labor fest.",
     breadcrumbName: '8x10 Fotodrucke',
     howToHeading: 'So erstellst du Mehrfach-8x10-Drucke',
     howToSteps: [
-      { name: '8x10 Vorlage wählen', text: 'Wähle zwei 5x7-Fotos, vier 4x5-Bilder oder acht Passfotos auf einem 8x10-Bogen.' },
-      { name: 'Fotos einfügen', text: 'Bilder per Drag & Drop in die Zellen ziehen und den Ausschnitt anpassen.' },
+      { name: '8x10 Vorlage wählen', text: "Füge Fotos hinzu und wähle das Raster im Layoutbereich." },
+      { name: 'Fotos einfügen', text: "Prüfe den mittigen Zuschnitt, besonders bei Gesichtern am Bildrand." },
       { name: 'In 300 DPI exportieren', text: 'Lade die Bilddatei mit 2400x3000 Pixeln (300 DPI) als JPEG oder PNG herunter.' },
       { name: 'Drucken & zuschneiden', text: 'Den 8x10 Bogen im Fotolabor oder daheim drucken und an den Rändern zuschneiden.' }
     ],
     specsHeading: 'Präzise 8x10 Druckmaße & Pixelgeometrie',
-    specsP1: 'Ein 8x10-Zoll-Druck bei 300 DPI entspricht exakt 2400 x 3000 Pixeln (ca. 20x25 cm). Labore berechnen denselben Preis, egal wie viele Bilder darauf platziert sind.',
-    specsP2: 'Indem du zwei 5x7-Bilder oder vier 4x5-Bilder mit Schneidelinien anordnest, erhältst du mehrere Abzüge zum Preis eines einzelnen Bogens.',
+    specsP1: "8 × 10 in · 300 ppi · 2400 × 3000 px. Vor dem Schneiden nachmessen. Ränder und Abstände verkleinern die Bildfläche.",
+    specsP2: "Unten stehen die Feldgrößen für die Voreinstellungen des Kontaktbogens. Für vier Bilder im Format 4×5 Zoll wähle ein 2×2-Raster ohne Ränder, Abstände und Beschriftungen.",
     layoutsHeading: 'Beliebte 8x10 Drucklayouts',
     layouts: [
-      { title: 'Zwei 5x7 auf 8x10', desc: 'Zwei 5x7-Porträts nebeneinander. Perfekt für passende Fotorahmen oder Schulporträts.' },
-      { title: 'Vier 4x5 auf 8x10', desc: 'Vier 4x5-Zoll-Abzüge im 2x2-Raster. Ideal für kleine Aufsteller und Geschenke.' },
-      { title: 'Acht Passfotos auf 8x10', desc: 'Acht Fotos im Portemonnaie-Format (2,5x3,5 Zoll) mit Schnittmarken.' }
+      { title: "2 Fotos", desc: "Zwei Reihen übereinander · 2360 × 1470 px" },
+      { title: "4 Fotos", desc: "Zwei Spalten und zwei Reihen · 1170 × 1470 px" },
+      { title: "8 Fotos", desc: "Zwei Spalten und vier Reihen · 1170 × 725 px" },
     ],
     faqs: [
       { question: 'Wie drucke ich mehrere Fotos auf einem 8x10 Bogen?', answer: 'Wähle eine Vorlage für 2, 4 oder 8 Bilder, exportiere mit 2400x3000 Pixeln bei 300 DPI und bestelle einen 8x10-Abzug.' },
       { question: 'Welche Auflösung hat ein 8x10-Druck?', answer: 'Bei 300 DPI misst ein 8x10-Zoll-Bogen exakt 2400 x 3000 Pixel.' },
-      { question: 'Funktioniert das mit Fotolabor-Gutscheinen?', answer: 'Ja! Wenn Fotolabore Aktionen für 8x10-Vergrößerungen anbieten, kannst du diesen kombinierten Bogen einreichen.' }
+      { question: 'Funktioniert das mit Fotolabor-Gutscheinen?', answer: "Prüfe die Gutscheinbedingungen und die Druckvorschau vor der Bestellung." }
     ]
   },
   fr: {
     title: 'Tirages photo 8x10 gratuits — Générateur de collage multi-photos',
-    description: 'Créez des tirages 8x10 multi-photos pour économiser sur vos tirages. Placez 2 clichés 5x7 ou 4 clichés 4x5 sur une seule feuille 8x10 à 300 DPI.',
+    description: "Disposez 2, 4 ou 8 photos sur une feuille de 8×10 pouces. La création est gratuite. Le laboratoire fixe le prix du tirage.",
     heading: 'Créateur de Collage Multi-Photos pour Tirages 8x10',
-    lead: 'Économisez sur vos tirages en combinant plusieurs photos sur une seule feuille 8x10 pouces (20x25 cm). Imprimez deux 5x7, quatre 4x5 ou huit photos d\'identité à 300 DPI.',
+    lead: "Disposez 2, 4 ou 8 photos sur une feuille de 8×10 pouces. La création est gratuite. Le laboratoire fixe le prix du tirage.",
     breadcrumbName: 'Tirages 8x10 gratuits',
     howToHeading: 'Comment créer des tirages 8x10 multi-photos',
     howToSteps: [
-      { name: 'Choisissez votre disposition 8x10', text: 'Sélectionnez deux formats 5x7, quatre formats 4x5 ou huit petits formats sur une feuille 8x10.' },
-      { name: 'Insérez vos photos', text: 'Glissez vos images dans les emplacements prévus et cadrez-les avec précision.' },
+      { name: 'Choisissez votre disposition 8x10', text: "Ajoutez les photos et choisissez la grille dans le panneau de mise en page." },
+      { name: 'Insérez vos photos', text: "Vérifiez le recadrage centré, surtout les visages près du bord." },
       { name: 'Exportez à 300 DPI', text: 'Téléchargez votre fichier JPEG ou PNG haute définition étalonné à 2400x3000 pixels (300 DPI).' },
       { name: 'Imprimez et découpez', text: 'Commandez un seul agrandissement 8x10 chez votre imprimeur ou tirez-le chez vous, puis découpez.' }
     ],
     specsHeading: 'Précision géométrique et dimensions 8x10',
-    specsP1: 'Un tirage 8x10 pouces à 300 DPI représente exactement 2400 x 3000 pixels. Les laboratoires facturent le même tarif forfaitaire quel que soit le nombre d\'images contenues.',
-    specsP2: 'En agençant deux photos 5x7 ou quatre photos 4x5 avec des repères de découpe, vous obtenez plusieurs épreuves pour le prix d\'un tirage unique.',
+    specsP1: "8 × 10 in · 300 ppi · 2400 × 3000 px. Vérifiez les dimensions avant la découpe. Les marges et les espaces réduisent la surface de chaque photo.",
+    specsP2: "Voici les dimensions des cases avec les réglages de la planche-contact. Pour quatre photos de 4×5 pouces, choisissez une grille de 2×2 sans marges, espaces ni légendes.",
     layoutsHeading: 'Mises en page 8x10 courantes',
     layouts: [
-      { title: 'Deux photos 5x7 sur 8x10', desc: 'Deux portraits 5x7 côte à côte. Parfait pour les cadres assortis et photos d\'école.' },
-      { title: 'Quatre photos 4x5 sur 8x10', desc: 'Quatre tirages 4x5 pouces en grille 2x2. Idéal pour les petits cadres de bureau.' },
-      { title: 'Huit photos portefeuille sur 8x10', desc: 'Huit photos format portefeuille (2,5x3,5 pouces) avec lignes de coupe.' }
+      { title: "2 photos", desc: "Deux rangées superposées · 2360 × 1470 px" },
+      { title: "4 photos", desc: "Deux colonnes et deux rangées · 1170 × 1470 px" },
+      { title: "8 photos", desc: "Deux colonnes et quatre rangées · 1170 × 725 px" },
     ],
     faqs: [
       { question: 'Comment imprimer plusieurs photos sur un format 8x10 ?', answer: 'Utilisez nos modèles multi-photos pour regrouper 2, 4 ou 8 images sur une planche 8x10, exportez à 2400x3000 px (300 DPI) et faites tirer la feuille.' },
       { question: 'Quelle est la taille en pixels d\'un tirage 8x10 ?', answer: 'À 300 DPI, un format 8x10 mesure exactement 2400 x 3000 pixels.' },
-      { question: 'Puis-je profiter des offres de tirages gratuits 8x10 ?', answer: 'Oui ! Lors de promotions sur les tirages 8x10, soumettez ce fichier composé pour obtenir plusieurs photos d\'un coup.' }
+      { question: 'Puis-je profiter des offres de tirages gratuits 8x10 ?', answer: "Vérifiez les conditions du bon et l’aperçu du tirage avant de commander." }
     ]
   },
   ja: {
     title: '8x10写真プリント作成ツール — 複数写真コラージュ面付け',
-    description: '8x10インチ（六切相当）の用紙に複数枚の写真を面付けしてプリント代を節約。5x7を2枚、4x5を4枚、300 DPIで1枚のシートに配置。完全無料。',
+    description: "8×10インチの用紙に写真を2枚、4枚、または8枚配置します。レイアウト作成は無料です。印刷料金は店舗によって異なります。",
     heading: '無料 8x10写真プリント 複数写真面付けコラージュ作成',
-    lead: '1枚の8x10インチ（約203×254mm）印画紙に複数の写真を効率よく配置して現像コストを大幅削減。2枚の5x7、4枚の4x5、または8枚のカードサイズ写真を300 DPIで美しく面付けします。',
+    lead: "8×10インチの用紙に写真を2枚、4枚、または8枚配置します。レイアウト作成は無料です。印刷料金は店舗によって異なります。",
     breadcrumbName: '8x10写真プリント',
     howToHeading: '8x10マルチ写真プリントの作成手順',
     howToSteps: [
-      { name: '8x10レイアウトを選択', text: '5x7が2枚、4x5が4枚、またはカードサイズ8枚の中から希望の面付けを選択します。' },
-      { name: '写真を配置', text: 'セルに写真をドラッグ＆ドロップし、余白やトリミング位置を調整します。' },
+      { name: '8x10レイアウトを選択', text: "写真を追加し、レイアウトパネルでグリッドを選びます。" },
+      { name: '写真を配置', text: "中央を基準に切り抜くため、端にある顔が切れていないか確認します。" },
       { name: '300 DPIで書き出し', text: '2400×3000ピクセル（300 DPI）の完全な印刷用JPEGまたはPNGとしてダウンロードします。' },
       { name: '現像・カット', text: 'ネットプリントや家庭用プリンターで8x10サイズとしてプリントし、ガイド線に沿って切り分けます。' }
     ],
     specsHeading: '8x10プリントの寸法とピクセル解像度',
-    specsP1: '300 DPIでの8x10インチプリントは、正確に2400×3000ピクセルです。プリントショップでは1枚の写真でも複数枚の面付けでも同じ1枚分の料金で現像できます。',
-    specsP2: '2枚の5x7（各1500×2100 px）や4枚の4x5を切り取り余白付きで配置することで、1枚分のプリント料金で高品質な複数枚の写真が手に入ります。',
+    specsP1: "8 × 10 in · 300 ppi · 2400 × 3000 px. 余白と間隔の分だけ写真が小さくなります。切り分ける前に寸法を確認してください。",
+    specsP2: "下記はコンタクトシートの初期設定での各枠の寸法です。4×5インチの写真を4枚作るには、2列2段で余白と間隔をゼロにし、ラベルをオフにします。",
     layoutsHeading: '代表的な8x10面付けレイアウト',
     layouts: [
-      { title: '8x10に5x7を2枚', desc: '一般的な2L判〜キャビネ判に近い5x7写真を2枚並べます。写真立てや記念写真に最適です。' },
-      { title: '8x10に4x5を4枚', desc: '4×5インチの写真を2×2のグリッドで4枚配置。卓上フォトフレームやプレゼントにぴったりです。' },
-      { title: '8x10にカードサイズ8枚', desc: '財布や手帳に入るミニサイズ（2.5×3.5インチ）の写真を8枚整列させます。' }
+      { title: "写真2枚", desc: "上下に2段 · 2360 × 1470 px" },
+      { title: "写真4枚", desc: "2列2段 · 1170 × 1470 px" },
+      { title: "写真8枚", desc: "2列4段 · 1170 × 725 px" },
     ],
     faqs: [
       { question: '1枚の8x10用紙に複数の写真を配置して印刷する方法は？', answer: '当ツールの8x10テンプレートで2枚、4枚、8枚の写真を配置し、300 DPI（2400×3000 px）で出力した画像を現像店で8x10サイズとして注文します。' },
       { question: '8x10プリントのピクセル寸法は？', answer: '300 DPI印刷時、8x10インチは正確に2400×3000ピクセルです。' },
-      { question: '無料プリントクーポンやキャンペーンに使えますか？', answer: 'はい。現像チェーン等の8x10プリント無料クーポンを利用する際、この面付け画像を使えば1枚分の無料枠で複数枚の写真を印刷できます。' }
+      { question: '無料プリントクーポンやキャンペーンに使えますか？', answer: "注文前にクーポンの条件と印刷プレビューをご確認ください。" }
     ]
   },
   pt: {
     title: 'Impressões de fotos 8x10 gratuitas — Criador de colagem multifoto',
-    description: 'Crie colagens multifoto 8x10 para economizar na impressão. Coloque 2 fotos 5x7 ou 4 fotos 4x5 em uma única folha 8x10 a 300 DPI.',
+    description: "Monte uma folha de 8×10 polegadas com 2, 4 ou 8 fotos. A criação é gratuita. O laboratório define o preço da impressão.",
     heading: 'Criador de Colagens Multifoto para Impressão 8x10',
-    lead: 'Economize nos laboratórios de revelação organizando várias imagens em uma única folha de 8x10 polegadas (20x25 cm). Monte duas fotos 5x7, quatro 4x5 ou oito fotos para carteira a 300 DPI.',
+    lead: "Monte uma folha de 8×10 polegadas com 2, 4 ou 8 fotos. A criação é gratuita. O laboratório define o preço da impressão.",
     breadcrumbName: 'Impressões 8x10 gratuitas',
     howToHeading: 'Como fazer impressões multifoto 8x10',
     howToSteps: [
-      { name: 'Escolha seu modelo 8x10', text: 'Selecione se deseja duas fotos 5x7, quatro 4x5 ou oito fotos menores na folha 8x10.' },
-      { name: 'Insira suas fotos', text: 'Arraste suas fotos para os espaços designados e ajuste o enquadramento.' },
+      { name: 'Escolha seu modelo 8x10', text: "Adicione as fotos e escolha a grade no painel de layout." },
+      { name: 'Insira suas fotos', text: "Confira o corte central, especialmente nos rostos próximos às bordas." },
       { name: 'Exporte a 300 DPI', text: 'Baixe um arquivo JPEG ou PNG em resolução máxima de 2400x3000 pixels (300 DPI).' },
       { name: 'Imprima e recorte', text: 'Peça uma única ampliação 8x10 no laboratório ou imprima em casa, recortando pelas guías.' }
     ],
     specsHeading: 'Geometria e dimensões exatas da folha 8x10',
-    specsP1: 'Uma impressão 8x10 a 300 DPI mede exatamente 2400 x 3000 pixels. Os laboratórios cobram um valor fixo pela folha 8x10, independentemente de quantas fotos ela contém.',
-    specsP2: 'Ao posicionar duas fotos 5x7 ou quatro 4x5 com margens de corte limpas, você garante várias impressões de alta qualidade pagando por uma única ampliação.',
+    specsP1: "8 × 10 in · 300 ppi · 2400 × 3000 px. Confira as medidas antes de cortar. Margens e espaços reduzem a área de cada foto.",
+    specsP2: "As medidas abaixo correspondem às células da folha de contato com os ajustes iniciais. Para quatro fotos de 4×5 polegadas, use uma grade 2×2 sem margens, espaços ou legendas.",
     layoutsHeading: 'Modelos populares de folha combinada 8x10',
     layouts: [
-      { title: 'Duas fotos 5x7 em 8x10', desc: 'Dois retratos 5x7 lado a lado. Ideal para porta-retratos duplos e fotos escolares.' },
-      { title: 'Quatro fotos 4x5 em 8x10', desc: 'Quatro fotos de 4x5 polegadas em grade 2x2. Perfeito para pequenos quadros e lembranças.' },
-      { title: 'Oito fotos para carteira em 8x10', desc: 'Oito fotos no formato 2,5x3,5 polegadas com marcas de corte.' }
+      { title: "2 fotos", desc: "Duas linhas sobrepostas · 2360 × 1470 px" },
+      { title: "4 fotos", desc: "Duas colunas e duas linhas · 1170 × 1470 px" },
+      { title: "8 fotos", desc: "Duas colunas e quatro linhas · 1170 × 725 px" },
     ],
     faqs: [
       { question: 'Como imprimir várias fotos em uma folha 8x10?', answer: 'Use nossos modelos combinados para dispor 2, 4 ou 8 fotos, exporte a 300 DPI (2400x3000 px) e imprima como uma folha 8x10 comum.' },
       { question: 'Qual é a resolução em pixels de uma foto 8x10?', answer: 'A 300 DPI, uma folha 8x10 possui exatamente 2400 x 3000 pixels.' },
-      { question: 'Posso usar em promoções de ampliações 8x10?', answer: 'Sim! Em cupons ou descontos para cópias 8x10, envie o arquivo montado para obter várias fotos sem pagar a mais.' }
+      { question: 'Posso usar em promoções de ampliações 8x10?', answer: "Confira as condições do cupom e a prévia da impressão antes de fazer o pedido." }
     ]
   }
 };
@@ -862,7 +861,6 @@ export interface LargePrintsToolData {
   proseP2: string;
   proseH3_1: string;
   proseP3: string;
-  proseBullets: string[];
   proseH3_2: string;
   proseP4: string;
   proseP5: string;
@@ -881,12 +879,12 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
     breadcrumbName: 'Large Photo Prints',
     specsBadge: 'DIMENSION & RESOLUTION SPECIFICATIONS',
     specsHeading: 'Standard Poster Dimensions & Pixel Requirements',
-    specsLead: 'Commercial print labs print large posters at 150 to 300 DPI. Calculate exact pixel dimensions for uncompromised sharpness.',
+    specsLead: "The grids show columns × rows. Check the lab’s pixel requirements before exporting.",
     posterSpecs: [
-      { name: '11 x 14 in', metric: '279 x 356 mm', ratio: '11:14 Aspect Ratio', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: 'Fits 2x 5x7 or 6x 3.5x5 prints', labs: 'CVS, Walgreens, Nations Photo Lab', badge: 'MOST POPULAR SMALL POSTER', tagVariant: 'blue' },
-      { name: '12 x 18 in', metric: '305 x 457 mm', ratio: '2:3 Native DSLR Ratio', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: 'Fits 2x 8x12 or 6x 4x6 uncropped prints', labs: 'Mpix, Bay Photo, White House Custom Colour', badge: 'ZERO-CROP 35MM FORMAT', tagVariant: 'teal' },
-      { name: '16 x 20 in', metric: '406 x 508 mm', ratio: '4:5 Standard Portrait', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: 'Fits 4x 8x10 or 8x 5x7 prints', labs: 'Costco (Shutterfly), Printique, Staples', badge: 'GALLERY & CLIENT SHOWCASE', tagVariant: 'amber' },
-      { name: '24 x 36 in', metric: '610 x 914 mm', ratio: '2:3 Large Format Architecture', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: 'Fits 6x 11x14 or 24x 4x6 prints', labs: 'Staples, Office Depot, Pro Darkrooms', badge: 'MAXIMUM WALL IMPACT', tagVariant: 'rose' }
+      { name: '11 x 14 in', metric: '279 x 356 mm', ratio: '11:14 Aspect Ratio', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: '2 × 2', badge: 'MOST POPULAR SMALL POSTER', tagVariant: 'blue' },
+      { name: '12 x 18 in', metric: '305 x 457 mm', ratio: '2:3 Native DSLR Ratio', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: '2 × 3', badge: 'ZERO-CROP 35MM FORMAT', tagVariant: 'teal' },
+      { name: '16 x 20 in', metric: '406 x 508 mm', ratio: '4:5 Standard Portrait', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: '2 × 3', badge: 'GALLERY & CLIENT SHOWCASE', tagVariant: 'amber' },
+      { name: '24 x 36 in', metric: '610 x 914 mm', ratio: '2:3 Large Format Architecture', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: '3 × 4', badge: 'MAXIMUM WALL IMPACT', tagVariant: 'rose' }
     ],
     howToHeading: 'How to Build a Multi-Photo Poster Gang Sheet',
     howToLead: 'Follow this streamlined workflow to assemble, verify, and export large-format multi-image print layouts in your browser.',
@@ -895,28 +893,23 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
       { name: 'Configure the Grid Structure', text: 'Set your column and row counts to match the number of images you want on the sheet.' },
       { name: 'Drag and Drop Your Full-Resolution Photos', text: 'Import your original photo files directly into the browser. Images are processed in local memory.' },
       { name: 'Calibrate Cell Spacing and Cutting Gutters', text: 'Add 2mm to 6mm cell spacing to serve as clear trim lines when slicing with a rotary trimmer.' },
-      { name: 'Export at 300 DPI and Submit to Your Lab', text: 'Download a full-resolution 300 DPI JPEG or multi-page PDF ready for any lab.' }
+      { name: 'Export at 300 DPI and Submit to Your Lab', text: 'Check whether the lab accepts JPEG or PDF and confirm the pixel dimensions.' }
     ],
     proseH2: 'The Economics of Multi-Photo Large Format Gang Sheets',
-    proseP1: 'Professional photography print pricing does not scale linearly with paper area. A single 8x10 print costs around $4 to $6 at retail labs, while a 24x36 poster enlargement typically costs $20 to $30. However, a 24x36 sheet offers nearly nine times the surface area of an 8x10.',
-    proseP2: 'By arranging four 11x14s or eighteen 4x6 proof prints onto a single 24x36 poster gang sheet, your per-image print cost drops significantly.',
+    proseP1: "Add printing, delivery and trimming costs and divide by the number of usable photos. Compare with individual prints on the same paper.",
+    proseP2: "A 24×36 sheet with three columns and four rows gives twelve 8×9 cells before margins or gaps. Check the crop before ordering.",
     proseH3_1: 'Understanding DPI: 150 DPI Viewing Distance vs 300 DPI Handheld',
-    proseP3: 'For handheld prints, 300 DPI is the benchmark for photographic perfection. But for large wall posters viewed from several feet away, 150 to 200 DPI delivers excellent results.',
-    proseBullets: [
-      'Handheld viewing (12–18 inches): 300 DPI required for fine detail.',
-      'Arm-length viewing (2–3 feet): 200–240 DPI indistinguishable from 300 DPI.',
-      'Wall gallery viewing (4+ feet): 150 DPI provides clean typography and sharp detail.'
-    ],
+    proseP3: "Multiply the width and height in inches by the requested pixels per inch. Check detail at actual size.",
     proseH3_2: 'Cutting Gutters, Bleed Margins, and Trim Guides',
-    proseP4: 'When multiple photos share a single sheet, precision trimming requires dedicated gutter spacing. Make Contact Sheet allows you to configure exact spacing between thumbnails.',
-    proseP5: 'This creates neat margins that guide rotary cutters and mat boards without encroaching on your subjects.',
+    proseP4: "The 24×36 preset leaves 2373 × 2675 pixels per photo at 2×.",
+    proseP5: "At 300 pixels per inch that is about 7.91 × 8.92 inches. Confirm the lab will print without scaling.",
     proseH3_3: 'Client Storyboards, Retrospective Walls, and Gallery Sets',
     proseP6: 'Large format gang sheets are not just cost savers; they are a compelling presentation medium. Wedding photographers deliver full timeline storyboards on 16x20 prints.',
     proseP7: 'Commercial studios use 24x36 sheets to present campaign lookbooks and concept variations side by side.',
     faqs: [
       { question: 'What is a poster gang sheet in photography?', answer: 'A gang sheet (or multi-up print layout) arranges multiple individual photos onto a single large-format photographic paper sheet (such as 16x20 or 24x36 inches) to reduce print costs and create cohesive multi-image displays.' },
-      { question: 'Can I print 12x18, 16x20, and 24x36 posters without losing sharpness?', answer: 'Yes! Make Contact Sheet exports full-resolution images calibrated for 300 DPI print output (e.g. 7200x10800 px for 24x36) ensuring razor-sharp detail.' },
-      { question: 'What spacing should I use between photos for trimming?', answer: 'We recommend setting a cell gap of 2% to 4% (or 4mm to 8mm), which gives you clean cutting gutters for rotary cutters.' }
+      { question: 'Can I print 12x18, 16x20, and 24x36 posters without losing sharpness?', answer: "Check the detail at actual size. A larger canvas cannot recover detail lost in the original." },
+      { question: 'What spacing should I use between photos for trimming?', answer: "Leave enough space for your cutting tool. A wider gap reduces the image area." }
     ]
   },
   es: {
@@ -927,12 +920,12 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
     breadcrumbName: 'Impresiones en gran formato',
     specsBadge: 'DIMENSIONES Y RESOLUCIÓN',
     specsHeading: 'Dimensiones de póster y requerimientos de píxeles',
-    specsLead: 'Los laboratorios imprimen a 150 o 300 DPI. Calcula las medidas exactas en píxeles para lograr nitidez máxima.',
+    specsLead: "Las cuadrículas indican columnas × filas. Consulta los píxeles que pide el laboratorio.",
     posterSpecs: [
-      { name: '11 x 14 pulg.', metric: '279 x 356 mm', ratio: 'Relación 11:14', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: 'Entran 2x 5x7 o 6x 3.5x5', labs: 'CVS, Walgreens, laboratorios locales', badge: 'PÓSTER PEQUEÑO POPULAR', tagVariant: 'blue' },
-      { name: '12 x 18 pulg.', metric: '305 x 457 mm', ratio: 'Relación 2:3 réflex nativa', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: 'Entran 2x 8x12 o 6x 4x6 sin recorte', labs: 'Mpix, White House Custom Colour', badge: 'FORMATO 35MM SIN RECORTE', tagVariant: 'teal' },
-      { name: '16 x 20 pulg.', metric: '406 x 508 mm', ratio: 'Relación 4:5 retrato estándar', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: 'Entran 4x 8x10 u 8x 5x7', labs: 'Printique, laboratorios fotográficos', badge: 'GALERÍAS Y CLIENTES', tagVariant: 'amber' },
-      { name: '24 x 36 pulg.', metric: '610 x 914 mm', ratio: 'Relación 2:3 gran formato', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: 'Entran 6x 11x14 o 24x 4x6', labs: 'Laboratorios profesionales', badge: 'MÁXIMO IMPACTO VISUAL', tagVariant: 'rose' }
+      { name: '11 x 14 pulg.', metric: '279 x 356 mm', ratio: 'Relación 11:14', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: '2 × 2', badge: 'PÓSTER PEQUEÑO POPULAR', tagVariant: 'blue' },
+      { name: '12 x 18 pulg.', metric: '305 x 457 mm', ratio: 'Relación 2:3 réflex nativa', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: '2 × 3', badge: 'FORMATO 35MM SIN RECORTE', tagVariant: 'teal' },
+      { name: '16 x 20 pulg.', metric: '406 x 508 mm', ratio: 'Relación 4:5 retrato estándar', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: '2 × 3', badge: 'GALERÍAS Y CLIENTES', tagVariant: 'amber' },
+      { name: '24 x 36 pulg.', metric: '610 x 914 mm', ratio: 'Relación 2:3 gran formato', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: '3 × 4', badge: 'MÁXIMO IMPACTO VISUAL', tagVariant: 'rose' }
     ],
     howToHeading: 'Cómo armar una hoja póster multifoto combinada',
     howToLead: 'Sigue este proceso optimizado para diseñar, revisar y exportar composiciones de gran formato en tu navegador.',
@@ -941,28 +934,23 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
       { name: 'Configura la cuadrícula', text: 'Define el número de filas y columnas según la cantidad de imágenes.' },
       { name: 'Arrastra tus fotos en alta resolución', text: 'Importa tus fotos originales directamente en el navegador. Se procesan en la memoria local.' },
       { name: 'Ajusta márgenes y guías de corte', text: 'Añade espaciado entre celdas para contar con líneas de corte limpias.' },
-      { name: 'Exporta a 300 DPI y envía a imprimir', text: 'Descarga un archivo JPEG o PDF a 300 DPI listo para cualquier laboratorio profesional.' }
+      { name: 'Exporta a 300 DPI y envía a imprimir', text: 'Comprueba si el laboratorio acepta JPEG o PDF y confirma las dimensiones en píxeles.' }
     ],
     proseH2: 'La economía de las impresiones combinadas en gran formato',
-    proseP1: 'El coste de impresión fotográfica no aumenta de forma lineal. Un póster de 24x36 pulgadas cuesta solo una fracción más que imprimir varias copias individuales pequeñas.',
-    proseP2: 'Al agrupar cuatro copias 11x14 o dieciocho fotos 4x6 en un solo póster de 24x36, el coste por foto disminuye de forma radical.',
+    proseP1: "Suma impresión, envío y corte. Divide el total entre las fotos útiles y compara el precio con copias en el mismo papel.",
+    proseP2: "Una hoja de 24×36 pulgadas con 3 columnas y 4 filas tiene 12 celdas de 8×9 antes de aplicar márgenes o separación. Revisa el recorte.",
     proseH3_1: 'Comprendiendo los DPI: distancia de visión a 150 DPI frente a 300 DPI en mano',
-    proseP3: 'Para fotos sostenidas en mano, 300 DPI es el estándar indiscutible. Para pósteres de pared observados a más de un metro, entre 150 y 200 DPI ofrecen una nitidez impecable.',
-    proseBullets: [
-      'Visión en mano (30–45 cm): 300 DPI requeridos para máximo detalle.',
-      'Visión a distancia de brazo (60–90 cm): 200–240 DPI indistinguibles de 300 DPI.',
-      'Visión de galería (más de 1,2 m): 150 DPI garantizan tipografía limpia e imágenes nítidas.'
-    ],
+    proseP3: "Multiplica cada lado en pulgadas por los píxeles por pulgada solicitados. Revisa los detalles a tamaño real.",
     proseH3_2: 'Márgenes de sangrado y guías de corte',
-    proseP4: 'Al compartir varias fotos una misma hoja, el corte limpio exige márgenes bien calibrados. Make Contact Sheet permite configurar distancias milimétricas exactas.',
-    proseP5: 'Esto crea canales de corte seguros para cizallas rotativas sin invadir las fotografías.',
+    proseP4: "Con la plantilla de 24×36, cada foto ocupa 2373 × 2675 píxeles al exportar a 2×.",
+    proseP5: "A 300 píxeles por pulgada son unos 7,91 × 8,92 pulgadas. Comprueba que el laboratorio no cambie la escala.",
     proseH3_3: 'Storyboards para clientes y murales de estudio',
     proseP6: 'Las hojas combinadas de gran formato son un soporte de presentación extraordinario. Los fotógrafos de bodas las usan para presentar la cronología completa del evento en láminas 16x20.',
     proseP7: 'Los estudios de moda emplean formatos 24x36 para contrastar opciones de campaña cara a cara.',
     faqs: [
       { question: '¿Qué es una hoja combinada (gang sheet) de póster?', answer: 'Es un archivo que reúne múltiples fotos individuales en una sola hoja fotográfica de gran formato (como 16x20 o 24x36 pulgadas) para abaratar costes y crear mosaicos visuales.' },
-      { question: '¿Puedo imprimir pósteres 16x20 y 24x36 sin perder nitidez?', answer: 'Sí. Make Contact Sheet exporta a resolución completa calibrada a 300 DPI (hasta 7200x10800 px para 24x36).' },
-      { question: '¿Qué separación debo dejar entre fotos para recortar?', answer: 'Recomendamos un espacio entre celdas del 2% al 4% (entre 4 mm y 8 mm) para disponer de guías de corte cómodas.' }
+      { question: '¿Puedo imprimir pósteres 16x20 y 24x36 sin perder nitidez?', answer: "Revisa los detalles a tamaño real. Ampliar el lienzo no recupera los detalles perdidos." },
+      { question: '¿Qué separación debo dejar entre fotos para recortar?', answer: "Deja espacio para la cuchilla. Al aumentar la separación se reduce el área de cada foto." }
     ]
   },
   de: {
@@ -973,12 +961,12 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
     breadcrumbName: 'Großformat-Drucke',
     specsBadge: 'ABMESSUNGEN & AUFLÖSUNG',
     specsHeading: 'Standard-Postergrößen & Pixelanforderungen',
-    specsLead: 'Labore drucken Poster mit 150 bis 300 DPI. Exakte Maße für maximale Schärfe berechnen.',
+    specsLead: "Die Raster zeigen Spalten × Reihen. Prüfe die Pixelvorgaben des Labors.",
     posterSpecs: [
-      { name: '11 x 14 Zoll', metric: '279 x 356 mm', ratio: '11:14 Seitenverhältnis', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: 'Platz für 2x 5x7 oder 6x 3.5x5', labs: 'Fachlabore & Fotodienstleister', badge: 'BELIEBTES KLEINPOSTER', tagVariant: 'blue' },
-      { name: '12 x 18 Zoll', metric: '305 x 457 mm', ratio: '2:3 Natives Kleinbildformat', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: 'Platz für 2x 8x12 oder 6x 4x6 ohne Beschnitt', labs: 'Mpix, Whitewall, Saal Digital', badge: 'BESCHNITTFREIES 35MM-FORMAT', tagVariant: 'teal' },
-      { name: '16 x 20 Zoll', metric: '406 x 508 mm', ratio: '4:5 Standard-Porträt', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: 'Platz für 4x 8x10 oder 8x 5x7', labs: 'Saal Digital, WhiteWall', badge: 'GALERIE & KUNDENPRÄSENTATION', tagVariant: 'amber' },
-      { name: '24 x 36 Zoll', metric: '610 x 914 mm', ratio: '2:3 Großformat-Poster', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: 'Platz für 6x 11x14 oder 24x 4x6', labs: 'Profi-Fachlabore', badge: 'MAXIMALE WANDWIRKUNG', tagVariant: 'rose' }
+      { name: '11 x 14 Zoll', metric: '279 x 356 mm', ratio: '11:14 Seitenverhältnis', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: '2 × 2', badge: 'BELIEBTES KLEINPOSTER', tagVariant: 'blue' },
+      { name: '12 x 18 Zoll', metric: '305 x 457 mm', ratio: '2:3 Natives Kleinbildformat', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: '2 × 3', badge: 'BESCHNITTFREIES 35MM-FORMAT', tagVariant: 'teal' },
+      { name: '16 x 20 Zoll', metric: '406 x 508 mm', ratio: '4:5 Standard-Porträt', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: '2 × 3', badge: 'GALERIE & KUNDENPRÄSENTATION', tagVariant: 'amber' },
+      { name: '24 x 36 Zoll', metric: '610 x 914 mm', ratio: '2:3 Großformat-Poster', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: '3 × 4', badge: 'MAXIMALE WANDWIRKUNG', tagVariant: 'rose' }
     ],
     howToHeading: 'Einen Mehrfach-Posterbogen erstellen',
     howToLead: 'Folge diesem Arbeitsablauf, um Großformat-Layouts im Browser zu gestalten und zu exportieren.',
@@ -990,25 +978,20 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
       { name: 'In 300 DPI exportieren & drucken', text: 'Lade ein druckfertiges 300 DPI JPEG oder PDF herunter.' }
     ],
     proseH2: 'Kostenvorteile kombinierter Großformatbögen',
-    proseP1: 'Fotodruckpreise steigen nicht linear. Ein 24x36 Bogen bietet die neunfache Fläche eines 8x10-Abzugs bei nur geringen Mehrkosten.',
-    proseP2: 'Das Platzieren mehrerer Bilder auf einem Posterbogen senkt die Stückkosten pro Motiv erheblich.',
+    proseP1: "Addiere Druck, Versand und Zuschnitt. Teile die Summe durch die Zahl der nutzbaren Bilder und vergleiche den Preis mit Einzelabzügen auf gleichem Papier.",
+    proseP2: "Ein 24×36-Zoll-Bogen mit 3 Spalten und 4 Reihen ergibt vor Rändern und Abständen 12 Felder von je 8×9 Zoll. Prüfe den Ausschnitt.",
     proseH3_1: '150 DPI Betrachtungsabstand vs. 300 DPI Nahansicht',
-    proseP3: 'In der Hand gehaltene Bilder erfordern 300 DPI. Für Wandposter aus über einem Meter Abstand reichen 150 bis 200 DPI völlig aus.',
-    proseBullets: [
-      'Nahbetrachtung (30–45 cm): 300 DPI für feine Details.',
-      'Armlänge Abstand (60–90 cm): 200–240 DPI wirken gestochen scharf.',
-      'Wandbetrachtung (ab 1,2 m): 150 DPI liefert brillante Ergebnisse.'
-    ],
+    proseP3: "Multipliziere jede Seitenlänge in Zoll mit der gewünschten Pixelzahl pro Zoll. Prüfe die Details in Originalgröße.",
     proseH3_2: 'Schneidestege und Beschnittzugaben',
-    proseP4: 'Werden mehrere Fotos auf einem Bogen gedruckt, erfordert das Zuschneiden definierte Stege. Make Contact Sheet ermöglicht exakte Randabstände.',
-    proseP5: 'Das schützt die Motive vor unsauberen Schnittkanten beim Trennen mit dem Rollenschneider.',
+    proseP4: "Die Vorlage für 24×36 Zoll ergibt beim Export mit 2× pro Bild 2373 × 2675 Pixel.",
+    proseP5: "Bei 300 Pixeln pro Zoll sind das etwa 7,91 × 8,92 Zoll. Prüfe, ob das Labor ohne Skalierung druckt.",
     proseH3_3: 'Storyboards und Galerie-Konzepte',
     proseP6: 'Kombinierte Bögen eignen sich hervorragend für Bildgeschichten, Hochzeits-Chronologien und Kollektions-Übersichten.',
     proseP7: 'Studios nutzen 24x36-Poster, um ganze Kampagnenentwürfe nebeneinander an die Wand zu bringen.',
     faqs: [
       { question: 'Was ist ein Gang Sheet bzw. Mehrfach-Posterbogen?', answer: 'Ein Druckbogen, auf dem mehrere einzelne Fotos auf einem einzigen großformatigen Fotopapier angeordnet werden, um Druckkosten zu sparen.' },
-      { question: 'Bleibt die Bildschärfe bei 24x36 Postern erhalten?', answer: 'Ja. Make Contact Sheet exportiert bis zu 7200x10800 Pixel (300 DPI) für gestochen scharfe Großdrucke.' },
-      { question: 'Welchen Abstand sollte man zum Schneiden einplanen?', answer: 'Wir empfehlen 2% bis 4% (bzw. 4 bis 8 mm) Zwischenraum als komfortable Schnittgasse.' }
+      { question: 'Bleibt die Bildschärfe bei 24x36 Postern erhalten?', answer: "Prüfe die Details in Originalgröße. Eine größere Fläche stellt verlorene Details nicht wieder her." },
+      { question: 'Welchen Abstand sollte man zum Schneiden einplanen?', answer: "Lass Platz für die Schnittkante. Mehr Abstand verkleinert die Bildfläche." }
     ]
   },
   fr: {
@@ -1019,12 +1002,12 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
     breadcrumbName: 'Tirages grand format',
     specsBadge: 'DIMENSIONS & RÉSOLUTION',
     specsHeading: 'Dimensions standard de poster et calcul de pixels',
-    specsLead: 'Les laboratoires tirent entre 150 et 300 DPI. Calculez les pixels requis pour une netteté absolue.',
+    specsLead: "Les grilles indiquent les colonnes × les lignes. Vérifiez les dimensions en pixels demandées par le laboratoire.",
     posterSpecs: [
-      { name: '11 x 14 pouces', metric: '279 x 356 mm', ratio: 'Ratio 11:14', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: 'Contient 2x 5x7 ou 6x 3.5x5', labs: 'Laboratoires professionnels', badge: 'PETIT POSTER POPULAIRE', tagVariant: 'blue' },
-      { name: '12 x 18 pouces', metric: '305 x 457 mm', ratio: 'Ratio 2:3 natif reflex', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: 'Contient 2x 8x12 ou 6x 4x6 sans recadrage', labs: 'Whitewall, Picto, laboratoires photo', badge: 'FORMAT 35MM SANS RECADRAGE', tagVariant: 'teal' },
-      { name: '16 x 20 pouces', metric: '406 x 508 mm', ratio: 'Ratio 4:5 portrait standard', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: 'Contient 4x 8x10 ou 8x 5x7', labs: 'Laboratoires d\'art', badge: 'GALERIE & PRÉSENTATION CLIENT', tagVariant: 'amber' },
-      { name: '24 x 36 pouces', metric: '610 x 914 mm', ratio: 'Ratio 2:3 grand format', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: 'Contient 6x 11x14 ou 24x 4x6', labs: 'Imprimeurs grand format', badge: 'IMPACT MURAL MAXIMUM', tagVariant: 'rose' }
+      { name: '11 x 14 pouces', metric: '279 x 356 mm', ratio: 'Ratio 11:14', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: '2 × 2', badge: 'PETIT POSTER POPULAIRE', tagVariant: 'blue' },
+      { name: '12 x 18 pouces', metric: '305 x 457 mm', ratio: 'Ratio 2:3 natif reflex', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: '2 × 3', badge: 'FORMAT 35MM SANS RECADRAGE', tagVariant: 'teal' },
+      { name: '16 x 20 pouces', metric: '406 x 508 mm', ratio: 'Ratio 4:5 portrait standard', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: '2 × 3', badge: 'GALERIE & PRÉSENTATION CLIENT', tagVariant: 'amber' },
+      { name: '24 x 36 pouces', metric: '610 x 914 mm', ratio: 'Ratio 2:3 grand format', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: '3 × 4', badge: 'IMPACT MURAL MAXIMUM', tagVariant: 'rose' }
     ],
     howToHeading: 'Comment monter une planche poster multi-photos',
     howToLead: 'Suivez ces étapes pour composer, vérifier et exporter vos tirages d\'exposition directement dans le navigateur.',
@@ -1036,25 +1019,20 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
       { name: 'Exportez à 300 DPI', text: 'Téléchargez votre fichier JPEG ou PDF prêt pour le laboratoire.' }
     ],
     proseH2: 'La rentabilité des planches combinées grand format',
-    proseP1: 'Le coût du tirage ne croît pas de manière linéaire avec la surface. Un poster 24x36 offre neuf fois la surface d\'un 8x10 pour un coût très avantageux.',
-    proseP2: 'En regroupant plusieurs tirages sur un même lé de papier photographique, vous diminuez considérablement le coût unitaire.',
+    proseP1: "Additionnez impression, livraison et découpe. Divisez le total par le nombre de photos utilisables et comparez le prix aux tirages sur le même papier.",
+    proseP2: "Une feuille de 24×36 pouces en 3 colonnes et 4 rangées donne 12 cases de 8×9 pouces avant les marges et espacements. Vérifiez le cadrage.",
     proseH3_1: '150 DPI pour affichage mural vs 300 DPI pour vision rapprochée',
-    proseP3: 'Une épreuve tenue en main réclame 300 DPI. Pour un poster mural contemplé à distance, 150 à 200 DPI garantissent un rendu exceptionnel.',
-    proseBullets: [
-      'Vision rapprochée (30–45 cm) : 300 DPI pour une finesse absolue.',
-      'Distance de bras (60–90 cm) : 200–240 DPI d\'une grande précision.',
-      'Vision murale (plus de 1,2 m) : 150 DPI parfaitement nets.'
-    ],
+    proseP3: "Multipliez chaque côté en pouces par le nombre de pixels par pouce demandé. Examinez les détails à taille réelle.",
     proseH3_2: 'Gouttières et marges de découpe',
-    proseP4: 'Pour découper proprement plusieurs images issues d\'une même feuille, l\'espacement doit être régulier et millimétré.',
-    proseP5: 'Make Contact Sheet garantit des gouttières de séparation nettes pour massicots et rogneuses.',
+    proseP4: "Avec le modèle 24×36, chaque photo occupe 2373 × 2675 pixels à l’export 2×.",
+    proseP5: "À 300 pixels par pouce, cela donne environ 7,91 × 8,92 pouces. Vérifiez que le laboratoire conserve cette échelle.",
     proseH3_3: 'Storyboards clients et accrochages muraux',
     proseP6: 'Les planches grand format constituent également un formidable support de présentation commerciale et artistique.',
     proseP7: 'Idéal pour restituer la chronologie d\'un reportage de mariage ou exposer une collection de mode.',
     faqs: [
       { question: 'Qu\'est-ce qu\'une planche combinée (gang sheet) ?', answer: 'C\'est l\'assemblage de plusieurs photos distinctes sur une même grande feuille pour optimiser les frais d\'impression.' },
-      { question: 'La netteté est-elle préservée sur un tirage 24x36 ?', answer: 'Oui. Le moteur exporte en pleine définition (jusqu\'à 7200x10800 px à 300 DPI).' },
-      { question: 'Quel espacement prévoir pour la découpe ?', answer: 'Un espacement de 2% à 4% (soit 4 à 8 mm) offre une gouttière de coupe idéale.' }
+      { question: 'La netteté est-elle préservée sur un tirage 24x36 ?', answer: "Vérifiez les détails à taille réelle. Agrandir le fichier ne restitue pas les détails perdus." },
+      { question: 'Quel espacement prévoir pour la découpe ?', answer: "Prévoyez le passage de la lame. Plus l’espace est large, plus la surface de chaque photo diminue." }
     ]
   },
   ja: {
@@ -1065,12 +1043,12 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
     breadcrumbName: '大判写真プリント',
     specsBadge: '寸法＆解像度仕様',
     specsHeading: '標準ポスター寸法と推奨ピクセル数',
-    specsLead: 'プロラボでの大判プリントは150〜300 DPIが基準となります。最高の鮮明さを保つピクセル計算表です。',
+    specsLead: "グリッドは列数×行数で表示します。印刷店が指定するピクセル数を確認してください。",
     posterSpecs: [
-      { name: '11 x 14 インチ', metric: '279 x 356 mm', ratio: '11:14 アスペクト比', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: '5x7が2枚、または3.5x5が6枚配置可能', labs: '各種プリントラボ・現像所', badge: '手頃な小型ポスター', tagVariant: 'blue' },
-      { name: '12 x 18 インチ', metric: '305 x 457 mm', ratio: '2:3 一眼レフのネイティブ比率', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: '8x12が2枚、または4x6（KG判）が6枚無トリミングで配置可能', labs: 'プロ向け写真ラボ', badge: '35mmフルサイズ無裁断', tagVariant: 'teal' },
-      { name: '16 x 20 インチ', metric: '406 x 508 mm', ratio: '4:5 標準ポートレート', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: '8x10が4枚、または5x7が8枚配置可能', labs: 'プロフォト現像所', badge: '個展・クライアント提出用', tagVariant: 'amber' },
-      { name: '24 x 36 インチ', metric: '610 x 914 mm', ratio: '2:3 特大ポスター', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: '11x14が6枚、または4x6が24枚配置可能', labs: '大判インクジェット・銀塩出力所', badge: '圧倒的な壁面インパクト', tagVariant: 'rose' }
+      { name: '11 x 14 インチ', metric: '279 x 356 mm', ratio: '11:14 アスペクト比', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: '2 × 2', badge: '手頃な小型ポスター', tagVariant: 'blue' },
+      { name: '12 x 18 インチ', metric: '305 x 457 mm', ratio: '2:3 一眼レフのネイティブ比率', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: '2 × 3', badge: '35mmフルサイズ無裁断', tagVariant: 'teal' },
+      { name: '16 x 20 インチ', metric: '406 x 508 mm', ratio: '4:5 標準ポートレート', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: '2 × 3', badge: '個展・クライアント提出用', tagVariant: 'amber' },
+      { name: '24 x 36 インチ', metric: '610 x 914 mm', ratio: '2:3 特大ポスター', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: '3 × 4', badge: '圧倒的な壁面インパクト', tagVariant: 'rose' }
     ],
     howToHeading: '大判ポスター面付けシートの作成フロー',
     howToLead: 'ブラウザ上で完結する大判マルチプリントの組み立てと高画質書き出しの流れです。',
@@ -1082,25 +1060,20 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
       { name: '300 DPIで書き出してラボへ入稿', text: '印刷に適した300 DPIのJPEGまたはPDFをダウンロードし、ラボに入稿します。' }
     ],
     proseH2: '大判面付けプリントのコスト効率とメリット',
-    proseP1: '写真プリントの料金は用紙面積に比例しません。24x36インチの特大ポスターは、8x10の約9倍の面積を持ちながら、価格差は数倍程度に抑えられています。',
-    proseP2: '複数枚の写真を1枚の大判シートに集約して面付け（ギャングシート化）することで、写真1枚あたりのプリント原価を劇的に抑えられます。',
+    proseP1: "印刷代、送料、裁断費の合計を使える写真の枚数で割り、同じ用紙の個別プリントと比べます。",
+    proseP2: "24×36インチの用紙を3列4段に分けると、余白と間隔を引く前は8×9インチの枠が12個できます。切り抜き範囲を確認してください。",
     proseH3_1: '鑑賞距離に応じたDPIの考え方：手持ち300 DPI vs 壁掛け150 DPI',
-    proseP3: '手で持って見る写真集やアルバムには300 DPIが必須ですが、1メートル以上離れて鑑賞する壁掛けポスターでは150〜200 DPIでも極めて高精細に見えます。',
-    proseBullets: [
-      '手持ち鑑賞（30〜45cm）：微細な質感を表現するために300 DPIを推奨。',
-      '腕の長さ（60〜90cm）：200〜240 DPIで十分にシャープな描写。',
-      '壁掛け鑑賞（1.2m以上）：150 DPIでも文字の輪郭やディテールが美しく再現。'
-    ],
+    proseP3: "各辺のインチ数に、指定の1インチあたりのピクセル数を掛けます。等倍で細部も確認してください。",
     proseH3_2: 'トリミングラインとカッティングマージン',
-    proseP4: '1枚の用紙から写真を綺麗に切り分けるには、均一なマージン設定が不可欠です。Make Contact Sheetならセルの間隔を直感的に微調整できます。',
-    proseP5: 'ペーパーカッターやロータリートリマーで切断する際も、被写体を傷つけることなく安全に裁断できます。',
+    proseP4: "24×36インチのプリセットを2倍で出力すると、各写真は2373 × 2675ピクセルになります。",
+    proseP5: "1インチあたり300ピクセルで約7.91 × 8.92インチです。印刷時に拡大・縮小されないか確認してください。",
     proseH3_3: 'クライアント向けストーリーボードや展示パネル',
     proseP6: '大判面付けシートはコスト削減だけでなく、優れたプレゼンテーション手段でもあります。ウェディングフォトの時系列ストーリーを16x20にまとめる手法が人気です。',
     proseP7: '広告スタジオでは、24x36のシートを使ってキャンペーンの全カットを一度に比較検討しています。',
     faqs: [
       { question: '写真の面付け（ギャングシート）とは？', answer: '複数の写真を1枚の大判印画紙（16x20や24x36など）にまとめて並べてプリントし、現像コストを削減したり一覧性を高める手法です。' },
-      { question: '24x36インチの大判ポスターでも画質は荒れませんか？', answer: 'はい。Make Contact Sheetは300 DPI（最大7200×10800ピクセル）の高精細データを出力するため、粗さのない鮮明なプリントが可能です。' },
-      { question: '裁断用の余白はどのくらい空ければいいですか？', answer: '2〜4%（約4〜8mm程度）のセル間隔を空けると、カッターでまっすぐ切り分けやすくなります。' }
+      { question: '24x36インチの大判ポスターでも画質は荒れませんか？', answer: "等倍で細部を確認してください。画像を拡大しても失われた細部は復元できません。" },
+      { question: '裁断用の余白はどのくらい空ければいいですか？', answer: "裁断に必要な幅を確保してください。間隔を広げると写真の面積が小さくなります。" }
     ]
   },
   pt: {
@@ -1111,12 +1084,12 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
     breadcrumbName: 'Impressões em grande formato',
     specsBadge: 'DIMENSÕES E RESOLUÇÃO',
     specsHeading: 'Dimensões padrão de pôster e requisitos de pixels',
-    specsLead: 'Laboratórios imprimem entre 150 e 300 DPI. Calcule os pixels exatos para nitidez máxima.',
+    specsLead: "As grades mostram colunas × linhas. Confira as dimensões em pixels exigidas pelo laboratório.",
     posterSpecs: [
-      { name: '11 x 14 pol.', metric: '279 x 356 mm', ratio: 'Proporção 11:14', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: 'Cabem 2x 5x7 ou 6x 3.5x5', labs: 'Laboratórios fotográficos', badge: 'PÔSTER PEQUENO POPULAR', tagVariant: 'blue' },
-      { name: '12 x 18 pol.', metric: '305 x 457 mm', ratio: 'Proporção 2:3 nativa DSLR', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: 'Cabem 2x 8x12 ou 6x 4x6 sem cortes', labs: 'Laboratórios profissionais', badge: 'FORMATO 35MM SEM RECORTE', tagVariant: 'teal' },
-      { name: '16 x 20 pol.', metric: '406 x 508 mm', ratio: 'Proporção 4:5 retrato clássico', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: 'Cabem 4x 8x10 ou 8x 5x7', labs: 'Laboratórios de belas artes', badge: 'GALERIAS E CLIENTES', tagVariant: 'amber' },
-      { name: '24 x 36 pol.', metric: '610 x 914 mm', ratio: 'Proporção 2:3 grande formato', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: 'Cabem 6x 11x14 ou 24x 4x6', labs: 'Birôs de grande formato', badge: 'IMPACTO VISUAL MÁXIMO', tagVariant: 'rose' }
+      { name: '11 x 14 pol.', metric: '279 x 356 mm', ratio: 'Proporção 11:14', dpi150: '1650 x 2100 px', dpi300: '3300 x 4200 px', capacity: '2 × 2', badge: 'PÔSTER PEQUENO POPULAR', tagVariant: 'blue' },
+      { name: '12 x 18 pol.', metric: '305 x 457 mm', ratio: 'Proporção 2:3 nativa DSLR', dpi150: '1800 x 2700 px', dpi300: '3600 x 5400 px', capacity: '2 × 3', badge: 'FORMATO 35MM SEM RECORTE', tagVariant: 'teal' },
+      { name: '16 x 20 pol.', metric: '406 x 508 mm', ratio: 'Proporção 4:5 retrato clássico', dpi150: '2400 x 3000 px', dpi300: '4800 x 6000 px', capacity: '2 × 3', badge: 'GALERIAS E CLIENTES', tagVariant: 'amber' },
+      { name: '24 x 36 pol.', metric: '610 x 914 mm', ratio: 'Proporção 2:3 grande formato', dpi150: '3600 x 5400 px', dpi300: '7200 x 10800 px', capacity: '3 × 4', badge: 'IMPACTO VISUAL MÁXIMO', tagVariant: 'rose' }
     ],
     howToHeading: 'Como montar uma folha de pôster multifoto',
     howToLead: 'Siga este processo para diagramar, conferir e exportar seus arquivos de grande formato no navegador.',
@@ -1128,25 +1101,20 @@ export const LARGE_PRINTS_DATA: Record<Locale, LargePrintsToolData> = {
       { name: 'Exporte a 300 DPI', text: 'Baixe a imagem JPEG ou PDF calibrada para o laboratório de impressão.' }
     ],
     proseH2: 'A economia das impressões combinadas em grandes formatos',
-    proseP1: 'O preço de ampliações não é estritamente proporcional à área. Um pôster 24x36 tem quase nove vezes a área de uma cópia 8x10, custando muito menos por centímetro quadrado.',
-    proseP2: 'Ao distribuir várias fotos em uma única folha grande, você economiza expressivamente no custo unitário de cada fotografia.',
+    proseP1: "Some impressão, entrega e corte. Divida pelo número de fotos aproveitáveis e compare com cópias individuais no mesmo papel.",
+    proseP2: "Uma folha de 24×36 polegadas com 3 colunas e 4 linhas tem 12 espaços de 8×9 antes das margens e dos intervalos. Confira o corte.",
     proseH3_1: 'DPI conforme a distância de visualização',
-    proseP3: 'Fotos manuseadas de perto exigem 300 DPI. Pôsteres de parede vistos a mais de um metro mantêm excelente qualidade entre 150 e 200 DPI.',
-    proseBullets: [
-      'Visão próxima (30–45 cm): 300 DPI para riqueza de detalhes.',
-      'Distância do braço (60–90 cm): 200–240 DPI com nitidez perfeita.',
-      'Visão de parede (mais de 1,2 m): 150 DPI perfeitamente nítidos.'
-    ],
+    proseP3: "Multiplique cada lado em polegadas pelos pixels por polegada solicitados. Confira os detalhes em tamanho real.",
     proseH3_2: 'Margens seguras e linhas de corte',
-    proseP4: 'O recorte preciso exige espaçamentos milimétricos uniformes entre cada imagem.',
-    proseP5: 'O Make Contact Sheet cria canais de corte regulares que protegem o enquadramento.',
+    proseP4: "No modelo de 24×36, cada foto ocupa 2373 × 2675 pixels na exportação em 2×.",
+    proseP5: "A 300 pixels por polegada, a foto mede cerca de 7,91 × 8,92 polegadas. Verifique se o laboratório mantém a escala.",
     proseH3_3: 'Storyboards e murais para ensaios',
     proseP6: 'Folhas combinadas também são uma apresentação elegante para clientes de casamentos e moda.',
     proseP7: 'Estúdios utilizam folhas 24x36 para expor campanhas inteiras lado a lado.',
     faqs: [
       { question: 'O que é uma folha combinada (gang sheet)?', answer: 'É o arranjo de várias fotos em uma mesma folha de papel de grande formato para economizar custos de impressão.' },
-      { question: 'As ampliações mantêm a nitidez em 24x36?', answer: 'Sim. O Make Contact Sheet exporta em resolução total a 300 DPI (até 7200x10800 px).' },
-      { question: 'Qual espaçamento deixar para o corte?', answer: 'Recomendamos entre 2% e 4% de espaçamento entre células para corte confortável.' }
+      { question: 'As ampliações mantêm a nitidez em 24x36?', answer: "Confira os detalhes em tamanho real. Aumentar a imagem não recupera detalhes perdidos." },
+      { question: 'Qual espaçamento deixar para o corte?', answer: "Deixe espaço para a lâmina. Quanto maior o intervalo, menor a área da foto." }
     ]
   }
 };
@@ -1344,20 +1312,14 @@ export const AUTO_CULL_DATA: Record<Locale, AutoCullToolData> = {
 // -------------------------------------------------------------
 // 8. WHITE LABEL CLIENT GALLERY (/white-label-client-gallery)
 // -------------------------------------------------------------
-export interface WhiteLabelTableRow {
-  feature: string;
-  freeLabel: string;
-  cloudLabel: string;
-}
-
 export interface WhiteLabelToolData {
   title: string;
   description: string;
   heading: string;
   lead: string;
   breadcrumbName: string;
-  tableHeading: string;
-  tableRows: WhiteLabelTableRow[];
+  checkHeading: string;
+  checks: string[];
   faqs: ToolFaq[];
 }
 
@@ -1366,16 +1328,13 @@ export const WHITE_LABEL_DATA: Record<Locale, WhiteLabelToolData> = {
     title: 'Free White-Label Client Proofing Gallery Alternative',
     description: 'Deliver custom branded client photo proofing portals for free. Offline HTML proofing with ratings, notes, and zero subscription fees.',
     heading: 'Free White-Label Client Photo Proofing Portals',
-    lead: 'Deliver private, branded client proofing galleries without paying $25 to $50/month in cloud subscriptions. Export self-contained HTML proofing files featuring your custom studio logo, hex colors, and client selection tools.',
+    lead: "Make a branded HTML gallery with preview photos, a studio logo and client notes. The file is yours to share.",
     breadcrumbName: 'White-Label Gallery',
-    tableHeading: 'Make Contact Sheet vs Cloud Subscription Proofing Services',
-    tableRows: [
-      { feature: 'Monthly Subscription Cost', freeLabel: '$0 / month forever', cloudLabel: '$25 – $50 / month recurring' },
-      { feature: 'Data Privacy & Hosting', freeLabel: '100% Local / Self-Hosted HTML', cloudLabel: 'Uploaded to third-party servers' },
-      { feature: 'Studio Branding & Logo', freeLabel: 'Custom studio logo & hex accents', cloudLabel: 'Requires highest-tier plan' },
-      { feature: 'Client Selection Feedback', freeLabel: '1-click Keep/Flag/Reject & notes', cloudLabel: 'Client account creation required' },
-      { feature: 'Lightroom Sync Mechanism', freeLabel: 'JSON manifest & Library Filter query', cloudLabel: 'Proprietary plugin required' },
-      { feature: 'File Bundle Portability', freeLabel: 'Single self-contained .html file', cloudLabel: 'Locked behind expiring web links' }
+    checkHeading: "Check the gallery before sending it",
+    checks: [
+      "Add two test photos. In Layout & Presets, open Custom branding & white-label, choose a logo and set your accent color.",
+      "Export the HTML portal and open the downloaded file. Check the logo, the photo order and the filenames. Anyone with a copy can see the previews.",
+      "Mark one photo Keep and add a note. Export the feedback file and check that you can match the selection to the original before sending the gallery.",
     ],
     faqs: [
       { question: 'What is a self-contained HTML client proofing gallery?', answer: 'It is a single, offline-capable HTML file that contains your photos (embedded as compressed previews), your custom studio logo, brand colors, and an interactive review interface. Clients can open it in any web browser without logging into any service.' },
@@ -1387,16 +1346,13 @@ export const WHITE_LABEL_DATA: Record<Locale, WhiteLabelToolData> = {
     title: 'Galería de pruebas para clientes marca blanca — Alternativa gratuita',
     description: 'Entrega portales de prueba de fotos con tu marca gratis. Archivo HTML independiente con valoraciones, notas y sin cuotas mensuales.',
     heading: 'Portales de Pruebas Fotográficas Marca Blanca Gratuitos',
-    lead: 'Entrega galerías de prueba privadas y personalizadas sin pagar suscripciones de 25 a 50 $ al mes. Exporta archivos HTML independientes con el logo de tu estudio, tus colores y herramientas de selección.',
+    lead: "Crea una galería HTML con vistas previas, tu logotipo y notas del cliente. Tú decides cómo compartir el archivo.",
     breadcrumbName: 'Galería marca blanca',
-    tableHeading: 'Make Contact Sheet frente a plataformas de prueba en la nube',
-    tableRows: [
-      { feature: 'Coste mensual de suscripción', freeLabel: '0 $ / mes para siempre', cloudLabel: '25 $ – 50 $ / mes recurrente' },
-      { feature: 'Privacidad y alojamiento', freeLabel: '100% local / HTML autónomo', cloudLabel: 'Subido a servidores de terceros' },
-      { feature: 'Identidad y logotipo del estudio', freeLabel: 'Logotipo y colores personalizados', cloudLabel: 'Requiere planes superiores' },
-      { feature: 'Selección y notas del cliente', freeLabel: 'Botones Conservar/Dudosa y notas', cloudLabel: 'Exige que el cliente cree cuenta' },
-      { feature: 'Sincronización con Lightroom', freeLabel: 'Manifiesto JSON y filtro de texto', cloudLabel: 'Requiere plugins propietarios' },
-      { feature: 'Portabilidad del archivo', freeLabel: 'Un único archivo .html autónomo', cloudLabel: 'Sujeto a enlaces con caducidad' }
+    checkHeading: "Comprueba la galería antes de enviarla",
+    checks: [
+      "Añade dos fotos de prueba. En el panel de diseño, busca la sección de marca y elige el logotipo y el color.",
+      "Exporta el portal HTML y abre el archivo. Revisa el logotipo, el orden y los nombres. Cualquiera que tenga una copia verá las vistas previas.",
+      "Marca una foto para conservarla y escribe una nota. Exporta las selecciones y comprueba que puedes identificar el original.",
     ],
     faqs: [
       { question: '¿Qué es una galería HTML de prueba para clientes autónoma?', answer: 'Es un archivo HTML único que contiene las fotos en miniatura comprimidas, tu logotipo, colores de marca y una interfaz interactiva de revisión. El cliente lo abre en su navegador sin registrarse.' },
@@ -1408,16 +1364,13 @@ export const WHITE_LABEL_DATA: Record<Locale, WhiteLabelToolData> = {
     title: 'Kostenlose White-Label Kundengalerie — Lokale Abnahme-Portale',
     description: 'Bereitstellung von Kunden-Prüfgemeinschaften mit eigenem Logo ohne monatliche Abos. Eigenständiges HTML-Portal mit Bewertung & Notizen.',
     heading: 'Kostenlose White-Label Kunden-Prüfgalerien',
-    lead: 'Präsentiere Fotoauswahlen im eigenen Studiodesign ohne 25–50 € Monatsabos. Exportiere eigenständige HTML-Dateien mit deinem Logo, Akzentfarben und Auswahlinstrumenten.',
+    lead: "Erstelle eine HTML-Galerie mit Vorschaubildern, Studiologo und Kundennotizen. Du entscheidest, wie du die Datei weitergibst.",
     breadcrumbName: 'White-Label Galerie',
-    tableHeading: 'Make Contact Sheet im Vergleich zu Cloud-Galeriediensten',
-    tableRows: [
-      { feature: 'Monatliche Abokosten', freeLabel: '0 € dauerhaft kostenlos', cloudLabel: '25 € – 50 € mtl. wiederkehrend' },
-      { feature: 'Datenschutz & Hosting', freeLabel: '100% lokal / Offline-HTML', cloudLabel: 'Speicherung auf Fremdservern' },
-      { feature: 'Eigenes Studio-Branding', freeLabel: 'Eigenes Logo & Farbdesign', cloudLabel: 'Nur in teuren Tarifen verfügbar' },
-      { feature: 'Kunden-Feedback & Notizen', freeLabel: '1-Klick-Auswahl, Sterne & Notizen', cloudLabel: 'Kunden müssen Account anlegen' },
-      { feature: 'Lightroom-Synchronisation', freeLabel: 'JSON-Manifest & Bibliotheksfilter', cloudLabel: 'Erfordert proprietäre Plugins' },
-      { feature: 'Dateiformat & Mobilität', freeLabel: 'Einzelne eigenständige .html-Datei', cloudLabel: 'Gebunden an ablaufende Weblinks' }
+    checkHeading: "Galerie vor dem Versand prüfen",
+    checks: [
+      "Füge zwei Testbilder hinzu. Wähle im Layout unter Branding das Logo und die Akzentfarbe.",
+      "Exportiere das HTML-Portal und öffne die Datei. Prüfe Logo, Reihenfolge und Dateinamen. Wer eine Kopie hat, kann die Vorschauen sehen.",
+      "Markiere ein Bild zum Behalten und ergänze eine Notiz. Exportiere die Auswahl und prüfe, ob du das Original zuordnen kannst.",
     ],
     faqs: [
       { question: 'Was ist eine eigenständige HTML-Kundengalerie?', answer: 'Eine einzelne Datei, die Bildvorschauen, Studio-Branding und eine interaktive Oberfläche vereint. Kunden öffnen sie einfach im Browser ohne Account.' },
@@ -1429,16 +1382,13 @@ export const WHITE_LABEL_DATA: Record<Locale, WhiteLabelToolData> = {
     title: 'Galerie client en marque blanche gratuite — Portails d\'épreuves photo',
     description: 'Livrez des galeries d\'épreuves à vos couleurs sans abonnement mensuel. Fichier HTML autonome avec notations, remarques et sélection.',
     heading: 'Portails d\'Épreuves Photo Client en Marque Blanche Gratuits',
-    lead: 'Présentez vos shootings dans une interface à votre image sans payer 25 à 50 € par mois d\'abonnement cloud. Exportez des fichiers HTML autonomes avec votre logo et vos couleurs.',
+    lead: "Créez une galerie HTML avec des aperçus, votre logo et les notes du client. Vous choisissez comment partager le fichier.",
     breadcrumbName: 'Galerie marque blanche',
-    tableHeading: 'Make Contact Sheet comparé aux plateformes cloud payantes',
-    tableRows: [
-      { feature: 'Coût mensuel d\'abonnement', freeLabel: '0 € / mois pour toujours', cloudLabel: '25 € à 50 € / mois récurrent' },
-      { feature: 'Hébergement et confidentialité', freeLabel: '100% local / Fichier HTML autonome', cloudLabel: 'Téléversé sur des serveurs tiers' },
-      { feature: 'Identité visuelle du studio', freeLabel: 'Logo personnalisé et teinte d\'accent', cloudLabel: 'Réservé aux forfaits les plus chers' },
-      { feature: 'Retours de sélection client', freeLabel: 'Boutons Garder/Rejeter, notes & étoiles', cloudLabel: 'Création de compte client requise' },
-      { feature: 'Passerelle vers Lightroom', freeLabel: 'Manifeste JSON et filtre de bibliothèque', cloudLabel: 'Plugin propriétaire obligatoire' },
-      { feature: 'Portabilité du document', freeLabel: 'Fichier .html unique et autonome', cloudLabel: 'Dépendant de liens web temporaires' }
+    checkHeading: "Vérifier la galerie avant l’envoi",
+    checks: [
+      "Ajoutez deux photos de test. Dans les réglages de mise en page, choisissez votre logo et la couleur de votre studio.",
+      "Exportez le portail HTML et ouvrez le fichier. Vérifiez le logo, l’ordre et les noms des photos. Toute personne disposant d’une copie peut voir les aperçus.",
+      "Gardez une photo et ajoutez une note. Exportez la sélection et vérifiez que vous retrouvez l’original correspondant.",
     ],
     faqs: [
       { question: 'Qu\'est-ce qu\'une galerie client HTML autonome ?', answer: 'Un fichier HTML unique renfermant des aperçus légers de vos photos, votre logo de studio et une interface de sélection interactive sans aucun serveur externe.' },
@@ -1450,16 +1400,13 @@ export const WHITE_LABEL_DATA: Record<Locale, WhiteLabelToolData> = {
     title: '無料ホワイトレーベル クライアント校正ギャラリー — 独自ブランド納品',
     description: '自社ロゴやブランドカラーを設定できる写真校正ポータルを無料で作成。サブスクリプション不要、単一HTMLファイル完結、高セキュリティ。',
     heading: '無料 ホワイトレーベル クライアント写真校正ポータル',
-    lead: '月額25〜50ドルの高額なクラウド校正サービスに頼ることなく、自社のロゴやブランドカラーを反映した洗練された納品用ギャラリーを提供。ローカル完結の単一HTMLファイルとして書き出せます。',
+    lead: "プレビュー、スタジオのロゴ、コメント機能を含むHTMLギャラリーを作成できます。ファイルの共有方法は自分で選べます。",
     breadcrumbName: 'ホワイトレーベル校正',
-    tableHeading: 'Make Contact Sheet と 一般的なクラウド校正サービスの比較',
-    tableRows: [
-      { feature: '月額利用料', freeLabel: '永久完全無料（0円）', cloudLabel: '月額約3,500円〜7,000円の固定費' },
-      { feature: 'データ管理と機密性', freeLabel: '100%ローカル / 単一HTML配布', cloudLabel: '第三者の海外サーバーに保存' },
-      { feature: '自社スタジオロゴ・ブランディング', freeLabel: '独自ロゴ・アクセントカラー反映無料', cloudLabel: '上位プランのみに制限' },
-      { feature: 'クライアントの選別・メモ機能', freeLabel: 'ワンクリック選別・星評価・メモ対応', cloudLabel: 'クライアントのアカウント登録が必要' },
-      { feature: 'Lightroomとの同期', freeLabel: 'JSONマニフェスト & 検索テキスト出力', cloudLabel: '専用外部プラグインの導入が必要' },
-      { feature: 'ファイルの保管性・可搬性', freeLabel: 'オフラインでも開ける自己完結型HTML', cloudLabel: '有効期限付きWebリンクに依存' }
+    checkHeading: "送信前のギャラリー確認",
+    checks: [
+      "テスト用の写真を2枚追加し、レイアウトのブランド設定でロゴとテーマカラーを選びます。",
+      "HTMLポータルを書き出し、ファイルを開いてロゴ、並び順、ファイル名を確認します。コピーを持つ人は誰でもプレビューを見ることができます。",
+      "1枚を採用してメモを追加します。選択結果を書き出し、元の写真と照合できるか確認します。",
     ],
     faqs: [
       { question: '自己完結型HTMLクライアント校正ギャラリーとは何ですか？', answer: '写真のプレビュー画像、自社ロゴ、テーマカラー、選別インターフェースが1つのHTMLファイルに内包されたものです。クライアントはブラウザで開くだけで閲覧・選別できます。' },
@@ -1471,16 +1418,13 @@ export const WHITE_LABEL_DATA: Record<Locale, WhiteLabelToolData> = {
     title: 'Galeria para clientes marca branca gratuita — Provas fotográficas',
     description: 'Entregue galerias de aprovação de fotos com sua identidade visual gratuitamente. Arquivo HTML independente com notas e sem custos mensais.',
     heading: 'Portais de Aprovação Fotográfica para Clientes em Marca Branca',
-    lead: 'Apresente suas fotos em uma área personalizada sem pagar mensalidades caras na nuvem. Gere arquivos HTML independentes com sua logo, cores e ferramentas de seleção.',
+    lead: "Crie uma galeria HTML com prévias, logotipo do estúdio e notas do cliente. Você escolhe como compartilhar o arquivo.",
     breadcrumbName: 'Galeria marca branca',
-    tableHeading: 'Make Contact Sheet vs Serviços de Prova na Nuvem',
-    tableRows: [
-      { feature: 'Custo mensal de assinatura', freeLabel: 'R$ 0 / mês para sempre', cloudLabel: 'Planos mensais recorrentes caros' },
-      { feature: 'Privacidade e hospedagem', freeLabel: '100% local / Arquivo HTML independente', cloudLabel: 'Armazenado em servidores de terceiros' },
-      { feature: 'Identidade visual e logo', freeLabel: 'Logo própria e cores personalizadas', cloudLabel: 'Exclusivo dos planos mais caros' },
-      { feature: 'Seleção do cliente e notas', freeLabel: 'Seleção rápida, notas e estrelas', cloudLabel: 'Exige cadastro prévio do cliente' },
-      { feature: 'Sincronização com o Lightroom', freeLabel: 'Manifesto JSON e filtro por texto', cloudLabel: 'Requer plugins proprietários' },
-      { feature: 'Portabilidade do arquivo', freeLabel: 'Arquivo .html único e autônomo', cloudLabel: 'Links com prazo de validade' }
+    checkHeading: "Confira a galeria antes de enviar",
+    checks: [
+      "Adicione duas fotos de teste. No painel de layout, escolha o logotipo e a cor de destaque na seção de marca.",
+      "Exporte o portal HTML e abra o arquivo. Confira o logotipo, a ordem e os nomes. Quem tiver uma cópia poderá ver as prévias.",
+      "Marque uma foto para manter e adicione uma nota. Exporte a seleção e verifique se consegue identificar o original.",
     ],
     faqs: [
       { question: 'O que é uma galeria HTML independente para clientes?', answer: 'É um arquivo HTML único contendo prévias compactas das fotos, sua logomarca e uma interface de aprovação que abre em qualquer navegador sem necessidade de login.' },
@@ -1524,7 +1468,7 @@ export const BULK_RESIZE_DATA: Record<Locale, BulkResizeToolData> = {
     prose: {
       h2: 'Why Standardize Image Batches to 16:9 Widescreen?',
       p1: 'Modern presentation environments—from 4K televisions and digital video displays to keynote decks and YouTube thumbnails—are built around the universal 16:9 widescreen aspect ratio. However, standard cameras capture in 3:2 (DSLR) or 4:3 (Micro Four Thirds & smartphones), leaving distracting black pillarboxes when presented on widescreen screens.',
-      p2: 'Make Contact Sheet provides an instant, browser-based batch cropping pipeline that automatically calculates optical center coordinates, trims edges symmetrically, and outputs uniform 16:9 assets at your chosen resolution.',
+      p2: "A 4000 × 3000 image loses 375 px at the top and bottom before scaling to 1920 × 1080. Small images are not enlarged.",
       h3_1: 'Target Resolution Presets',
       p3: 'Select the optimal output dimensions based on your publishing destination:',
       bullets: [
@@ -1550,7 +1494,7 @@ export const BULK_RESIZE_DATA: Record<Locale, BulkResizeToolData> = {
     prose: {
       h2: '¿Por qué adaptar lotes de imágenes a formato panorámico 16:9?',
       p1: 'Las pantallas actuales (monitores, televisores 4K, diapositivas y miniaturas de vídeo) se basan en la relación panorámica 16:9. Sin embargo, las cámaras capturan en 3:2 o 4:3, dejando barras negras laterales cuando se muestran en pantallas anchas.',
-      p2: 'Make Contact Sheet ofrece un flujo de recorte central por lotes en el navegador que calcula automáticamente el centro óptico y recorta márgenes simétricos para lograr tomas 16:9 uniformes.',
+      p2: "Una foto de 4000 × 3000 pierde 375 px arriba y abajo antes de pasar a 1920 × 1080. Revisa las caras cerca de los bordes. Las fotos pequeñas no se amplían.",
       h3_1: 'Ajustes predefinidos de resolución de salida',
       p3: 'Elige las medidas ideales según el destino de tus imágenes:',
       bullets: [
@@ -1576,7 +1520,7 @@ export const BULK_RESIZE_DATA: Record<Locale, BulkResizeToolData> = {
     prose: {
       h2: 'Warum Bilderserien auf 16:9 Breitbild vereinheitlichen?',
       p1: 'Moderne Bildschirme, Präsentationen und Video-Thumbnails basieren auf dem 16:9-Seitenverhältnis. Kameras nehmen jedoch in 3:2 oder 4:3 auf, was auf Monitoren zu schwarzen Balken führt.',
-      p2: 'Make Contact Sheet schneidet Bilder automatisch mittig auf 16:9 zu und skaliert sie auf die gewünschte Auflösung.',
+      p2: "Bei 4000 × 3000 Pixeln entfallen oben und unten je 375 Pixel vor der Skalierung auf 1920 × 1080. Prüfe Gesichter am Rand. Kleine Bilder werden nicht vergrößert.",
       h3_1: 'Verfügbare Auflösungs-Presets',
       p3: 'Wähle die passende Ausgabegröße für deinen Einsatzzweck:',
       bullets: [
@@ -1602,7 +1546,7 @@ export const BULK_RESIZE_DATA: Record<Locale, BulkResizeToolData> = {
     prose: {
       h2: 'Pourquoi normaliser des séries de photos en format 16:9 ?',
       p1: 'Les écrans modernes, les téléviseurs 4K et les présentations utilisent le standard 16:9. Les capteurs photo produisant du 3:2 ou du 4:3, des bandes noires apparaissent souvent.',
-      p2: 'Make Contact Sheet offre un recadrage optique centré automatique qui harmonise vos visuels en 16:9 à la définition souhaitée.',
+      p2: "Sur une photo de 4000 × 3000, le recadrage retire 375 px en haut et en bas avant le passage à 1920 × 1080. Vérifiez les visages près des bords. Les petites images ne sont pas agrandies.",
       h3_1: 'Profils de résolution prédéfinis',
       p3: 'Sélectionnez la dimension idéale pour votre support :',
       bullets: [
@@ -1628,7 +1572,7 @@ export const BULK_RESIZE_DATA: Record<Locale, BulkResizeToolData> = {
     prose: {
       h2: 'なぜ写真素材を16:9ワイドアスペクト比に揃えるのか？',
       p1: '4Kテレビやディスプレイ、プレゼンテーションスライド、YouTubeのサムネイルなど、現在の主要な画面表示は16:9が国際標準です。しかし一般的なカメラは3:2や4:3で撮影されるため、そのまま表示すると左右に不要な黒帯が生じます。',
-      p2: 'Make Contact Sheetは、写真の中心座標を自動計算して左右または上下を均等にトリミングし、統一された16:9の画像アセットを一括生成します。',
+      p2: "4000 × 3000の写真は上下を375 pxずつ切り取ってから1920 × 1080に縮小します。端の顔が切れていないか確認してください。小さい写真は拡大しません。",
       h3_1: '用途に応じた解像度プリセット',
       p3: '出力先に合わせて最適なピクセルサイズを選択できます：',
       bullets: [
@@ -1654,7 +1598,7 @@ export const BULK_RESIZE_DATA: Record<Locale, BulkResizeToolData> = {
     prose: {
       h2: 'Por que padronizar fotos no formato 16:9?',
       p1: 'Monitores modernos, TVs 4K e apresentações utilizam o formato 16:9. Câmeras capturam em 3:2 ou 4:3, gerando faixas pretas nas bordas.',
-      p2: 'O Make Contact Sheet calcula o centro da imagem e apara as margens simetricamente, gerando imagens 16:9 uniformes com agilidade.',
+      p2: "Uma foto de 4000 × 3000 perde 375 px em cima e embaixo antes de passar a 1920 × 1080. Confira os rostos nas bordas. Fotos menores não são ampliadas.",
       h3_1: 'Resoluções de saída disponíveis',
       p3: 'Selecione o tamanho ideal conforme o uso final:',
       bullets: [
@@ -1700,132 +1644,132 @@ export interface CompressToolData {
 export const COMPRESS_DATA: Record<Locale, CompressToolData> = {
   en: {
     title: 'Compress Photos for Web Online — Free Batch Image Optimizer',
-    description: 'Compress photo batches for the web in your browser. Convert to WebP or optimized JPEG with size reduction up to 80%. 100% private.',
+    description: "Compress photos for web use in your browser. Compare the input and output sizes of your WebP, JPEG or PNG files.",
     heading: 'Batch Compress Photos for Web',
-    lead: 'Shrink file sizes by up to 80% without visible quality loss. Convert heavy camera photos into web-optimized WebP or JPEG formats directly in your browser with zero cloud uploads.',
+    lead: "Compress photos for web use in your browser. Compare the input and output sizes of your WebP, JPEG or PNG files.",
     breadcrumbName: 'Compress for Web',
     prose: {
       h2: 'Why Modern Web Publishing Requires Aggressive Image Compression',
       p1: 'Unoptimized camera JPEGs typically weigh between 8MB and 25MB each. When uploaded directly to websites, portfolios, or client galleries, these oversized files destroy Core Web Vitals, spike bounce rates, and degrade mobile user experience.',
       h3_1: 'The Modern WebP Standard',
-      p2: 'Google\'s WebP format delivers 25% to 35% smaller file sizes than equivalent JPEGs at identical visual fidelity. Supported across all modern web browsers, WebP provides superior compression efficiency.',
+      p2: "With a 1080 px long edge, a 6000 × 4000 photo becomes 1080 × 720.",
       h3_2: 'Visual Quality vs File Size Sweet Spot',
-      p3: 'Our compression engine is calibrated to a default quality threshold of 82%. This represents the perceptual sweet spot where file sizes are slashed by 70% to 80% while retaining razor-sharp details for retina displays.',
+      p3: "Compare fine detail at the intended display size. JPEG and WebP quality starts at 88%.",
       h3_3: 'Total Privacy with Zero Server Uploads',
       p4: 'Unlike online image compression services that process your confidential client work on remote cloud clusters, Make Contact Sheet runs entirely in local browser memory.'
     },
     faqs: [
-      { question: 'How much smaller will my compressed photos be?', answer: 'Most camera JPEGs (10MB–20MB) are reduced to 400KB–1.2MB—an average file size reduction of 75% to 85%—with virtually indistinguishable visual quality.' },
+      { question: 'How much smaller will my compressed photos be?', answer: "Check the input and output totals after conversion. An already compressed image can grow." },
       { question: 'Should I convert to WebP or JPEG for web use?', answer: 'WebP is strongly recommended for websites and portfolios because it delivers smaller files at equal quality. JPEG remains the best choice if you need maximum compatibility with legacy software.' },
       { question: 'Are my photos uploaded to a cloud server to compress?', answer: 'No. The entire compression process runs inside your web browser using HTML5 Canvas and browser image decoders.' }
     ]
   },
   es: {
     title: 'Comprimir fotos para la web por lotes — Optimizador de imágenes gratis',
-    description: 'Comprime fotos para la web en tu navegador. Convierte a WebP o JPEG optimizado con reducciones de hasta el 80%. 100% privado.',
+    description: "Comprime fotos para la web en tu navegador. Compara el tamaño de los archivos antes y después de convertirlos a WebP, JPEG o PNG.",
     heading: 'Comprimir Fotos para la Web por Lotes',
-    lead: 'Reduce el peso de tus fotos hasta un 80% sin pérdida visual perceptible. Convierte imágenes pesadas de cámara a WebP o JPEG optimizado directamente en el navegador.',
+    lead: "Comprime fotos para la web en tu navegador. Compara el tamaño de los archivos antes y después de convertirlos a WebP, JPEG o PNG.",
     breadcrumbName: 'Comprimir para la web',
     prose: {
       h2: '¿Por qué la publicación web moderna exige compresión de imágenes?',
       p1: 'Las fotos recién salidas de la cámara pesan entre 8 y 25 MB cada una. Subirlas directamente a páginas web o portafolios perjudica los tiempos de carga y la experiencia en móviles.',
       h3_1: 'El estándar moderno WebP',
-      p2: 'El formato WebP ofrece archivos un 25% a 35% más ligeros que los JPEGs equivalentes con la misma calidad visual, respaldado por todos los navegadores modernos.',
+      p2: "Con el ajuste WebP, el lado mayor se limita a 1080 px. Una foto de 6000 × 4000 pasa a 1080 × 720 sin recorte.",
       h3_2: 'El punto óptimo de calidad frente a tamaño',
-      p3: 'Nuestro motor está calibrado en un 82% de calidad: el equilibrio perfecto donde el peso se reduce entre un 70% y un 80% manteniendo gran nitidez.',
+      p3: "La calidad inicial de JPEG y WebP es del 88%. Revisa detalles como el cabello al tamaño de publicación.",
       h3_3: 'Privacidad total sin servidores intermedios',
       p4: 'A diferencia de servicios que procesan fotos en la nube, Make Contact Sheet ejecuta la compresión en la memoria local de tu navegador.'
     },
     faqs: [
-      { question: '¿Cuánto se reducirá el tamaño de mis fotos?', answer: 'La mayoría de las imágenes pasan de 10-20 MB a solo 400 KB-1.2 MB (una reducción media del 75% al 85%) conservando una fidelidad visual óptima.' },
+      { question: '¿Cuánto se reducirá el tamaño de mis fotos?', answer: "Compara los totales tras la conversión. Un archivo ya comprimido puede aumentar de tamaño." },
       { question: '¿Debería elegir WebP o JPEG para la web?', answer: 'WebP es ideal para páginas web y portafolios por su ligereza. JPEG sigue siendo recomendable si requieres compatibilidad con programas antiguos.' },
       { question: '¿Se suben mis fotos para ser comprimidas?', answer: 'No. La compresión se realiza íntegramente en tu navegador sin subir nada a la nube.' }
     ]
   },
   de: {
     title: 'Fotos fürs Web komprimieren — Kostenloser Batch-Bildoptimierer',
-    description: 'Fotos fürs Web im Browser komprimieren. In WebP oder optimiertes JPEG konvertieren mit bis zu 80% Ersparnis. 100% privat.',
+    description: "Komprimiere Fotos im Browser für das Web. Vergleiche die Dateigröße vor und nach der Umwandlung in WebP, JPEG oder PNG.",
     heading: 'Fotos fürs Web stapelweise komprimieren',
-    lead: 'Dateigrößen um bis zu 80% reduzieren ohne sichtbaren Qualitätsverlust. Konvertiere schwere Kamerabilder direkt im Browser in weboptimiertes WebP oder JPEG.',
+    lead: "Komprimiere Fotos im Browser für das Web. Vergleiche die Dateigröße vor und nach der Umwandlung in WebP, JPEG oder PNG.",
     breadcrumbName: 'Fürs Web komprimieren',
     prose: {
       h2: 'Warum moderne Websites Bildkomprimierung erfordern',
       p1: 'Direkte Kamera-JPEGs wiegen 8 bis 25 MB. Solche Dateien verlangsamen Ladezeiten drastisch und schaden der mobilen Nutzung.',
       h3_1: 'Der moderne WebP-Standard',
-      p2: 'WebP erzeugt bei gleicher optischer Schärfe 25% bis 35% kleinere Dateien als JPEG und wird von allen modernen Browsern unterstützt.',
+      p2: "Die WebP-Vorgabe begrenzt die längste Seite auf 1080 px. Aus 6000 × 4000 werden ohne Zuschnitt 1080 × 720 Pixel.",
       h3_2: 'Der optimale Schnittpunkt aus Qualität und Dateigröße',
-      p3: 'Unser Kompressor arbeitet mit 82% Qualität – dem idealen Punkt für 70% bis 80% kleinere Dateien bei gestochen scharfer Darstellung.',
+      p3: "JPEG und WebP starten bei 88 % Qualität. Prüfe feine Details wie Haare in der späteren Anzeigegröße.",
       h3_3: 'Volle Privatsphäre ohne Upload',
       p4: 'Keine Speicherung auf Cloud-Servern: Alle Berechnungen laufen auf deinem Computer im Browser.'
     },
     faqs: [
-      { question: 'Um wie viel werden meine Fotos kleiner?', answer: 'Bilder mit 10–20 MB schrumpfen in der Regel auf 400 KB–1,2 MB – eine Reduktion um bis zu 85% bei hervorragender Schärfe.' },
+      { question: 'Um wie viel werden meine Fotos kleiner?', answer: "Vergleiche nach der Konvertierung die Gesamtgrößen. Eine bereits komprimierte Datei kann größer werden." },
       { question: 'WebP oder JPEG für Websites?', answer: 'WebP bietet die beste Kombination aus geringer Größe und hoher Schärfe. JPEG eignet sich für maximale Kompatibilität mit Altsystemen.' },
       { question: 'Werden Bilder zur Komprimierung hochgeladen?', answer: 'Nein, die Komprimierung läuft zu 100% lokal im Browser.' }
     ]
   },
   fr: {
     title: 'Compresser des photos pour le Web — Optimiseur d\'images par lots',
-    description: 'Compressez vos photos pour le web dans le navigateur. Conversion en WebP ou JPEG optimisé avec jusqu\'à 80% de réduction. 100% local.',
+    description: "Compressez vos photos dans le navigateur et comparez leur poids avant et après la conversion en WebP, JPEG ou PNG.",
     heading: 'Compresser des Photos pour le Web par Lots',
-    lead: 'Allégez le poids de vos clichés jusqu\'à 80% sans dégradation visible. Transformez vos photos haute définition en WebP ou JPEG optimisés pour le web sans téléversement.',
+    lead: "Compressez vos photos dans le navigateur et comparez leur poids avant et après la conversion en WebP, JPEG ou PNG.",
     breadcrumbName: 'Compresser pour le Web',
     prose: {
       h2: 'Pourquoi optimiser impérativement les images pour le web ?',
       p1: 'Les fichiers JPEG bruts de 8 à 25 Mo ralentissent considérablement l\'affichage des sites et pénalisent le référencement.',
       h3_1: 'Le standard WebP moderne',
-      p2: 'Le WebP génère des fichiers 25% à 35% plus légers que le JPEG à rendu visuel identique.',
+      p2: "Le préréglage WebP limite le grand côté à 1080 px. Une photo de 6000 × 4000 passe à 1080 × 720 sans recadrage.",
       h3_2: 'Le compromis idéal entre finesse et légèreté',
-      p3: 'Calibré à 82% de qualité, notre moteur réduit le poids de 70% à 80% tout en préservant les détails sur écrans haute densité.',
+      p3: "La qualité initiale du JPEG et du WebP est de 88 %. Vérifiez les détails fins, comme les cheveux, à la taille de publication.",
       h3_3: 'Confidentialité absolue sans transfert réseau',
       p4: 'L\'intégralité du traitement s\'opère dans le navigateur, sans qu\'aucune photo ne quitte votre terminal.'
     },
     faqs: [
-      { question: 'Quel gain de poids puis-je espérer ?', answer: 'Des clichés de 10 à 20 Mo sont couramment réduits à 400 Ko - 1,2 Mo, soit un allègement moyen de 75% à 85%.' },
+      { question: 'Quel gain de poids puis-je espérer ?', answer: "Comparez les poids totaux après conversion. Un fichier déjà compressé peut devenir plus lourd." },
       { question: 'Faut-il privilégier le WebP ou le JPEG ?', answer: 'Le WebP est vivement recommandé pour le web grâce à sa légèreté supérieure. Le JPEG reste utile pour la compatibilité universelle.' },
       { question: 'Y a-t-il un transfert vers un serveur pour la compression ?', answer: 'Non, tous les calculs sont effectués localement par le navigateur.' }
     ]
   },
   ja: {
     title: '写真一括Web用圧縮ツール — 高画質画像軽量化・WebP変換',
-    description: 'ブラウザ上で大量の写真をWeb用に一括圧縮。見た目の美しさを保ったままファイルサイズを最大80%削減。WebP/JPEG変換対応。完全非送信。',
+    description: "ブラウザで写真をウェブ用に圧縮し、WebP、JPEG、PNGへの変換前後の容量を比較できます。",
     heading: 'Web用写真一括圧縮＆軽量化ツール',
-    lead: '画質の劣化を感じさせずにファイルサイズを最大80%削減。重いデジカメ写真をWeb表示に最適化されたWebPや軽量JPEGへブラウザ内で高速変換します。',
+    lead: "ブラウザで写真をウェブ用に圧縮し、WebP、JPEG、PNGへの変換前後の容量を比較できます。",
     breadcrumbName: 'Web用画像圧縮',
     prose: {
       h2: 'なぜWebサイト掲載には画像の適切な圧縮が不可欠なのか？',
       p1: 'カメラから取り出したJPEG写真は1枚あたり8〜25MBあります。そのままWebサイトやポートフォリオに掲載すると読み込み速度が大幅に遅延し、離脱率の増加やSEO順位の低下を招きます。',
       h3_1: '次世代画像フォーマット WebP（ウェッピー）',
-      p2: 'Googleが開発したWebP形式は、同等画質のJPEGと比較してファイルサイズを約25〜35%小さく抑えられます。現在の主要ブラウザすべてでサポートされています。',
+      p2: "WebPの初期設定では長辺の上限が1080 pxです。6000 × 4000の写真は切り抜かずに1080 × 720になります。",
       h3_2: '画質とデータ量のスイートスポット',
-      p3: '本ツールの初期品質設定（82%）は、Retinaディスプレイでも鮮明さを維持しながら、ファイルサイズを70〜80%削減できる理想的なバランスに調整されています。',
+      p3: "JPEGとWebPの初期画質は88%です。実際に掲載するサイズで髪の毛など細部を確認してください。",
       h3_3: '完全なプライバシー保護とローカル高速処理',
       p4: '大切な写真を外部のクラウド圧縮サーバーへアップロードすることなく、ブラウザのCanvasレンダリング機能を使って手元で安全に処理されます。'
     },
     faqs: [
-      { question: 'どのくらいファイルサイズが小さくなりますか？', answer: '10〜20MBの写真であれば、400KB〜1.2MB程度まで（約75〜85%削減）美しさを保ったまま軽量化できます。' },
+      { question: 'どのくらいファイルサイズが小さくなりますか？', answer: "変換後に表示される合計容量を比べてください。圧縮済みの画像は容量が増えることがあります。" },
       { question: 'WebPとJPEGはどちらを選ぶべきですか？', answer: 'Webサイトやブログへの掲載には軽量なWebPを推奨します。古いソフトとの互換性が必要な場合はJPEGをお選びください。' },
       { question: '写真がサーバーへ送信されることはありますか？', answer: 'ありません。すべての圧縮・フォーマット変換処理はPCのブラウザ内部で完結します。' }
     ]
   },
   pt: {
     title: 'Comprimir fotos para a Web em lote — Otimizador de imagens grátis',
-    description: 'Comprima fotos para a web no navegador. Converta para WebP ou JPEG otimizado com redução de até 80%. 100% privado.',
+    description: "Comprima fotos para a web no navegador. Compare os tamanhos antes e depois da conversão para WebP, JPEG ou PNG.",
     heading: 'Comprimir Fotos para a Web em Lote',
-    lead: 'Reduza o tamanho dos arquivos em até 80% sem perda visual perceptível. Converta fotos pesadas da câmera em WebP ou JPEG otimizados diretamente no navegador.',
+    lead: "Comprima fotos para a web no navegador. Compare os tamanhos antes e depois da conversão para WebP, JPEG ou PNG.",
     breadcrumbName: 'Comprimir para a Web',
     prose: {
       h2: 'Por que otimizar imagens para a web?',
       p1: 'Fotos diretas da câmera pesam de 8 a 25 MB. Enviar esses arquivos sem compressão torna os sites lentos e prejudica o acesso em celulares.',
       h3_1: 'O padrão moderno WebP',
-      p2: 'O formato WebP gera arquivos de 25% a 35% menores que o JPEG com a mesma fidelidade visual.',
+      p2: "A opção WebP limita o lado maior a 1080 px. Uma foto de 6000 × 4000 passa a 1080 × 720 sem corte.",
       h3_2: 'O ponto de equilíbrio entre qualidade e tamanho',
-      p3: 'Nosso compressor opera em 82% de qualidade: redução média de 70% a 80% mantendo alta nitidez.',
+      p3: "A qualidade inicial de JPEG e WebP é 88%. Confira detalhes como fios de cabelo no tamanho de publicação.",
       h3_3: 'Privacidade total sem envio para servidores',
       p4: 'Nenhuma foto sai do seu computador. Todo o processo acontece na memória local do navegador.'
     },
     faqs: [
-      { question: 'Qual é a redução média de tamanho?', answer: 'Fotos de 10–20 MB costumam ser reduzidas para 400 KB–1,2 MB (redução média de 75% a 85%).' },
+      { question: 'Qual é a redução média de tamanho?', answer: "Compare os totais após a conversão. Um arquivo já comprimido pode ficar maior." },
       { question: 'Devo escolher WebP ou JPEG para sites?', answer: 'O WebP é a melhor opção para sites pela economia de dados. O JPEG continua ideal para máxima compatibilidade com sistemas legados.' },
       { question: 'As fotos são carregadas na nuvem para compressão?', answer: 'Não. A compressão roda 100% no navegador do seu computador.' }
     ]

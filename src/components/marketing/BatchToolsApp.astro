@@ -1,9 +1,9 @@
 ---
-// BatchToolsApp.astro: Interactive client-side batch processing island
+interface Props { preset?: 'wide' | 'web' }
 ---
 
 <div id="batch-tools-island-root" class="w-full min-w-0">
-  <div id="batch-tools-app-mount" class="w-full min-w-0"></div>
+  <div id="batch-tools-app-mount" data-preset={Astro.props.preset} class="w-full min-w-0"></div>
 </div>
 
 <script>

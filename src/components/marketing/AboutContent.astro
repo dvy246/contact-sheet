@@ -1,0 +1,49 @@
+---
+import Icon from '../common/Icon.astro';
+import type { Locale } from '../../i18n/config';
+import { l } from '../../i18n/utils';
+import { TEMPLATES_AND_COMPANY_DATA } from '../../i18n/data/templatesAndCompanyData';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const data = TEMPLATES_AND_COMPANY_DATA[locale].aboutUs;
+---
+
+<article class="py-16 sm:py-20 bg-marketing-bg border-b border-marketing-border transition-colors">
+  <div class="max-w-[840px] mx-auto px-4 sm:px-6 space-y-12 text-sm sm:text-base text-marketing-text/90 leading-relaxed prose-measure">
+
+    <div class="space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-bold text-marketing-text tracking-tight">{data.missionTitle}</h2>
+      <p>{data.missionP1}</p>
+      <p>{data.missionP2}</p>
+    </div>
+
+    <div class="space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-bold text-marketing-text tracking-tight">{data.archTitle}</h2>
+      <p>{data.archP1}</p>
+      <p>{data.archP2}</p>
+    </div>
+
+    <div class="space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-bold text-marketing-text tracking-tight">{data.communityTitle}</h2>
+      <p>{data.communityP}</p>
+    </div>
+
+    <div class="pt-6 border-t border-marketing-border flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a
+        href={l('/contact-us', locale)}
+        class="inline-flex items-center gap-2 text-marketing-text font-bold hover:text-accent-ink transition-colors"
+      >
+        <span>{data.contactCta}</span>
+        <Icon name="arrow-right" size={15} />
+      </a>
+      <a
+        href={l('/privacy-policy', locale)}
+        class="text-xs text-marketing-muted hover:text-marketing-text underline transition-colors"
+      >
+        {data.privacyPolicyLink}
+      </a>
+    </div>
+
+  </div>
+</article>

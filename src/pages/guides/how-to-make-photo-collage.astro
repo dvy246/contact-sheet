@@ -1,4 +1,5 @@
 ---
+import { COLLAGE_TEMPLATES } from '../../lib/engine/templates';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import Breadcrumbs from '../../components/common/Breadcrumbs.astro';
 import FaqAccordion from '../../components/common/FaqAccordion.astro';
@@ -227,7 +228,7 @@ const schemas = [
         </div>
         <h2 class="text-2xl sm:text-3xl font-bold text-marketing-text tracking-tight">Ready to Create Your Photo Collage?</h2>
         <p class="text-sm text-marketing-muted max-w-lg mx-auto leading-relaxed">
-          Choose from 18 curated geometric templates, adjust gallery borders, and export crisp 4K lossless images with zero watermarks.
+          Choose from {COLLAGE_TEMPLATES.length} curated geometric templates, adjust gallery borders, and export crisp 4K lossless images with zero watermarks.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a 
@@ -242,7 +243,7 @@ const schemas = [
             class="inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-marketing-bg hover:bg-marketing-surface text-marketing-text font-semibold text-sm border border-marketing-border transition-colors cursor-pointer"
           >
             <Icon name="layout" size={15} />
-            <span>Browse 18 Collage Templates</span>
+            <span>Browse {COLLAGE_TEMPLATES.length} Collage Templates</span>
           </a>
         </div>
       </div>

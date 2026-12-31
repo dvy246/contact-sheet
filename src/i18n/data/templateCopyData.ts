@@ -89,16 +89,16 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Collage arquitectónico asimétrico de 4 fotos: una alta, dos pequeñas y una ancha"
       },
       "collage-8x10-2up-5x7": {
-        "name": "Dos 5x7 en 8x10 (ahorro de impresión)",
-        "description": "Dos celdas 5x7 apiladas o divididas en una hoja 8x10"
+        "name": "2 fotos · 8×10",
+        "description": "Dos filas superpuestas. Comprueba el tamaño antes de cortar. Los márgenes y la separación reducen el espacio de cada foto."
       },
       "collage-8x10-4up-4x5": {
-        "name": "Cuatro 4x5 en 8x10 (ahorro de impresión)",
-        "description": "Cuadrícula 2x2 de celdas con proporción 4x5 en una hoja 8x10"
+        "name": "4 fotos · 8×10",
+        "description": "Dos columnas y dos filas. Comprueba el tamaño antes de cortar. Los márgenes y la separación reducen el espacio de cada foto."
       },
       "collage-8x10-8up-wallet": {
-        "name": "Ocho fotos de cartera en 8x10",
-        "description": "Cuadrícula 2x4 de celdas tamaño cartera en una hoja 8x10"
+        "name": "8 fotos · 8×10",
+        "description": "Dos columnas y cuatro filas. Comprueba el tamaño antes de cortar. Los márgenes y la separación reducen el espacio de cada foto."
       },
       "poster-16x20-hero-grid": {
         "name": "Póster 16×20: principal + 4 insertos",
@@ -109,8 +109,8 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Cuadrícula cinematográfica de 9 fotos con diseño 3×3 normalizado, ajustada para pósteres 24×36"
       },
       "poster-16x20-gang-sheet": {
-        "name": "Seis 5×7 en 16×20 (hoja agrupada)",
-        "description": "6 copias 5×7 por hoja para ahorrar en impresión, en formato póster 16×20"
+        "name": "Seis fotos en 16×20",
+        "description": "Seis fotos en dos columnas y tres filas"
       },
       "poster-24x36-gang-sheet": {
         "name": "Doce por hoja en 24×36 (hoja agrupada)",
@@ -203,24 +203,24 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Índice denso de fotogramas 7×10 que reúne dos rollos completos de 36 exposiciones en una sola hoja"
       },
       "print-8x10-2up-5x7": {
-        "name": "Dos 5×7 en hoja 8×10 (ahorro de impresión)",
-        "description": "Ahorra dinero imprimiendo dos fotos 5×7 en una sola hoja 8×10 en la farmacia o el laboratorio"
+        "name": "2 fotos · 8×10",
+        "description": "Dos filas superpuestas. Comprueba el tamaño antes de cortar. Los márgenes y la separación reducen el espacio de cada foto."
       },
       "print-8x10-4up-4x5": {
-        "name": "Cuatro 4×5 en hoja 8×10 (ahorro de impresión)",
-        "description": "Imprime cuatro fotos 4×5 con precisión en una sola hoja 8×10"
+        "name": "4 fotos · 8×10",
+        "description": "Dos columnas y dos filas. Comprueba el tamaño antes de cortar. Los márgenes y la separación reducen el espacio de cada foto."
       },
       "print-8x10-8up-wallet": {
-        "name": "Ocho fotos de cartera en 8×10",
-        "description": "Imprime ocho fotos tamaño cartera de 2.5×3.5 en una sola hoja 8×10"
+        "name": "8 fotos · 8×10",
+        "description": "Dos columnas y cuatro filas. Comprueba el tamaño antes de cortar. Los márgenes y la separación reducen el espacio de cada foto."
       },
       "print-8x10-full": {
         "name": "Impresión 8×10 a hoja completa",
         "description": "Formato de impresión estándar 8×10 con bordes opcionales"
       },
       "poster-16x20-gang": {
-        "name": "Hoja agrupada 16×20 (6 por hoja)",
-        "description": "Seis copias 5×7 en una hoja de póster 16×20 (cuadrícula 2×3) para ahorrar en la farmacia o el laboratorio"
+        "name": "Seis fotos en 16×20",
+        "description": "Seis fotos en dos columnas y tres filas"
       },
       "poster-24x36-gang": {
         "name": "Hoja agrupada para póster grande 24×36 (12 por hoja)",
@@ -349,16 +349,16 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Asymmetrische Collage mit 4 Fotos: ein hohes, zwei kleine, ein breites"
       },
       "collage-8x10-2up-5x7": {
-        "name": "Zwei 5x7 auf 8x10 (Druck-Sparer)",
-        "description": "Zwei 5x7-Felder übereinander bzw. nebeneinander auf 8x10"
+        "name": "2 Fotos · 8×10",
+        "description": "Zwei Reihen übereinander. Vor dem Schneiden nachmessen. Ränder und Abstände verkleinern die Bildfläche."
       },
       "collage-8x10-4up-4x5": {
-        "name": "Vier 4x5 auf 8x10 (Druck-Sparer)",
-        "description": "2x2-Raster mit Feldern im 4x5-Format auf 8x10"
+        "name": "4 Fotos · 8×10",
+        "description": "Zwei Spalten und zwei Reihen. Vor dem Schneiden nachmessen. Ränder und Abstände verkleinern die Bildfläche."
       },
       "collage-8x10-8up-wallet": {
-        "name": "Acht Passbilder auf 8x10",
-        "description": "2x4-Raster mit Passbildfeldern auf 8x10"
+        "name": "8 Fotos · 8×10",
+        "description": "Zwei Spalten und vier Reihen. Vor dem Schneiden nachmessen. Ränder und Abstände verkleinern die Bildfläche."
       },
       "poster-16x20-hero-grid": {
         "name": "16×20-Poster: Hauptbild + 4 Details",
@@ -369,8 +369,8 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Filmisches 3×3-Raster mit 9 Fotos, abgestimmt auf 24×36-Posterdrucke"
       },
       "poster-16x20-gang-sheet": {
-        "name": "Sechs 5×7 auf 16×20 (Sammelbogen)",
-        "description": "6 Abzüge im Format 5×7 auf einem 16×20-Poster: spart Druckkosten"
+        "name": "Sechs Fotos auf 16×20",
+        "description": "Sechs Fotos in zwei Spalten und drei Reihen"
       },
       "poster-24x36-gang-sheet": {
         "name": "Zwölf auf 24×36 (Sammelbogen)",
@@ -463,24 +463,24 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Dichter 7×10-Index: zwei komplette Filme mit je 36 Aufnahmen auf einem Bogen"
       },
       "print-8x10-2up-5x7": {
-        "name": "Zwei 5×7 auf 8×10 (Druck-Sparer)",
-        "description": "Sparen Sie Geld: zwei 5×7-Fotos auf einem 8×10-Bogen im Drogeriemarkt oder Fotolabor drucken"
+        "name": "2 Fotos · 8×10",
+        "description": "Zwei Reihen übereinander. Vor dem Schneiden nachmessen. Ränder und Abstände verkleinern die Bildfläche."
       },
       "print-8x10-4up-4x5": {
-        "name": "Vier 4×5 auf 8×10 (Druck-Sparer)",
-        "description": "Vier 4×5-Fotos passgenau auf einem 8×10-Bogen drucken"
+        "name": "4 Fotos · 8×10",
+        "description": "Zwei Spalten und zwei Reihen. Vor dem Schneiden nachmessen. Ränder und Abstände verkleinern die Bildfläche."
       },
       "print-8x10-8up-wallet": {
-        "name": "Acht Passbilder auf 8×10",
-        "description": "Acht Fotos im Passbildformat 2.5×3.5 auf einem 8×10-Bogen drucken"
+        "name": "8 Fotos · 8×10",
+        "description": "Zwei Spalten und vier Reihen. Vor dem Schneiden nachmessen. Ränder und Abstände verkleinern die Bildfläche."
       },
       "print-8x10-full": {
         "name": "8×10 ganzseitig",
         "description": "Standard-8×10-Druck mit optionalem Rand"
       },
       "poster-16x20-gang": {
-        "name": "16×20-Sammelbogen (6 pro Bogen)",
-        "description": "Sechs 5×7-Abzüge auf einem 16×20-Posterbogen (2×3-Raster) – spart Kosten im Drogeriemarkt oder Labor"
+        "name": "Sechs Fotos auf 16×20",
+        "description": "Sechs Fotos in zwei Spalten und drei Reihen"
       },
       "poster-24x36-gang": {
         "name": "24×36-Poster-Sammelbogen (12 pro Bogen)",
@@ -609,16 +609,16 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Collage architectural asymétrique de 4 photos : une haute, deux petites, une large"
       },
       "collage-8x10-2up-5x7": {
-        "name": "Deux 5x7 sur un 8x10 (économie de tirage)",
-        "description": "Deux cases 5x7 superposées ou côte à côte sur un 8x10"
+        "name": "2 photos · 8×10",
+        "description": "Deux rangées superposées. Vérifiez les dimensions avant la découpe. Les marges et les espaces réduisent la surface de chaque photo."
       },
       "collage-8x10-4up-4x5": {
-        "name": "Quatre 4x5 sur un 8x10 (économie de tirage)",
-        "description": "Grille 2x2 de cases au ratio 4x5 sur un 8x10"
+        "name": "4 photos · 8×10",
+        "description": "Deux colonnes et deux rangées. Vérifiez les dimensions avant la découpe. Les marges et les espaces réduisent la surface de chaque photo."
       },
       "collage-8x10-8up-wallet": {
-        "name": "Huit photos format portefeuille sur un 8x10",
-        "description": "Grille 2x4 de cases format portefeuille sur un 8x10"
+        "name": "8 photos · 8×10",
+        "description": "Deux colonnes et quatre rangées. Vérifiez les dimensions avant la découpe. Les marges et les espaces réduisent la surface de chaque photo."
       },
       "poster-16x20-hero-grid": {
         "name": "Poster 16×20, photo phare + 4 vignettes",
@@ -629,8 +629,8 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Grille cinéma de 9 photos en 3×3 normalisée, calibrée pour les posters 24×36"
       },
       "poster-16x20-gang-sheet": {
-        "name": "Six 5×7 sur un 16×20 (planche groupée)",
-        "description": "Six tirages 5×7 groupés pour économiser, au format poster 16×20"
+        "name": "Six photos sur un 16×20",
+        "description": "Six photos sur deux colonnes et trois rangées"
       },
       "poster-24x36-gang-sheet": {
         "name": "Douze par feuille sur un 24×36 (planche groupée)",
@@ -723,24 +723,24 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Index dense 7×10 réunissant deux films complets de 36 poses sur une seule planche"
       },
       "print-8x10-2up-5x7": {
-        "name": "Deux 5×7 sur une feuille 8×10 (économie de tirage)",
-        "description": "Économisez en imprimant deux photos 5×7 sur une seule feuille 8×10 en pharmacie ou au labo"
+        "name": "2 photos · 8×10",
+        "description": "Deux rangées superposées. Vérifiez les dimensions avant la découpe. Les marges et les espaces réduisent la surface de chaque photo."
       },
       "print-8x10-4up-4x5": {
-        "name": "Quatre 4×5 sur une feuille 8×10 (économie de tirage)",
-        "description": "Imprimez quatre photos 4×5 parfaitement placées sur une seule feuille 8×10"
+        "name": "4 photos · 8×10",
+        "description": "Deux colonnes et deux rangées. Vérifiez les dimensions avant la découpe. Les marges et les espaces réduisent la surface de chaque photo."
       },
       "print-8x10-8up-wallet": {
-        "name": "Huit photos format portefeuille sur un 8×10",
-        "description": "Imprimez huit photos format portefeuille 2.5×3.5 sur une seule feuille 8×10"
+        "name": "8 photos · 8×10",
+        "description": "Deux colonnes et quatre rangées. Vérifiez les dimensions avant la découpe. Les marges et les espaces réduisent la surface de chaque photo."
       },
       "print-8x10-full": {
         "name": "Tirage pleine feuille 8×10",
         "description": "Format de tirage 8×10 standard avec bordures en option"
       },
       "poster-16x20-gang": {
-        "name": "Planche groupée 16×20 (6 par feuille)",
-        "description": "Six tirages 5×7 sur une feuille poster 16×20 (grille 2×3) pour économiser en pharmacie ou au labo"
+        "name": "Six photos sur un 16×20",
+        "description": "Six photos sur deux colonnes et trois rangées"
       },
       "poster-24x36-gang": {
         "name": "Planche groupée grand poster 24×36 (12 par feuille)",
@@ -869,16 +869,16 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "縦長1枚・小2枚・横長1枚で組む、建築的な非対称4枚コラージュ"
       },
       "collage-8x10-2up-5x7": {
-        "name": "8×10に5×7を2枚（プリント節約）",
-        "description": "8×10用紙に5×7のセルを2面配置（縦積み／左右分割）"
+        "name": "写真2枚 · 8×10",
+        "description": "上下に2段. 余白と間隔の分だけ写真が小さくなります。切り分ける前に寸法を確認してください。"
       },
       "collage-8x10-4up-4x5": {
-        "name": "8×10に4×5を4枚（プリント節約）",
-        "description": "8×10用紙に4×5比率のセルを2×2で配置"
+        "name": "写真4枚 · 8×10",
+        "description": "2列2段. 余白と間隔の分だけ写真が小さくなります。切り分ける前に寸法を確認してください。"
       },
       "collage-8x10-8up-wallet": {
-        "name": "8×10に財布サイズ8枚",
-        "description": "8×10用紙に財布サイズのセルを2×4で配置"
+        "name": "写真8枚 · 8×10",
+        "description": "2列4段. 余白と間隔の分だけ写真が小さくなります。切り分ける前に寸法を確認してください。"
       },
       "poster-16x20-hero-grid": {
         "name": "16×20ポスター メイン＋4インセット",
@@ -889,8 +889,8 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "24×36ポスタープリント向けに調整した3×3のシネマティックグリッド（9枚）"
       },
       "poster-16x20-gang-sheet": {
-        "name": "16×20に5×7を6枚（面付け）",
-        "description": "16×20ポスターに5×7を6面付けしてプリント代を節約"
+        "name": "16×20に写真6枚",
+        "description": "写真6枚を2列3段に配置"
       },
       "poster-24x36-gang-sheet": {
         "name": "24×36に12面（面付け）",
@@ -983,24 +983,24 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "36枚撮り2本分を1シートに収める7×10の高密度インデックス"
       },
       "print-8x10-2up-5x7": {
-        "name": "8×10に5×7を2枚（プリント節約）",
-        "description": "ドラッグストアやラボで、8×10用紙1枚に5×7写真を2枚プリントして節約"
+        "name": "写真2枚 · 8×10",
+        "description": "上下に2段. 余白と間隔の分だけ写真が小さくなります。切り分ける前に寸法を確認してください。"
       },
       "print-8x10-4up-4x5": {
-        "name": "8×10に4×5を4枚（プリント節約）",
-        "description": "8×10用紙1枚に4×5写真を4枚きれいに収めてプリント"
+        "name": "写真4枚 · 8×10",
+        "description": "2列2段. 余白と間隔の分だけ写真が小さくなります。切り分ける前に寸法を確認してください。"
       },
       "print-8x10-8up-wallet": {
-        "name": "8×10に財布サイズ8枚",
-        "description": "8×10用紙1枚に2.5×3.5の財布サイズ写真を8枚プリント"
+        "name": "写真8枚 · 8×10",
+        "description": "2列4段. 余白と間隔の分だけ写真が小さくなります。切り分ける前に寸法を確認してください。"
       },
       "print-8x10-full": {
         "name": "8×10 全面プリント",
         "description": "フチの有無を選べる標準的な8×10プリントフォーマット"
       },
       "poster-16x20-gang": {
-        "name": "16×20 面付けシート（6面）",
-        "description": "16×20ポスター用紙に5×7を6枚（2×3グリッド）。ドラッグストアやラボでのプリント代節約に"
+        "name": "16×20に写真6枚",
+        "description": "写真6枚を2列3段に配置"
       },
       "poster-24x36-gang": {
         "name": "24×36 大判ポスター面付けシート（12面）",
@@ -1129,16 +1129,16 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Colagem arquitetônica assimétrica com 4 fotos: uma alta, duas pequenas e uma larga"
       },
       "collage-8x10-2up-5x7": {
-        "name": "Duas 5x7 em 8x10 (economia de impressão)",
-        "description": "Duas células 5x7 empilhadas ou divididas em uma folha 8x10"
+        "name": "2 fotos · 8×10",
+        "description": "Duas linhas sobrepostas. Confira as medidas antes de cortar. Margens e espaços reduzem a área de cada foto."
       },
       "collage-8x10-4up-4x5": {
-        "name": "Quatro 4x5 em 8x10 (economia de impressão)",
-        "description": "Grade 2x2 de células na proporção 4x5 em uma folha 8x10"
+        "name": "4 fotos · 8×10",
+        "description": "Duas colunas e duas linhas. Confira as medidas antes de cortar. Margens e espaços reduzem a área de cada foto."
       },
       "collage-8x10-8up-wallet": {
-        "name": "Oito fotos tamanho carteira em 8x10",
-        "description": "Grade 2x4 de células tamanho carteira em uma folha 8x10"
+        "name": "8 fotos · 8×10",
+        "description": "Duas colunas e quatro linhas. Confira as medidas antes de cortar. Margens e espaços reduzem a área de cada foto."
       },
       "poster-16x20-hero-grid": {
         "name": "Pôster 16×20 com destaque + 4 detalhes",
@@ -1149,8 +1149,8 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Grade cinematográfica de 9 fotos com layout 3×3 normalizado, ajustada para pôsteres impressos em 24×36"
       },
       "poster-16x20-gang-sheet": {
-        "name": "Seis 5×7 em 16×20 (folha agrupada)",
-        "description": "6 fotos 5×7 por folha para economizar na impressão em formato de pôster 16×20"
+        "name": "Seis fotos em 16×20",
+        "description": "Seis fotos em duas colunas e três linhas"
       },
       "poster-24x36-gang-sheet": {
         "name": "Doze fotos em 24×36 (folha agrupada)",
@@ -1243,24 +1243,24 @@ const TEMPLATE_COPY: Record<Exclude<Locale, 'en'>, Record<TemplateKind, Record<s
         "description": "Índice denso de quadros em 7×10 que comporta dois rolos completos de 36 poses em uma única folha"
       },
       "print-8x10-2up-5x7": {
-        "name": "Duas 5×7 em folha 8×10 (economia de impressão)",
-        "description": "Economize imprimindo duas fotos 5×7 em uma única folha 8×10 na farmácia ou no laboratório"
+        "name": "2 fotos · 8×10",
+        "description": "Duas linhas sobrepostas. Confira as medidas antes de cortar. Margens e espaços reduzem a área de cada foto."
       },
       "print-8x10-4up-4x5": {
-        "name": "Quatro 4×5 em folha 8×10 (economia de impressão)",
-        "description": "Imprima quatro fotos 4×5 perfeitamente em uma folha 8×10"
+        "name": "4 fotos · 8×10",
+        "description": "Duas colunas e duas linhas. Confira as medidas antes de cortar. Margens e espaços reduzem a área de cada foto."
       },
       "print-8x10-8up-wallet": {
-        "name": "Oito fotos tamanho carteira em 8×10",
-        "description": "Imprima oito fotos tamanho carteira 2.5×3.5 em uma única folha 8×10"
+        "name": "8 fotos · 8×10",
+        "description": "Duas colunas e quatro linhas. Confira as medidas antes de cortar. Margens e espaços reduzem a área de cada foto."
       },
       "print-8x10-full": {
         "name": "Impressão 8×10 em folha inteira",
         "description": "Formato padrão de impressão 8×10 com bordas opcionais"
       },
       "poster-16x20-gang": {
-        "name": "Folha agrupada 16×20 (6 por folha)",
-        "description": "Seis fotos 5×7 em uma folha de pôster 16×20 (grade 2×3) para economizar na farmácia ou no laboratório"
+        "name": "Seis fotos em 16×20",
+        "description": "Seis fotos em duas colunas e três linhas"
       },
       "poster-24x36-gang": {
         "name": "Folha agrupada em pôster grande 24×36 (12 por folha)",
