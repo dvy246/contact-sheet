@@ -1,0 +1,46 @@
+name: Check preview
+on:
+  push:
+    branches: [preview]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.3'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: node scripts/verify-i18n.js
+      - run: node --experimental-strip-types scripts/test-adsense-readiness.mjs --dist
+      - run: node scripts/comprehensive-i18n-e2e-test.js
+      - run: npm test
+      - name: Prepare standalone preview for Pages
+        run: |
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> dist/_headers
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for p in Path('dist').rglob('*.html'):
+              html = p.read_text()
+              html = re.sub(r'<script[^>]*src="https://www.googletagmanager.com/gtag/js[^"]*"[^>]*></script>', '', html)
+              html = re.sub(r'<script[^>]*>\s*window\.dataLayer\s*=.*?</script>', '', html, flags=re.S)
+              assert 'googletagmanager.com/gtag/js' not in html
+              html = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, nofollow">', html)
+              p.write_text(html)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: makecontactsheet-preview
+          path: dist/
+          retention-days: 3
+          if-no-files-found: error
+      - run: npm run check
